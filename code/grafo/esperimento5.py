@@ -12,12 +12,14 @@ Space = closed network of triangles (surface of a sphere), starting from the sma
   The matter that was in the removed vertex falls onto the object.
 - RELAXATION: edge flips around the touched vertices, towards the regular network.
 Nothing is created and nothing is destroyed: total mass and total energy (thermal + space) are conserved exactly.
-Usage: python esperimento5.py NP EPS C PM G steps TC PF [seed]     [seed MCRIT TCRIT]   (TC=0: decay only at the singularity; TC=99: never;
-     MCRIT: fraction of the total mass above which an object decays completely; TCRIT: minimum energy per unit mass)"""
+Usage: python esperimento5.py NP EPS C PM G steps TC PF [seed MCRIT TCRIT MMIN]   (TC=0: decay only at the singularity; TC=99: never;
+     MCRIT: fraction of the total mass above which an object decays completely; TCRIT: minimum energy per unit mass;
+     MMIN: minimum mass that absorbs space. 1 = every particle absorbs (original rule, used in experiments 5-9);
+     2 = only structures (merged objects) absorb: the sink switches on late, as the data prefer - see code/alfagamma)"""
 import random, math, sys, time
 from esperimento3 import Rete
 from esperimento4 import Sfera, dimensione
-def esegui(NP=300,EPS=0.02,C=0.9,PM=0.05,G=0.005,passi=400000,TC=0.9,PF=0.01,seme=1,MCRIT=0.0,TCRIT=0.0,RF=20,TG=0.3,verbose=True,osserva=None):
+def esegui(NP=300,EPS=0.02,C=0.9,PM=0.05,G=0.005,passi=400000,TC=0.9,PF=0.01,seme=1,MCRIT=0.0,TCRIT=0.0,RF=20,TG=0.3,verbose=True,osserva=None,MMIN=1):
     random.seed(seme); R=Sfera()
     pos=[random.randrange(4) for _ in range(NP)]; m=[1]*NP; e=[1.0]*NP; vivo=[True]*NP
     occ={v:[] for v in range(4)}
@@ -59,7 +61,7 @@ def esegui(NP=300,EPS=0.02,C=0.9,PM=0.05,G=0.005,passi=400000,TC=0.9,PF=0.01,sem
         # 3) absorption
         for i in ogg:
             if not vivo[i]: continue
-            k=G*m[i]; n=int(k)+(random.random()<k-int(k))
+            k=G*m[i] if m[i]>=MMIN else 0.0; n=int(k)+(random.random()<k-int(k))   # MMIN=2: only structures (merged objects) absorb
             for _ in range(n):
                 v=pos[i]
                 if len(R.nbr)<=4: break
@@ -120,4 +122,4 @@ def esegui(NP=300,EPS=0.02,C=0.9,PM=0.05,G=0.005,passi=400000,TC=0.9,PF=0.01,sem
     return res
 if __name__=='__main__':
     a=sys.argv[1:]; f=lambda k,d,ty: ty(a[k]) if len(a)>k else d
-    esegui(f(0,300,int),f(1,0.02,float),f(2,0.9,float),f(3,0.05,float),f(4,0.005,float),f(5,400000,int),f(6,0.9,float),f(7,0.01,float),f(8,1,int),f(9,0.0,float),f(10,0.0,float))
+    esegui(f(0,300,int),f(1,0.02,float),f(2,0.9,float),f(3,0.05,float),f(4,0.005,float),f(5,400000,int),f(6,0.9,float),f(7,0.01,float),f(8,1,int),f(9,0.0,float),f(10,0.0,float),MMIN=f(11,1,int))

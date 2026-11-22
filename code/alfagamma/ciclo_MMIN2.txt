@@ -1,0 +1,38 @@
+step      0: vertices      4, objects  300, maximum mass    1, thermal energy 300.0 + space 0.0 = 300.0, events 0, dimension nan  [0 s]
+step  22500: vertices   9331, objects   73, maximum mass   27, thermal energy 113.4 + space 186.6 = 300.0, events 4908, dimension 2.12  [25 s]
+step  45000: vertices   7839, objects   35, maximum mass   46, thermal energy 143.3 + space 156.7 = 300.0, events 5724, dimension 2.32  [48 s]
+step  67500: vertices   6402, objects   19, maximum mass   81, thermal energy 172.0 + space 128.0 = 300.0, events 6089, dimension 1.94  [67 s]
+step  90000: vertices   4123, objects   15, maximum mass   97, thermal energy 217.6 + space 82.4 = 300.0, events 6292, dimension 1.63  [86 s]
+step 112500: vertices   3604, objects    5, maximum mass  171, thermal energy 228.0 + space 72.0 = 300.0, events 6356, dimension 1.77  [103 s]
+step 135000: vertices   4306, objects    2, maximum mass  299, thermal energy 213.9 + space 86.1 = 300.0, events 6392, dimension 1.77  [120 s]
+step 157500: vertices   4191, objects    2, maximum mass  299, thermal energy 216.2 + space 83.8 = 300.0, events 6419, dimension 1.82  [135 s]
+step 180000: vertices  10765, objects  224, maximum mass    4, thermal energy 84.8 + space 215.2 = 300.0, events 8333, dimension 1.49  [152 s]
+step 202500: vertices   8931, objects   60, maximum mass   29, thermal energy 121.4 + space 178.6 = 300.0, events 11341, dimension 2.16  [177 s]
+step 225000: vertices   7416, objects   24, maximum mass   67, thermal energy 151.7 + space 148.3 = 300.0, events 12121, dimension 2.03  [201 s]
+step 247500: vertices   3562, objects   14, maximum mass   93, thermal energy 228.8 + space 71.2 = 300.0, events 12372, dimension 2.14  [221 s]
+step 270000: vertices   3501, objects    8, maximum mass   93, thermal energy 230.0 + space 70.0 = 300.0, events 12538, dimension 2.03  [238 s]
+step 292500: vertices    971, objects    2, maximum mass  177, thermal energy 280.6 + space 19.4 = 300.0, events 12594, dimension 1.93  [253 s]
+step 315000: vertices   8858, objects  233, maximum mass    4, thermal energy 122.9 + space 177.1 = 300.0, events 13893, dimension 1.99  [273 s]
+step 337500: vertices   9674, objects   73, maximum mass   33, thermal energy 106.6 + space 193.4 = 300.0, events 17354, dimension 2.12  [299 s]
+step 360000: vertices   7349, objects   38, maximum mass   60, thermal energy 153.1 + space 146.9 = 300.0, events 18146, dimension 1.89  [324 s]
+step 382500: vertices   5943, objects   12, maximum mass  161, thermal energy 181.2 + space 118.8 = 300.0, events 18531, dimension 1.80  [349 s]
+step 405000: vertices   4971, objects   10, maximum mass  165, thermal energy 200.6 + space 99.4 = 300.0, events 18650, dimension 2.06  [368 s]
+step 427500: vertices   6101, objects    7, maximum mass  238, thermal energy 178.1 + space 121.9 = 300.0, events 18749, dimension 1.63  [387 s]
+step 450000: vertices   5253, objects    6, maximum mass  239, thermal energy 195.0 + space 105.0 = 300.0, events 18814, dimension 1.73  [406 s]
+final mass 300, final energy 300.0 (initial 300.0), decays 2, events 18814
+CYCLES (smoothed space): 
+   MAXIMUM at step    4050:  11664 vertices,  182 objects
+   minimum  at step   96525:   2837 vertices,    8 objects
+   MAXIMUM at step  107100:   6635 vertices,    5 objects
+   minimum  at step  113850:   3080 vertices,    5 objects
+   MAXIMUM at step  116775:   6412 vertices,    5 objects
+   minimum  at step  148050:   1027 vertices,    2 objects
+   MAXIMUM at step  165375:   9545 vertices,    2 objects
+   minimum  at step  173025:   1504 vertices,    2 objects
+   MAXIMUM at step  182925:  11661 vertices,  175 objects
+   minimum  at step  291600:   1115 vertices,    2 objects
+   MAXIMUM at step  299025:  11047 vertices,    2 objects
+   minimum  at step  313200:   1873 vertices,    1 objects
+   MAXIMUM at step  320625:  11410 vertices,  146 objects
+   minimum  at step  387450:   4359 vertices,   12 objects
+   MAXIMUM at step  401175:   7614 vertices,   11 objects
