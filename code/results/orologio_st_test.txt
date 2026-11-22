@@ -1,0 +1,12 @@
+check: sigma8 of Planck LCDM with this method = 0.811 (CAMB gives about 0.81)
+quick fit (SN + DESI + compressed Planck), LCDM chi2 = 1418.76
+ mass function | log10 M_min | chi2 vs LCDM | collapsed at z=3 | collapsed today
+   Sheth-Tormen |      8.0    |     -4.16    |      0.271       |     0.552
+   Sheth-Tormen |      9.0    |     -5.16    |      0.211       |     0.505
+   Sheth-Tormen |     10.0    |     -6.45    |      0.145       |     0.444
+   Sheth-Tormen |     10.5    |     -7.08    |      0.111       |     0.406
+   Sheth-Tormen |     11.0    |     -7.52    |      0.079       |     0.362
+   Sheth-Tormen |     11.5    |     -7.38    |      0.050       |     0.310
+   Sheth-Tormen |     12.0    |     -5.91    |      0.027       |     0.250
+   Sheth-Tormen |     13.0    |     +9.82    |      0.003       |     0.120
+   Press-Schechter |      8.0    |     -4.71    |      0.367       |     0.746
