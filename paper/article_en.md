@@ -225,6 +225,26 @@ The model predicts the same growth as ΛCDM up to z ≈ 0.5 and increasingly hig
 
 **What can decide.** The differences from ΛCDM are small: less than 1% in the distances and up to 2% in the growth, comparable to the error of a single measured point. The decision will come from the combination of all points, i.e. the (w0, wa) point, and above all from full DESI and Euclid together. The final DESI data also include those of DR2, already used to fit the model: the fully independent test is Euclid, together with the new part of the DESI data.
 
+### 4.11 Additional checks: CMB lensing, integrated Sachs–Wolfe effect, black holes
+
+Computed on 200 parameter combinations drawn from the chain of section 4.9 and compared with the ΛCDM model that best describes the same data.
+
+| Check | Model relative to ΛCDM (68%) | Measurement | Outcome |
+|---|---|---|---|
+| CMB lensing amplitude, multipoles 40–400 | 1.018 (1.004 – 1.036) | 1.025 ± 0.017, ACT + SPT + Planck ([arXiv:2504.20038](https://arxiv.org/abs/2504.20038)) | consistent |
+| Integrated Sachs–Wolfe–galaxy correlation, z ≈ 0.6 | 0.96 (0.91 – 1.02) | 0.96 ± 0.30, unWISE and Planck ([arXiv:2110.13959](https://arxiv.org/abs/2110.13959)) | consistent |
+| Same correlation, z ≈ 1.1 | 1.11 (1.09 – 1.13) | | consistent |
+| Same correlation, z ≈ 1.5 | 1.18 (1.16 – 1.19) | | consistent |
+| Energy returned to matter by the sink (fraction of today's critical density) | 0.091 (0.060 – 0.119) | mass of all black holes: about 4×10⁻⁴ ([arXiv:2110.15607](https://arxiv.org/abs/2110.15607)) | return to black holes alone excluded |
+
+**CMB lensing.** The model predicts a signal 1.8% higher than ΛCDM: within the uncertainty of current measurements (1.7%) and in the same direction as the measured offset.
+
+**Integrated Sachs–Wolfe effect.** The model predicts a slightly weaker effect than ΛCDM for nearby galaxies and a stronger one for distant galaxies (+11% at z ≈ 1.1, +18% at z ≈ 1.5). Current measurements have 30% errors and cannot distinguish the two models.
+
+**Black holes.** If the energy absorbed by the sink ended up in black holes, as in models of black holes coupled to the expansion, their total mass today would be more than 200 times the estimated one. At most 0.5% of that energy can end up in black holes: the return must be diffuse, as the model assumes.
+
+These checks use the same approximations as section 2 (effective fluid with the correction for the diffuse exchange) and, for the Sachs–Wolfe effect, a fixed relation between galaxies and matter. They do not replace a full analysis with the likelihoods of the individual measurements.
+
 ## 5. The future of the expansion
 
 With the sink proportional to the accumulated mass, the model predicts that the expansion stops in about 30 billion years and that the universe recollapses. Two independent clocks give the same dates.
@@ -277,7 +297,7 @@ Three useful indications for the hypothesis.
 - **The significance is below the discovery threshold**, and depends on the supernova sample.
 - **The mechanism is missing.** There is no theory saying why an event should create space, nor justifying a created energy about 3000 times larger than the dissipated one.
 - **The emergent clock has a parameter chosen on the data** (the collapse threshold or minimum mass), although its value falls in the physically expected range.
-- **Perturbations are treated approximately.** The effective fluid and the lensing correction hold for the diffuse exchange; the integrated Sachs–Wolfe effect, CMB lensing reconstruction and cluster counts have not been fully compared with data.
+- **Perturbations are treated approximately.** The effective fluid and the lensing correction hold for the diffuse exchange; CMB lensing and the integrated Sachs–Wolfe effect have been compared with data only in simplified form (section 4.11), cluster counts not yet.
 - **The link with the causal graph is qualitative.** The experiments of section 6 do not derive the equations of section 2.
 - **Few distinguishing predictions.** Expansion, lensing and growth coincide with those of w0wa to within 1–2%. What distinguishes the model is the forced line in the (w0, wa) plane of section 4.8, the link with the history of structures, and the future, which is not observable.
 - **No independent verification.** Analysis and code were produced in work sessions assisted by an artificial intelligence model; several errors were found and corrected along the way, and others may remain.
@@ -306,7 +326,7 @@ Future work, in order of priority:
 
 1. Independent verification of the main calculations by a cosmologist.
 1. Comparison of the predictions of section 4.10 with the full DESI data and with Euclid, as soon as they are released.
-1. Comparison with the integrated Sachs–Wolfe effect and with CMB lensing reconstruction.
+1. Full analysis, with the likelihoods of the measurements, of CMB lensing, the integrated Sachs–Wolfe effect and cluster counts.
 1. Emergent clock with a real halo finder, to fix the minimum mass without looking at the data.
 1. A causal set growing event by event in more dimensions, with matter made of chains of events: the step that would link the equations to the graph, and an open problem in research too.
 

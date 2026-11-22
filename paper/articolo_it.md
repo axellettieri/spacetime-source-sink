@@ -225,6 +225,26 @@ Il modello prevede una crescita uguale a ΛCDM fino a z ≈ 0,5 e via via più a
 
 **Che cosa può decidere.** Le differenze da ΛCDM sono piccole: meno dell'1% sulle distanze e fino al 2% sulla crescita, valori paragonabili agli errori di un singolo punto misurato. A decidere sarà la combinazione di tutti i punti, cioè il punto (w0, wa), e soprattutto l'insieme di DESI completo ed Euclid. I dati finali di DESI includono anche quelli di DR2, già usati per adattare il modello: la prova del tutto indipendente è Euclid, insieme alla parte nuova dei dati DESI.
 
+### 4.11 Controlli aggiuntivi: lente del fondo cosmico, effetto Sachs–Wolfe integrato, buchi neri
+
+Calcolati su 200 combinazioni di parametri estratte dalla catena della sezione 4.9 e confrontati con il modello ΛCDM che meglio descrive gli stessi dati.
+
+| Controllo | Modello rispetto a ΛCDM (68%) | Misura | Esito |
+|---|---|---|---|
+| Ampiezza della lente del fondo cosmico, multipoli 40–400 | 1,018 (1,004 – 1,036) | 1,025 ± 0,017, ACT + SPT + Planck ([arXiv:2504.20038](https://arxiv.org/abs/2504.20038)) | compatibile |
+| Correlazione fra effetto Sachs–Wolfe integrato e galassie, z ≈ 0,6 | 0,96 (0,91 – 1,02) | 0,96 ± 0,30, unWISE e Planck ([arXiv:2110.13959](https://arxiv.org/abs/2110.13959)) | compatibile |
+| La stessa correlazione, z ≈ 1,1 | 1,11 (1,09 – 1,13) | | compatibile |
+| La stessa correlazione, z ≈ 1,5 | 1,18 (1,16 – 1,19) | | compatibile |
+| Energia restituita alla materia dal pozzo (frazione della densità critica oggi) | 0,091 (0,060 – 0,119) | massa di tutti i buchi neri: circa 4×10⁻⁴ ([arXiv:2110.15607](https://arxiv.org/abs/2110.15607)) | esclusa la restituzione ai soli buchi neri |
+
+**Lente del fondo cosmico.** Il modello prevede un segnale dell'1,8% più alto di ΛCDM: è dentro l'incertezza delle misure attuali (1,7%) e va nella stessa direzione dello scarto misurato.
+
+**Effetto Sachs–Wolfe integrato.** Il modello prevede un effetto un po' più debole di ΛCDM per le galassie vicine e più forte per quelle lontane (+11% a z ≈ 1,1, +18% a z ≈ 1,5). Le misure attuali hanno errori del 30% e non distinguono i due modelli.
+
+**Buchi neri.** Se l'energia assorbita dal pozzo finisse nei buchi neri, come nei modelli di buchi neri accoppiati all'espansione, la loro massa totale sarebbe oggi più di 200 volte quella stimata. Al massimo lo 0,5% di quell'energia può finire nei buchi neri: la restituzione deve essere diffusa, come assume il modello.
+
+Questi controlli usano le stesse approssimazioni della sezione 2 (fluido efficace con la correzione per lo scambio diffuso) e, per l'effetto Sachs–Wolfe, una relazione fissa fra galassie e materia. Non sostituiscono un'analisi completa con le verosimiglianze delle singole misure.
+
 ## 5. Il futuro dell'espansione
 
 Con il pozzo proporzionale alla massa accumulata il modello prevede che l'espansione si fermi fra circa 30 miliardi di anni e che l'universo ricollassi. Due orologi indipendenti danno le stesse date.
@@ -277,7 +297,7 @@ Tre indicazioni utili per l'ipotesi.
 - **La significatività è sotto la soglia di una scoperta**, e dipende dal campione di supernovae.
 - **Manca il meccanismo.** Non c'è una teoria che dica perché un evento dovrebbe creare spazio, né che giustifichi un'energia creata circa 3000 volte superiore a quella dissipata.
 - **L'orologio emergente ha un parametro scelto sui dati** (la soglia di collasso o la massa minima), anche se il valore cade nell'intervallo fisicamente atteso.
-- **Le perturbazioni sono trattate in modo approssimato.** Il fluido efficace e la correzione di lente valgono per lo scambio diffuso; effetto Sachs–Wolfe integrato, ricostruzione della lente e conteggio degli ammassi non sono stati confrontati con i dati in modo completo.
+- **Le perturbazioni sono trattate in modo approssimato.** Il fluido efficace e la correzione di lente valgono per lo scambio diffuso; lente del fondo cosmico ed effetto Sachs–Wolfe integrato sono stati confrontati con i dati solo in forma semplificata (sezione 4.11), il conteggio degli ammassi non ancora.
 - **Il legame con il grafo causale è qualitativo.** Gli esperimenti della sezione 6 non derivano le equazioni della sezione 2.
 - **Poche previsioni che lo distinguano.** Espansione, lente e crescita coincidono con quelle di w0wa entro l'1–2%. Ciò che distingue il modello è la linea obbligata nel piano (w0, wa) della sezione 4.8, il legame con la storia delle strutture e il futuro, che non è osservabile.
 - **Nessuna verifica indipendente.** Analisi e codice sono stati prodotti in sessioni di lavoro assistite da un modello di intelligenza artificiale; durante il lavoro sono stati trovati e corretti diversi errori, e altri possono essere rimasti.
@@ -306,7 +326,7 @@ Lavoro futuro, in ordine di priorità:
 
 1. Verifica indipendente dei calcoli principali da parte di un cosmologo.
 1. Confronto delle previsioni della sezione 4.10 con i dati completi di DESI e con Euclid, appena pubblicati.
-1. Confronto con l'effetto Sachs–Wolfe integrato e con la ricostruzione della lente del fondo cosmico.
+1. Analisi completa, con le verosimiglianze delle misure, della lente del fondo cosmico, dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
 1. Orologio emergente con un vero cercatore di aloni, per fissare la massa minima senza guardare i dati.
 1. Un insieme causale che cresce evento per evento in più dimensioni, con la materia fatta di catene di eventi: è il passo che legherebbe le equazioni al grafo, ed è un problema aperto anche nella ricerca.
 
