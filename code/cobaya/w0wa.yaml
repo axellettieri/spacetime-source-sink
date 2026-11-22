@@ -35,6 +35,8 @@ sampler:
     Rminus1_cl_stop: 0.2
     max_tries: 10000
     measure_speeds: true
+    covmat: w0wa.covmat          # starting proposal (ivac: from the previous emcee chain; others: Planck+DESI-like)
+    learn_every: 20d
 output: catene/w0wa
 prior:
   w0wa_bound: 'lambda w0_fld, wa_fld: 0.0 if w0_fld + wa_fld < 0 else -np.inf'   # dark energy not phantom-crossing at early times

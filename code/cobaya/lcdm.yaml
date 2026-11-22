@@ -33,4 +33,6 @@ sampler:
     Rminus1_cl_stop: 0.2
     max_tries: 10000
     measure_speeds: true
+    covmat: lcdm.covmat          # starting proposal (ivac: from the previous emcee chain; others: Planck+DESI-like)
+    learn_every: 20d
 output: catene/lcdm
