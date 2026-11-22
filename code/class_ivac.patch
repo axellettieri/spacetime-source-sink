@@ -1,0 +1,295 @@
+diff --git a/include/background.h b/include/background.h
+index 0efe50f..5f5e730 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -79,6 +79,20 @@ struct background
+   double Omega0_dcdmdr;   /**< \f$ \Omega_{0 dcdm}+\Omega_{0 dr} \f$: decaying cold dark matter (dcdm) decaying to dark radiation (dr) */
+   double Omega_ini_dcdm;  /**< \f$ \Omega_{ini,dcdm} \f$: rescaled initial value for dcdm density (see 1407.2418 for definitions) */
+   double Gamma_dcdm;      /**< \f$ \Gamma_{dcdm} \f$: decay constant for decaying cold dark matter */
++
++  /* source-sink interacting vacuum (ivac): energy exchanged between CDM and a vacuum component (w=-1), created by
++     events with clock F(a) and absorbed by masses. Q/H = alpha*rho_m*dF/dlna - gamma*K^3*omega_ref*F/H */
++  short has_ivac;         /**< is the interacting vacuum present? */
++  double ivac_alpha;      /**< space created per event */
++  double ivac_gamma;      /**< space absorbed per unit mass and time (units of 100 km/s/Mpc) */
++  double ivac_omega_ref;  /**< reference matter density omega in the sink term */
++  double Omega_ivac_corr; /**< correction to the budget equation: (rho_cdm+rho_ivac today)/H0^2 - Omega0_cdm(early) */
++  int ivac_n;             /**< number of rows of the clock table */
++  double * ivac_lna;      /**< clock table: ln a */
++  double * ivac_F;        /**< clock table: collapsed fraction F */
++  double * ivac_dF;       /**< clock table: dF/dln a */
++  double Omega0_cdm_today;/**< CDM density today (Omega0_cdm is the early-time comoving value when ivac is on) */
++  double Omega0_ivac;     /**< interacting vacuum density today */
+   double tau_dcdm;
+ 
+   int N_ncdm;                            /**< Number of distinguishable ncdm species */
+@@ -174,6 +188,8 @@ struct background
+   int index_bg_rho_idr;       /**< density of interacting dark radiation */
+   int index_bg_rho_ur;        /**< relativistic neutrinos/relics density */
+   int index_bg_rho_dcdm;      /**< dcdm density */
++  int index_bg_rho_ivac;      /**< interacting vacuum density */
++  int index_bg_Q_ivac;        /**< energy transfer CDM -> vacuum per e-fold, Q/H */
+   int index_bg_rho_dr;        /**< dr density */
+ 
+   int index_bg_phi_scf;       /**< scalar field value */
+@@ -256,6 +272,8 @@ struct background
+   //@{
+ 
+   int index_bi_rho_dcdm;/**< {B} dcdm density */
++  int index_bi_rho_cdm; /**< {B} cdm density (integrated when ivac is on) */
++  int index_bi_rho_ivac;/**< {B} interacting vacuum density */
+   int index_bi_rho_dr;  /**< {B} dr density */
+   int index_bi_rho_fld; /**< {B} fluid density */
+   int index_bi_phi_scf;       /**< {B} scalar field value */
+@@ -422,6 +440,8 @@ extern "C" {
+                            double * pvecback
+                            );
+ 
++  int background_ivac_clock(struct background * pba, double lna, double * F, double * dF);
++
+   int background_w_fld(
+                        struct background * pba,
+                        double a,
+diff --git a/source/background.c b/source/background.c
+index 472d8eb..28e4a3d 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -436,7 +436,10 @@ int background_functions(
+ 
+   /* cdm */
+   if (pba->has_cdm == _TRUE_) {
+-    pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
++    if (pba->has_ivac == _TRUE_)
++      pvecback[pba->index_bg_rho_cdm] = pvecback_B[pba->index_bi_rho_cdm];
++    else
++      pvecback[pba->index_bg_rho_cdm] = pba->Omega0_cdm * pow(pba->H0,2) / pow(a,3);
+     rho_tot += pvecback[pba->index_bg_rho_cdm];
+     p_tot += 0.;
+     rho_m += pvecback[pba->index_bg_rho_cdm];
+@@ -459,6 +462,13 @@ int background_functions(
+     rho_m += pvecback[pba->index_bg_rho_dcdm];
+   }
+ 
++  /* interacting vacuum: density from the integrated vector, pressure -rho */
++  if (pba->has_ivac == _TRUE_) {
++    pvecback[pba->index_bg_rho_ivac] = pvecback_B[pba->index_bi_rho_ivac];
++    rho_tot += pvecback[pba->index_bg_rho_ivac];
++    p_tot -= pvecback[pba->index_bg_rho_ivac];
++  }
++
+   /* dr */
+   if (pba->has_dr == _TRUE_) {
+     /* Pass value of rho_dr to output */
+@@ -583,6 +593,16 @@ int background_functions(
+       \f$ \rho_{class} = [8 \pi G \rho_{physical} / 3 c^2]\f$ */
+   pvecback[pba->index_bg_H] = sqrt(rho_tot-pba->K/a/a);
+ 
++  /** - interacting vacuum: energy transfer per e-fold Q/H (needs H) and its contribution to dp/dloga (p_ivac=-rho_ivac) */
++  if (pba->has_ivac == _TRUE_) {
++    double F_ivac,dF_ivac,qH_ivac;
++    background_ivac_clock(pba,log(a),&F_ivac,&dF_ivac);
++    qH_ivac = pba->ivac_alpha*(pvecback[pba->index_bg_rho_b]+pvecback[pba->index_bg_rho_cdm])*dF_ivac
++      - pba->ivac_gamma*pow(1./2997.92458,3)*pba->ivac_omega_ref*F_ivac/pvecback[pba->index_bg_H];
++    pvecback[pba->index_bg_Q_ivac] = qH_ivac;
++    dp_dloga -= qH_ivac;
++  }
++
+   /** - compute derivative of H with respect to conformal time */
+   pvecback[pba->index_bg_H_prime] = - (3./2.) * (rho_tot + p_tot) * a + pba->K/a;
+ 
+@@ -652,6 +672,21 @@ int background_functions(
+ 
+ }
+ 
++/**
++ * Clock of the interacting vacuum: linear interpolation of F and dF/dln a in the table read from file.
++ */
++int background_ivac_clock(struct background * pba, double lna, double * F, double * dF) {
++  int i0=0, i1=pba->ivac_n-1, im;
++  double w;
++  if (lna <= pba->ivac_lna[0]) { *F = pba->ivac_F[0]; *dF = pba->ivac_dF[0]; return _SUCCESS_; }
++  if (lna >= pba->ivac_lna[i1]) { *F = pba->ivac_F[i1]; *dF = pba->ivac_dF[i1]; return _SUCCESS_; }
++  while (i1-i0 > 1) { im=(i0+i1)/2; if (pba->ivac_lna[im] > lna) i1=im; else i0=im; }
++  w = (lna-pba->ivac_lna[i0])/(pba->ivac_lna[i1]-pba->ivac_lna[i0]);
++  *F = (1.-w)*pba->ivac_F[i0]+w*pba->ivac_F[i1];
++  *dF = (1.-w)*pba->ivac_dF[i0]+w*pba->ivac_dF[i1];
++  return _SUCCESS_;
++}
++
+ /**
+  * Single place where the fluid equation of state is
+  * defined. Parameters of the function are passed through the
+@@ -918,6 +953,12 @@ int background_free_input(
+ 
+   int k;
+ 
++  if (pba->has_ivac == _TRUE_) {
++    free(pba->ivac_lna);
++    free(pba->ivac_F);
++    free(pba->ivac_dF);
++  }
++
+   if (pba->Omega0_ncdm_tot != 0.) {
+     for (k=0; k<pba->N_ncdm; k++) {
+       free(pba->q_ncdm[k]);
+@@ -1068,6 +1109,10 @@ int background_indices(
+   /* - index for dr */
+   class_define_index(pba->index_bg_rho_dr,pba->has_dr,index_bg,1);
+ 
++  /* - indices for the interacting vacuum */
++  class_define_index(pba->index_bg_rho_ivac,pba->has_ivac,index_bg,1);
++  class_define_index(pba->index_bg_Q_ivac,pba->has_ivac,index_bg,1);
++
+   /* - indices for scalar field */
+   class_define_index(pba->index_bg_phi_scf,pba->has_scf,index_bg,1);
+   class_define_index(pba->index_bg_phi_prime_scf,pba->has_scf,index_bg,1);
+@@ -1167,6 +1212,10 @@ int background_indices(
+   /* -> energy density in DR */
+   class_define_index(pba->index_bi_rho_dr,pba->has_dr,index_bi,1);
+ 
++  /* -> energy densities of CDM and vacuum when they interact */
++  class_define_index(pba->index_bi_rho_cdm,pba->has_ivac,index_bi,1);
++  class_define_index(pba->index_bi_rho_ivac,pba->has_ivac,index_bi,1);
++
+   /* -> energy density in fluid */
+   /* - fluid density, only when w(a) has no analytic integral (see background_w_fld()) */
+   class_define_index(pba->index_bi_rho_fld,(pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP),index_bi,1);
+@@ -2002,6 +2051,13 @@ int background_solve(
+   if (pba->has_dr == _TRUE_) {
+     pba->Omega0_dr = pvecback_integration[pba->index_bi_rho_dr]/pba->H0/pba->H0;
+   }
++  if (pba->has_ivac == _TRUE_) {
++    pba->Omega0_cdm_today = pvecback_integration[pba->index_bi_rho_cdm]/pba->H0/pba->H0;
++    pba->Omega0_ivac = pvecback_integration[pba->index_bi_rho_ivac]/pba->H0/pba->H0;
++    if (pba->background_verbose > 0)
++      printf(" -> interacting vacuum: Omega0_cdm(today) = %g, Omega0_ivac = %g, budget correction needed = %g (input %g)\n",
++             pba->Omega0_cdm_today,pba->Omega0_ivac,pba->Omega0_cdm_today+pba->Omega0_ivac-pba->Omega0_cdm,pba->Omega_ivac_corr);
++  }
+   /* -> scale-invariant growth rate today */
+   D_today = pvecback_integration[pba->index_bi_D];
+ 
+@@ -2108,7 +2164,7 @@ int background_solve(
+   /* Compute the density fraction of non-free-streaming matter (in the minimal LambdaCDM model, this would be just Omega_b + Omega_cdm). This definition takes into account interating, decaying and warm dark matter, but it would need to be refined if some part of the matter component was modelled by the fluid (fld) or the scalar field (scf). */
+   pba->Omega0_nfsm =  pba->Omega0_b;
+   if (pba->has_cdm == _TRUE_)
+-    pba->Omega0_nfsm += pba->Omega0_cdm;
++    pba->Omega0_nfsm += (pba->has_ivac == _TRUE_ ? pba->Omega0_cdm_today : pba->Omega0_cdm);
+   if (pba->has_idm == _TRUE_)
+     pba->Omega0_nfsm += pba->Omega0_idm;
+   if (pba->has_dcdm == _TRUE_)
+@@ -2221,6 +2277,11 @@ int background_initial_conditions(
+     /** - We must add the relativistic contribution from NCDM species */
+     rho_rad += rho_ncdm_rel_tot;
+   }
++  if (pba->has_ivac == _TRUE_) {
++    /* early times: no events yet, CDM scales as a^-3 with the input (early) Omega0_cdm; no vacuum yet */
++    pvecback_integration[pba->index_bi_rho_cdm] = pba->Omega0_cdm*pba->H0*pba->H0*pow(a,-3);
++    pvecback_integration[pba->index_bi_rho_ivac] = 0.;
++  }
+   if (pba->has_dcdm == _TRUE_) {
+     /* Remember that the critical density today in CLASS conventions is H0^2 */
+     pvecback_integration[pba->index_bi_rho_dcdm] =
+@@ -2656,6 +2717,12 @@ int background_derivs(
+   dy[pba->index_bi_D] = y[pba->index_bi_D_prime]/a/H;
+   dy[pba->index_bi_D_prime] = -y[pba->index_bi_D_prime] + 1.5*a*rho_M*y[pba->index_bi_D]/H;
+ 
++  if (pba->has_ivac == _TRUE_) {
++    /** - interacting vacuum: d rho_cdm/dloga = -3 rho_cdm - Q/H ; d rho_ivac/dloga = Q/H */
++    dy[pba->index_bi_rho_cdm] = -3.*y[pba->index_bi_rho_cdm] - pvecback[pba->index_bg_Q_ivac];
++    dy[pba->index_bi_rho_ivac] = pvecback[pba->index_bg_Q_ivac];
++  }
++
+   if (pba->has_dcdm == _TRUE_) {
+     /** - compute dcdm density \f$ d\rho/dloga = -3 \rho - \Gamma/H \rho \f$*/
+     dy[pba->index_bi_rho_dcdm] = -3.*y[pba->index_bi_rho_dcdm] - pba->Gamma_dcdm/H*y[pba->index_bi_rho_dcdm];
+diff --git a/source/input.c b/source/input.c
+index 35ed5b1..174caba 100644
+--- a/source/input.c
++++ b/source/input.c
+@@ -3269,6 +3269,34 @@ int input_read_parameters_species(struct file_content * pfc,
+     pba->Omega0_cdm = ppr->Omega0_cdm_min_synchronous;
+   }
+ 
++  /** 7.x) Source-sink interacting vacuum (ivac). The input omega_cdm is then the EARLY comoving CDM density; the
++      clock file has three columns: ln a, F, dF/dln a (increasing ln a). */
++  class_call(parser_read_string(pfc,"ivac_clock",&string1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  if (flag1 == _TRUE_) {
++    FILE * fivac;
++    int nmax=100000, nr=0;
++    double x1,x2,x3;
++    pba->has_ivac = _TRUE_;
++    class_read_double("ivac_alpha",pba->ivac_alpha);
++    class_read_double("ivac_gamma",pba->ivac_gamma);
++    pba->ivac_omega_ref = pba->Omega0_b*pba->h*pba->h + pba->Omega0_cdm*pba->h*pba->h;
++    class_read_double("ivac_omega_ref",pba->ivac_omega_ref);
++    class_read_double("Omega_ivac_corr",pba->Omega_ivac_corr);
++    class_test(pba->Omega0_cdm <= 0., errmsg, "the interacting vacuum (ivac_clock) needs omega_cdm > 0");
++    class_alloc(pba->ivac_lna,nmax*sizeof(double),errmsg);
++    class_alloc(pba->ivac_F,nmax*sizeof(double),errmsg);
++    class_alloc(pba->ivac_dF,nmax*sizeof(double),errmsg);
++    class_open(fivac,string1,"r",errmsg);
++    while ((nr < nmax) && (fscanf(fivac,"%lf %lf %lf",&x1,&x2,&x3) == 3)) {
++      pba->ivac_lna[nr]=x1; pba->ivac_F[nr]=x2; pba->ivac_dF[nr]=x3; nr++;
++    }
++    fclose(fivac);
++    class_test(nr < 2, errmsg, "could not read the ivac clock file '%s'", string1);
++    pba->ivac_n = nr;
++  }
++
+   /* At this point all the species should be set, and used for the budget equation below */
+ 
+   /** 8) Dark energy
+@@ -3310,6 +3338,7 @@ int input_read_parameters_species(struct file_content * pfc,
+   Omega_tot += pba->Omega0_dcdmdr;
+   Omega_tot += pba->Omega0_idr;
+   Omega_tot += pba->Omega0_ncdm_tot;
++  if (pba->has_ivac == _TRUE_) Omega_tot += pba->Omega_ivac_corr;
+   /* Step 1 */
+   if (flag1 == _TRUE_){
+     pba->Omega0_lambda = param1;
+@@ -6127,6 +6156,15 @@ int input_default_params(struct background *pba,
+   /** 7.1.c) Decay constant */
+   pba->Gamma_dcdm = 0.0;
+   pba->tau_dcdm = 0.0;
++  /** 7.1.x) Interacting vacuum (off by default) */
++  pba->has_ivac = _FALSE_;
++  pba->ivac_alpha = 0.;
++  pba->ivac_gamma = 0.;
++  pba->ivac_omega_ref = 0.;
++  pba->Omega_ivac_corr = 0.;
++  pba->ivac_n = 0;
++  pba->Omega0_cdm_today = 0.;
++  pba->Omega0_ivac = 0.;
+ 
+   /** 7.2) Interacting Dark Matter */
+   /** 7.2.1.a) Current factional density of idm */
+diff --git a/source/perturbations.c b/source/perturbations.c
+index 20e5790..e166167 100644
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -730,6 +730,11 @@ int perturbations_init(
+                        struct perturbations * ppt
+                        ) {
+ 
++  /* the interacting vacuum is implemented only in the synchronous gauge (CDM rest frame) */
++  class_test((pba->has_ivac == _TRUE_) && (ppt->gauge != synchronous),
++             ppt->error_message,
++             "the interacting vacuum (ivac) requires gauge = synchronous");
++
+   /** Summary: */
+ 
+   /** - define local variables */
+@@ -10729,6 +10734,11 @@ int perturbations_derivs(double tau,
+ 
+       if (ppt->gauge == synchronous) {
+         dy[pv->index_pt_delta_cdm] = -metric_continuity; /* cdm density */
++        /* interacting vacuum, geodesic case: energy leaves (or enters) CDM uniformly in the CDM rest frame
++           (delta Q = 0, no momentum transfer), the vacuum is unperturbed in this gauge:
++           delta_cdm' = -h'/2 + a Q / rho_cdm * delta_cdm, with a Q = (a'/a) * (Q/H) */
++        if (pba->has_ivac == _TRUE_)
++          dy[pv->index_pt_delta_cdm] += a_prime_over_a*pvecback[pba->index_bg_Q_ivac]/pvecback[pba->index_bg_rho_cdm]*y[pv->index_pt_delta_cdm];
+       }
+     }
+ 
