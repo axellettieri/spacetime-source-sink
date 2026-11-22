@@ -51,7 +51,7 @@ index 0efe50f..5f5e730 100644
                         struct background * pba,
                         double a,
 diff --git a/source/background.c b/source/background.c
-index 472d8eb..28e4a3d 100644
+index 472d8eb..ed5f43b 100644
 --- a/source/background.c
 +++ b/source/background.c
 @@ -436,7 +436,10 @@ int background_functions(
@@ -189,7 +189,25 @@ index 472d8eb..28e4a3d 100644
    if (pba->has_dcdm == _TRUE_) {
      /* Remember that the critical density today in CLASS conventions is H0^2 */
      pvecback_integration[pba->index_bi_rho_dcdm] =
-@@ -2656,6 +2717,12 @@ int background_derivs(
+@@ -2461,6 +2522,8 @@ int background_output_titles(
+     }
+   }
+   class_store_columntitle(titles,"(.)rho_lambda",pba->has_lambda);
++  class_store_columntitle(titles,"(.)rho_ivac",pba->has_ivac);
++  class_store_columntitle(titles,"(.)Q_ivac/H",pba->has_ivac);
+   class_store_columntitle(titles,"(.)rho_fld",pba->has_fld);
+   class_store_columntitle(titles,"(.)w_fld",pba->has_fld);
+   class_store_columntitle(titles,"(.)rho_ur",pba->has_ur);
+@@ -2537,6 +2600,8 @@ int background_output_data(
+       }
+     }
+     class_store_double(dataptr,pvecback[pba->index_bg_rho_lambda],pba->has_lambda,storeidx);
++    class_store_double(dataptr,pvecback[pba->index_bg_rho_ivac],pba->has_ivac,storeidx);
++    class_store_double(dataptr,pvecback[pba->index_bg_Q_ivac],pba->has_ivac,storeidx);
+     class_store_double(dataptr,pvecback[pba->index_bg_rho_fld],pba->has_fld,storeidx);
+     class_store_double(dataptr,pvecback[pba->index_bg_w_fld],pba->has_fld,storeidx);
+     class_store_double(dataptr,pvecback[pba->index_bg_rho_ur],pba->has_ur,storeidx);
+@@ -2656,6 +2721,12 @@ int background_derivs(
    dy[pba->index_bi_D] = y[pba->index_bi_D_prime]/a/H;
    dy[pba->index_bi_D_prime] = -y[pba->index_bi_D_prime] + 1.5*a*rho_M*y[pba->index_bi_D]/H;
  
