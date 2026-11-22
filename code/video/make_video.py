@@ -121,3 +121,30 @@ if __name__ == '__main__':
     if '4' in which: scene_split('s4.mp4', A, B, 240 / emax, len(T['t2']))
     if '5' in which: scene_question('s5.mp4', A, 240 / emax)
     if '6' in which: scene_end('s6.mp4')
+
+def scene_bang2(path, A2):
+    """big bang in slow motion: every step of the first 300 interpolated, then faster up to step 6000"""
+    from interp import at
+    keys = np.array(sorted(A2)); emax = max(ext_of(A2[k]) for k in keys)
+    n = 600; e = Enc(path); cen = Smooth(0.25); sc = Smooth(0.12); last = None
+    for i in range(n):
+        t = float(np.expm1(np.interp(i, [0, 150, 240, 300, 599], np.log1p([0, 8, 40, 300, 6000]))))
+        fr, _ = at(A2, keys, t)
+        Xc = fr['X'][fr.get('Xw', np.ones(len(fr['X']))) > 0.5] if len(fr['X']) > 3 else fr['X']
+        c = cen(Xc.mean(0)); ext = np.percentile(np.linalg.norm(Xc - c, axis=1), 98) if len(Xc) > 3 else 0.5
+        scale = 430 / sc(max(ext, 0.22 * emax))
+        img = tone(draw_graph(fr, W, H, W / 2, H / 2 - 20, 430, ROT * i / FPS, scale=scale, center=c))
+        im = Image.fromarray(to8(img * min(1, (i + 1) / 10)))
+        text(im, (50, 46), 'Space created by events · graph model', 24, FONT, fill=(170, 180, 200))
+        counters(im, W - 50, 46, int(t), fr['V'])
+        caption(im, '4 points of space, 300 hot particles', window(i, 8, 110))
+        caption(im, 'Each event (two particles meeting)\nturns heat into new space', window(i, 120, 330))
+        caption(im, 'Masses (gold) absorb space back.\nNo dark energy anywhere.', window(i, 400, n + 15), y=860)
+        a = window(i, 430, n + 15)
+        if a: text(im, (W // 2, 990), 'In its continuum version the model fits Planck, DESI and\nsupernovae at least as well as ΛCDM (paper and data: link at the end).',
+                   24, FONT, fill=(170, 180, 200), alpha=a, anchor='ma', spacing=8)
+        e.put(im); last = (img, int(t), fr['V'])
+    e.close(); return last
+
+if __name__ == '__main__' and 'bang2' in sys.argv:
+    last = scene_bang2('s2.mp4', load('A2')); scene_whatif('s3.mp4', last)

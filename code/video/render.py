@@ -33,9 +33,11 @@ def draw_graph(fr, w, h, cx, cy, rmax, th, glow=1.0, scale=None, center=None):
         a = X[E[:, 0]]; b = X[E[:, 1]]
         P = (a[None] * (1 - SAMP)[:, None, None] + b[None] * SAMP[:, None, None]).reshape(-1, 3)
         z = P[:, 2]; br = 0.25 + 0.75 * (z + 1) / 2
+        if 'Ew' in fr: br = br * np.tile(fr['Ew'], len(SAMP))
         dens = 0.16 * min(1.0, (2500 / max(V, 1)) ** 0.5) * 2.4
         splat(buf, cx + r * P[:, 0], cy - r * P[:, 1], br * dens, EDGE)
     z = X[:, 2]; br = 0.25 + 0.75 * (z + 1) / 2
+    if 'Xw' in fr: br = br * fr['Xw']
     splat(buf, cx + r * X[:, 0], cy - r * X[:, 1], br * 0.35, NODE)
     if len(fr['O']):
         Op = X[fr['O'][:, 0]]; m = fr['O'][:, 1].astype(np.float32); zb = 0.45 + 0.55 * (Op[:, 2] + 1) / 2

@@ -9,7 +9,7 @@ src = src.replace("if __name__=='__main__':", "if False:")
 g = {'__name__': 'e5v'}; exec(compile(src, 'e5v', 'exec'), g)
 name, TC, tfile, passi = sys.argv[1], float(sys.argv[2]), sys.argv[3], int(sys.argv[4])
 targets = sorted(set(json.load(open(tfile))))
-g['OGNI'] = 2
+g['OGNI'] = int(__import__('os').environ.get('OGNI', '2'))
 tset = set(targets); frames = {}; prev = {}
 
 from scipy.ndimage import gaussian_filter, map_coordinates
@@ -66,7 +66,7 @@ def osserva(t, R, objs):
     prev = {v: X[i] for i, v in enumerate(vs)}
     ix = {v: i for i, v in enumerate(vs)}
     ob = np.array([(ix[p], mm) for p, mm, ee in objs], dtype=np.int32)
-    frames[t] = dict(X=X.astype(np.float32), E=edges, O=ob, V=len(vs))
+    frames[t] = dict(X=X.astype(np.float32), E=edges, O=ob, V=len(vs), ids=np.array(vs, dtype=np.int64))
 
 g['esegui'](300, 0.02, 0.9, 0.05, 0.005, passi, TC, 0.01, 1, verbose=False, osserva=osserva)
 pickle.dump(frames, open('frames_%s.pkl' % name, 'wb'))
