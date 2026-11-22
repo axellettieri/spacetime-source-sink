@@ -8,6 +8,6 @@ export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=1
 mkdir -p catene log
 for m in ivac lcdm w0wa; do
   if pgrep -f "cobaya-run -r $m.yaml" > /dev/null; then echo "$m: already running"; continue; fi
-  nohup mpirun -n 4 --bind-to none cobaya-run -r $m.yaml > log/$m.log 2>&1 &
+  setsid nohup mpirun -n 4 --bind-to none cobaya-run -r $m.yaml > log/$m.log 2>&1 < /dev/null &
   echo "$m: started (log in log/$m.log)"
 done
