@@ -1,15 +1,31 @@
 #!/bin/bash
-# Launches (or resumes, if already started) the three chains in the background: source-sink model, LCDM, w0wa.
-# Each model: 4 MPI chains x 1 thread. With 32 GB of RAM only two models fit at once (about 2.8 GB per chain):
-# by default ivac and lcdm; w0wa afterwards with:  bash lancia.sh w0wa
-# Safe to close the terminal. Relaunching this script resumes from where it stopped (e.g. after a reboot).
+# Launches or resumes the chains, automatically and in order. Safe to run any time (also from cron every 20 minutes):
+#  - at most two models at once (32 GB of RAM): first ivac and lcdm, then w0wa as soon as one of them has converged;
+#  - a model that has converged (cobaya writes 'converged: true' in catene/<model>.checkpoint) is not relaunched;
+#  - when all three have converged, it runs the precise best fit (minimize) of each model, one at a time.
+# Force specific models:  bash lancia.sh w0wa
 QUI="$(cd "$(dirname "$0")" && pwd)"; cd "$QUI"
 source ~/cosmo-venv/bin/activate
 export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=1
 mkdir -p catene log
-MODELLI="${@:-ivac lcdm}"
-for m in $MODELLI; do
-  if pgrep -f "cobaya-run -r $m.yaml" > /dev/null; then echo "$m: already running"; continue; fi
-  setsid nohup mpirun -n 4 --bind-to none cobaya-run -r $m.yaml > log/$m.log 2>&1 < /dev/null &
-  echo "$m: started (log in log/$m.log)"
+finito() { grep -qs "converged: true" "catene/$1.checkpoint"; }
+gira() { pgrep -f "cobaya-run -r $1.yaml" > /dev/null || pgrep -f "cobaya-run -M -r catene/$1.updated" > /dev/null; }
+avvia() { setsid nohup mpirun -n 4 --bind-to none cobaya-run -r $1.yaml >> log/$1.log 2>&1 < /dev/null & echo "$1: started (log in log/$1.log)"; }
+if [ $# -gt 0 ]; then
+  for m in "$@"; do gira $m && echo "$m: already running" || avvia $m; done; exit 0
+fi
+attivi=0; for m in ivac lcdm w0wa; do gira $m && attivi=$((attivi+1)); done
+for m in ivac lcdm w0wa; do
+  if finito $m; then echo "$m: converged"; continue; fi
+  if gira $m; then echo "$m: running"; continue; fi
+  if [ $attivi -lt 2 ]; then avvia $m; attivi=$((attivi+1)); else echo "$m: waiting for a free slot"; fi
 done
+if finito ivac && finito lcdm && finito w0wa && [ $attivi -eq 0 ]; then
+  for m in ivac lcdm w0wa; do
+    if [ ! -s catene/$m.minimum ]; then
+      setsid nohup mpirun -n 4 --bind-to none cobaya-run -M -r catene/$m.updated.yaml > log/${m}_minimo.log 2>&1 < /dev/null &
+      echo "$m: best-fit search started (log/${m}_minimo.log)"; exit 0
+    fi
+  done
+  echo "ALL DONE: chains converged and best fits in catene/*.minimum"
+fi

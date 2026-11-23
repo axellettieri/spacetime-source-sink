@@ -7,7 +7,8 @@ QUI="$(cd "$(dirname "$0")" && pwd)"; cd "$QUI"
 source ~/cosmo-venv/bin/activate
 for m in ivac lcdm w0wa; do
   r=$(grep -o "R-1 = [0-9.e+-]* after [0-9]* accepted" log/$m.log 2>/dev/null | tail -1)
-  run=$(pgrep -f "cobaya-run -r $m.yaml" > /dev/null && echo running || echo stopped)
+  run=$(pgrep -f "cobaya-run -r $m.yaml" > /dev/null && echo running || (grep -qs "converged: true" catene/$m.checkpoint && echo DONE || echo waiting))
+  pgrep -f "cobaya-run -M -r catene/$m" > /dev/null && run=bestfit
   python - "$m" "$r" "$run" <<'PY'
 import sys, glob, numpy as np
 m, r, run = sys.argv[1:4]; n = 0; acc = 0; best = None
@@ -21,3 +22,5 @@ r = r.split(' after')[0] if r else 'R-1 not computed yet'
 print('%-5s %-8s accepted %6d  steps %7d   %-22s best -2lnP %s' % (m, run, acc, n, r, '%.2f' % best if best else '-'))
 PY
 done
+for m in ivac lcdm w0wa; do [ -s catene/$m.minimum ] && echo "$m best fit: $(grep -m1 -i "chi2\|minuslogpost" catene/$m.minimum)"; done
+exit 0
