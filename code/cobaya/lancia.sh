@@ -8,7 +8,7 @@ QUI="$(cd "$(dirname "$0")" && pwd)"; cd "$QUI"
 source ~/cosmo-venv/bin/activate
 export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=1
 mkdir -p catene log
-finito() { grep -qs "converged: true" "catene/$1.checkpoint"; }
+finito() { grep -qs "converged: true" "catene/$1.checkpoint" || [ -e "catene/$1.fatto" ]; }   # .fatto = stopped by hand, close enough
 gira() { pgrep -f "cobaya-run -r $1.yaml" > /dev/null || pgrep -f "cobaya-run -M -r catene/$1.updated" > /dev/null; }
 avvia() { setsid nohup mpirun -n 4 --bind-to none cobaya-run -r $1.yaml >> log/$1.log 2>&1 < /dev/null & echo "$1: started (log in log/$1.log)"; }
 if [ $# -gt 0 ]; then
