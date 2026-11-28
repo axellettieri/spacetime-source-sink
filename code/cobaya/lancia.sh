@@ -6,7 +6,7 @@
 # Force specific models:  bash lancia.sh w0wa
 QUI="$(cd "$(dirname "$0")" && pwd)"; cd "$QUI"
 source ~/cosmo-venv/bin/activate
-export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=1
+export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=${THREADS:-1}   # THREADS=4 bash lancia.sh ivac : 4 threads per chain when a model runs alone
 mkdir -p catene log
 finito() { grep -qs "converged: true" "catene/$1.checkpoint" || [ -e "catene/$1.fatto" ]; }   # .fatto = stopped by hand, close enough
 gira() { pgrep -f "cobaya-run -r $1.yaml" > /dev/null || pgrep -f "cobaya-run -M -r catene/$1.updated" > /dev/null; }
