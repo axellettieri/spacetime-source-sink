@@ -8,7 +8,7 @@ source ~/cosmo-venv/bin/activate
 for m in ivac lcdm w0wa; do
   r=$(grep -o "R-1 = [0-9.e+-]* after [0-9]* accepted" log/$m.log 2>/dev/null | tail -1)
   run=$(pgrep -f "cobaya-run -r $m.yaml" > /dev/null && echo running || ( (grep -qs "converged: true" catene/$m.checkpoint || [ -e catene/$m.fatto ]) && echo DONE || echo waiting))
-  pgrep -f "cobaya-run -M -r catene/$m" > /dev/null && run=bestfit
+  pgrep -f "cobaya-run -M -f catene/$m" > /dev/null && run=bestfit
   python - "$m" "$r" "$run" <<'PY'
 import sys, glob, numpy as np
 m, r, run = sys.argv[1:4]; n = 0; acc = 0; best = None

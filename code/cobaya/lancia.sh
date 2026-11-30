@@ -9,7 +9,7 @@ source ~/cosmo-venv/bin/activate
 export COBAYA_PACKAGES_PATH=~/cosmo-packages OMP_NUM_THREADS=${THREADS:-1}   # THREADS=4 bash lancia.sh ivac : 4 threads per chain when a model runs alone
 mkdir -p catene log
 finito() { grep -qs "converged: true" "catene/$1.checkpoint" || [ -e "catene/$1.fatto" ]; }   # .fatto = stopped by hand, close enough
-gira() { pgrep -f "cobaya-run -r $1.yaml" > /dev/null || pgrep -f "cobaya-run -M -r catene/$1.updated" > /dev/null; }
+gira() { pgrep -f "cobaya-run -r $1.yaml" > /dev/null || pgrep -f "cobaya-run -M -f catene/$1.updated" > /dev/null; }
 avvia() { setsid nohup mpirun -n 4 --bind-to none cobaya-run -r $1.yaml >> log/$1.log 2>&1 < /dev/null & echo "$1: started (log in log/$1.log)"; }
 if [ $# -gt 0 ]; then
   for m in "$@"; do gira $m && echo "$m: already running" || avvia $m; done; exit 0
@@ -23,7 +23,8 @@ done
 if finito ivac && finito lcdm && finito w0wa && [ $attivi -eq 0 ]; then
   for m in ivac lcdm w0wa; do
     if [ ! -s catene/$m.minimum ]; then
-      setsid nohup mpirun -n 4 --bind-to none cobaya-run -M -r catene/$m.updated.yaml > log/${m}_minimo.log 2>&1 < /dev/null &
+      # -M: start from the best point of the chain; -f only replaces old best-fit files (the minimizer cannot resume)
+      setsid nohup mpirun -n 4 --bind-to none cobaya-run -M -f catene/$m.updated.yaml >> log/${m}_minimo.log 2>&1 < /dev/null &
       echo "$m: best-fit search started (log/${m}_minimo.log)"; exit 0
     fi
   done
