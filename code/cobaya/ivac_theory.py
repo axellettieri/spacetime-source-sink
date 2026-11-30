@@ -46,34 +46,32 @@ class ivac_classy(classy):
         return c.Omega_Lambda(), need, bg
 
     def _closure(self, a):
-        corr = self._corr
+        # Deterministic: always the same starting point and tight tolerances, so that the result does not depend
+        # on the previously computed point (needed by the minimizer, which re-evaluates its best point).
+        corr = 0.69
 
         def F(h):
             nonlocal corr
-            for _ in range(8):
+            for _ in range(40):
                 lam, need, bg = self._bg_run(a, h, corr)
-                if abs(lam) < 1e-9:
+                if abs(lam) < 1e-10:
                     break
                 corr += lam
             return need - corr, bg
 
-        h0 = self._h
-        h1 = h0 - 0.003
+        h0, h1 = 0.68, 0.675
         f0, _ = F(h0)
-        if abs(f0) < self.closure_tol:
-            h1, f1, bg = h0, f0, _
+        for _it in range(50):
+            f1, bg = F(h1)
+            if abs(f1) < self.closure_tol:
+                break
+            if f1 == f0:
+                raise self.classy_module.CosmoComputationError('ivac closure: flat step')
+            h0, h1, f0 = h1, h1 - f1 * (h1 - h0) / (f1 - f0), f1
+            if not 0.3 < h1 < 1.2:
+                raise self.classy_module.CosmoComputationError('ivac closure: H0 out of range')
         else:
-            for _it in range(30):
-                f1, bg = F(h1)
-                if abs(f1) < self.closure_tol:
-                    break
-                if f1 == f0:
-                    raise self.classy_module.CosmoComputationError('ivac closure: flat step')
-                h0, h1, f0 = h1, h1 - f1 * (h1 - h0) / (f1 - f0), f1
-                if not 0.3 < h1 < 1.2:
-                    raise self.classy_module.CosmoComputationError('ivac closure: H0 out of range')
-            else:
-                raise self.classy_module.CosmoComputationError('ivac closure did not converge')
+            raise self.classy_module.CosmoComputationError('ivac closure did not converge')
         self._h, self._corr = h1, corr
         rc = bg['(.)rho_crit'][-1]
         om_nu = a.get('m_ncdm', 0.06) / 93.14
