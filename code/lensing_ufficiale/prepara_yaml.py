@@ -4,7 +4,7 @@ lensing nuisance parameters with their official priors. The sampler is the minim
 without lensing (catene/<model>.minimum).
 Usage (in the run folder on ai-one): python prepara_yaml.py <kids|des|both> lcdm w0wa ivac
 Results in catene/<model>_<kids|des|both>.*"""
-import sys, yaml, numpy as np
+import sys, os, yaml, numpy as np
 
 which = sys.argv[1]
 for model in sys.argv[2:]:
@@ -44,7 +44,10 @@ for model in sys.argv[2:]:
         P['des_a1'] = {'prior': {'min': -1., 'max': 3.}, 'ref': 0.3, 'proposal': 0.2}
         P['des_alpha1'] = {'prior': {'dist': 'norm', 'loc': 0., 'scale': 3.}, 'ref': 0., 'proposal': 0.5}
         info['likelihood']['shear_like.DESY6Shear'] = {'python_path': '.', 'data_file': 'dati_lente/des_y6_shear.npz'}
-    info['sampler'] = {'minimize': {'method': 'bobyqa', 'best_of': 1}}
+    # scales for the minimizer: the proposal covariance learned by the chains without lensing (lensing nuisance
+    # parameters not in it take their 'proposal' width)
+    cov = next((c for c in (f'catene/{model}.covmat', f'{model}.covmat') if os.path.exists(c)), None)
+    info['sampler'] = {'minimize': dict({'method': 'bobyqa', 'best_of': 1}, **({'covmat': cov} if cov else {}))}
     info['output'] = f'catene/{model}_{which}'
     yaml.safe_dump(info, open(f'{model}_{which}.yaml', 'w'), sort_keys=False)
     print('written', f'{model}_{which}.yaml')
