@@ -1,0 +1,24 @@
+[ivac_theory.ivac_classy] `classy` module loaded successfully from /usr/local/lib/python3.13/dist-packages/classy
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+/home/claude/spacetime-source-sink/code/lensing_ufficiale/profilo_rapido.py:64: RuntimeWarning: overflow encountered in scalar multiply
+  return -2 * sum(lp.loglikes), -2 * lp.logpost
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2540: RuntimeWarning: invalid value encountered in scalar multiply
+  tmp2 = (x - v) * (fx - fw)

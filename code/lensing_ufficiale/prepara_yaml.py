@@ -13,7 +13,7 @@ for model in sys.argv[2:]:
     if 'classy' in th:                                  # LCDM, w0wa: classy plus the rho_m(z) product
         th['ivac_theory.classy_bg'] = dict(th.pop('classy'), python_path='.')
     tname = next(iter(th))
-    th[tname]['extra_args'].update(hmcode_version='2020_baryonic_feedback', nonlinear_min_k_max=20.)
+    th[tname]['extra_args'].update(hmcode_version='2020_baryonic_feedback', nonlinear_min_k_max=60.)
     best = {}
     for line in open(f'catene/{model}.minimum'):
         p = line.split()

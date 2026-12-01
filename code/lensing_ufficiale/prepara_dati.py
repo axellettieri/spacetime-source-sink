@@ -3,13 +3,14 @@
 KiDS-Legacy (Wright et al. 2025): COSEBIs E_n, n = 1..6, theta 2-300 arcmin (fiducial statistic), covariance,
 n(z) of the 6 bins, covariance of the n(z) shifts, mass-dependent IA prior (CosmoPipe), W_n filter tables.
 DES Y6 (DES Collaboration 2026, public data vector shipped with cosmosis-standard-library): xi+ and xi- of the
-4 source bins with the official LCDM scale cuts, covariance block, n(z) and the n(z) mode basis, joint prior of
+4 source bins with the official scale cuts of the DES Y6 cosmic-shear analysis with NLA intrinsic alignments
+(267 points; read from the header of the official NLA chain, shear_nla_wolensbin2_lcdm_DV0723_R0723.txt), covariance block, n(z) and the n(z) mode basis, joint prior of
 the shear calibration and n(z) mode amplitudes.
-Usage: python prepara_dati.py <KiDS release folder> <cosmosis-standard-library folder> <CosmoPipe folder>"""
+Usage: python prepara_dati.py <KiDS release folder> <cosmosis-standard-library folder> <CosmoPipe folder> <DES NLA chain>"""
 import sys, re, numpy as np
 from astropy.io import fits
 
-kids, csl, cpipe = sys.argv[1:4]
+kids, csl, cpipe, deschain = sys.argv[1:5]
 
 # ---------------- KiDS-Legacy COSEBIs ----------------
 h = fits.open(f'{kids}/data/KiDS_Legacy_cosebis.fits')
@@ -40,8 +41,10 @@ print('KiDS: %d data points' % keep.sum())
 f = f'{csl}/likelihood/des-y6/3x2pt/3x2pt_2025-07-28-20h_UNBLINDED_wmask_nob2.fits'
 h = fits.open(f)
 cuts = {}
-for line in open(f'{csl}/examples/desy6/desy6-3x2pt-scale-cuts.ini'):
-    m = re.match(r'\s*angle_range_(xi[pm])_(\d)_(\d)\s*=\s*([\d.]+)\s+([\d.]+)', line)
+for line in open(deschain):
+    if not line.startswith('#'):
+        break
+    m = re.match(r'#*\s*angle_range_(xi[pm])_(\d)_(\d)\s*=\s*([\d.]+)\s+([\d.]+)', line)
     if m:
         cuts[(m[1], int(m[2]), int(m[3]))] = (float(m[4]), float(m[5]))
 sel, rows = [], []

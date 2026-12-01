@@ -11,8 +11,9 @@ Written for this project, following the official pipelines (cosmosis-standard-li
   - n(z) uncertainties: KiDS correlated shifts (official prior); DES n(z) modes jointly with the shear
     calibration m (official joint prior);
   - Gaussian likelihood with the official covariance.
-Differences from the official pipelines: CLASS instead of CAMB/CosmoPower, flat-sky Hankel transform for xi+/-
-(full-sky Legendre sums in DES), NLA instead of TATT for DES. These are checked by reproducing the published
+Differences from the official pipelines: CLASS instead of CAMB/CosmoPower. The xi+/- transform is the official
+full-sky bin-averaged one (legendre_csl.py, from cosmosis-standard-library). DES: NLA model and NLA scale cuts
+(one of the two fiducial DES Y6 cosmic-shear analyses). These are checked by reproducing the published
 LCDM results (see verifica.py).
 
 The theory must provide 'rho_m_class' (matter density in CLASS units, Mpc^-2): see classy_bg in ivac_theory.py.
@@ -29,7 +30,7 @@ ARCMIN = np.pi / 180 / 60
 class _ShearBase(Likelihood):
     data_file: str = ''
     zmax: float = 4.0
-    nchi: int = 300
+    nchi: int = 1200
     lmax: float = 1e5
 
     def initialize(self):
@@ -41,7 +42,7 @@ class _ShearBase(Likelihood):
 
     def get_requirements(self):
         zp = np.concatenate([[0.], np.linspace(0.02, self.zmax, 90)])
-        return {'Pk_interpolator': {'z': zp, 'k_max': 50., 'nonlinear': (True, False),
+        return {'Pk_interpolator': {'z': zp, 'k_max': 100., 'nonlinear': (True, False),
                                     'vars_pairs': [('delta_tot', 'delta_tot')]},
                 'comoving_radial_distance': {'z': self.zg},
                 'rho_m_class': {'z': self.zg},
@@ -149,15 +150,21 @@ class DESY6Shear(_ShearBase):
     def setup(self):
         d = self.d
         self.L = np.linalg.cholesky(d['cov_prior'])
-        # bin-averaged flat-sky Bessel kernels on an integer-ell grid: xi = sum_l l/(2pi) C_l J(l theta)
-        self.li = np.arange(1, 40001, dtype=float)
+        # bin-averaged full-sky Legendre kernels, as in the official pipeline (cosmosis cl_to_xi_fullsky, ell_max 40000,
+        # high-ell filter 0.75): xi_pm(bin) = sum_l K_pm(bin, l) C_l
+        import os, sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from legendre_csl import get_legfactors_22_binav, apply_filter
+        lmax = 40000
+        self.li = np.arange(lmax + 1, dtype=float)
+        cache = {}
         rows = []
         for pm, t1, t2 in zip(d['pm'], d['tmin'], d['tmax']):
-            th = np.linspace(t1, t2, self.nsub) * ARCMIN
-            wt = th / th.sum()
-            x = self.li[None, :] * th[:, None]
-            J = j0(x) if pm == 0 else jv(4, x)
-            rows.append((wt[:, None] * J).sum(axis=0) * self.li / (2 * np.pi))
+            key = (round(t1, 6), round(t2, 6))
+            if key not in cache:
+                fp, fm = get_legfactors_22_binav(self.li.astype(int), np.array([t1, t2]) * ARCMIN)
+                cache[key] = (apply_filter(lmax, 0.75, fp)[0], apply_filter(lmax, 0.75, fm)[0])
+            rows.append(cache[key][pm])
         self.K = np.array(rows)
 
     def theory(self, p):
@@ -181,6 +188,6 @@ class DESY6Shear(_ShearBase):
         cache = {}
         for r, (pm, b1, b2) in enumerate(zip(d['pm'], d['bin1'], d['bin2'])):
             if (b1, b2) not in cache:
-                cache[(b1, b2)] = np.interp(np.log(self.li), lnl, cl[(b1, b2)])
+                cache[(b1, b2)] = np.interp(np.log(np.maximum(self.li, 1.)), lnl, cl[(b1, b2)])
             out[r] = self.K[r] @ cache[(b1, b2)] * (1 + m[b1 - 1]) * (1 + m[b2 - 1])
         return out

@@ -16,7 +16,7 @@ for line in open(MIN):
         vals[p[2]] = float(p[1])
 
 extra = {'N_ur': 2.0328, 'N_ncdm': 1, 'm_ncdm': 0.06, 'non_linear': 'hmcode',
-         'hmcode_version': '2020_baryonic_feedback', 'nonlinear_min_k_max': 20.}
+         'hmcode_version': '2020_baryonic_feedback', 'nonlinear_min_k_max': 60.}
 cosmo = {k: vals[k] for k in ('n_s', 'omega_b', 'omega_cdm', 'tau_reio')}
 cosmo['A_s'] = 1e-10 * np.exp(vals['logA'])
 if model == 'ivac':

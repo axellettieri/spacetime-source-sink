@@ -17,7 +17,7 @@ h = g('cosmological_parameters--h0')
 info = {
     'theory': {'ivac_theory.classy_bg': {'python_path': TH, 'extra_args': {
         'N_ur': 2.0328, 'N_ncdm': 1, 'm_ncdm': 0.06, 'non_linear': 'hmcode', 'hmcode_version': '2020_baryonic_feedback',
-        'tau_reio': 0.055, 'nonlinear_min_k_max': 20.}}},
+        'tau_reio': 0.055, 'nonlinear_min_k_max': 60.}}},
     'likelihood': {'shear_like.KiDSLegacy': {'python_path': '.', 'data_file': DATA + '/kids_legacy_cosebis.npz'}},
     'params': dict({'omega_b': g('cosmological_parameters--ombh2'), 'omega_cdm': g('cosmological_parameters--omch2'),
                     'h': h, 'n_s': g('cosmological_parameters--n_s'), 'A_s': 1e-10 * np.exp(g('COSMOLOGICAL_PARAMETERS--A_S')),
