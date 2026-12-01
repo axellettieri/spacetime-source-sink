@@ -4,11 +4,9 @@
 
 **A source–sink cosmological model, tested against Planck, DESI DR2 and supernova data**
 
-![Toy graph model: space created by events and absorbed by masses](media/big_bang.gif)
-
-*Visualization of the toy graph model (experiment 5). The bounce is a hypothesis, not a result. Full video with sound: [`media/space_from_events.mp4`](media/space_from_events.mp4).*
-
 https://github.com/user-attachments/assets/6d67d64c-ee3d-48f8-9f8c-95ca485e37e0
+
+*Visualization of the toy graph model (experiment 5). The bounce is a hypothesis, not a result. Full-resolution file: [`media/space_from_events.mp4`](media/space_from_events.mp4).*
 
 Pasquale Axel Lettieri ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com)
 
