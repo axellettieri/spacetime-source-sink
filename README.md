@@ -8,7 +8,9 @@
 
 *Visualization of the toy graph model (experiment 5). The bounce is a hypothesis, not a result. Full video with sound: [`media/space_from_events.mp4`](media/space_from_events.mp4).*
 
-<!-- VIDEO: drag the mp4 here in the GitHub web editor to get an inline player -->
+
+
+
 
 Pasquale Axel Lettieri ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com)
 
