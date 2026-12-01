@@ -17,7 +17,33 @@ _BG_KEYS = ('omega_b', 'omega_cdm', 'A_s', 'ln10^{10}A_s', 'n_s', 'tau_reio', 'N
 _MINE = ('Omega_ivac_corr', 'Omega_cdm_today', 'Omega_ivac', 'Omega_m_today', 'omegam_today', 'S8_today')
 
 
-class ivac_classy(classy):
+class classy_bg(classy):
+    """cobaya 'classy' plus one extra product, 'rho_m_class': the matter density rho_b + rho_cdm + non-relativistic
+    neutrinos, in CLASS units (Mpc^-2, i.e. 8 pi G rho / 3 c^2), at the requested redshifts. Needed by the
+    weak-lensing likelihoods because in the source-sink model matter is not conserved (rho_m != rho_m0 (1+z)^3)."""
+
+    def must_provide(self, **requirements):
+        if 'rho_m_class' in requirements:
+            self._rho_z = np.atleast_1d(requirements.pop('rho_m_class')['z'])
+        return super().must_provide(**requirements)
+
+    def calculate(self, state, want_derived=True, **params_values_dict):
+        ok = super().calculate(state, want_derived, **params_values_dict)
+        if ok is False or getattr(self, '_rho_z', None) is None:
+            return ok
+        bg = self.classy.get_background()
+        z = bg['z'][::-1]
+        rho = bg['(.)rho_b'] + bg['(.)rho_cdm']
+        if '(.)rho_ncdm[0]' in bg:
+            rho = rho + bg['(.)rho_ncdm[0]'] - 3 * bg['(.)p_ncdm[0]']
+        state['rho_m_class'] = np.interp(self._rho_z, z, rho[::-1])
+        return ok
+
+    def get_rho_m_class(self, z):
+        return np.interp(np.atleast_1d(z), self._rho_z, self.current_state['rho_m_class'])
+
+
+class ivac_classy(classy_bg):
     clock_file: str = 'clock_fine.dat'   # columns: ln a, F (collapsed fraction), dF/dln a
     closure_tol: float = 1e-7
 

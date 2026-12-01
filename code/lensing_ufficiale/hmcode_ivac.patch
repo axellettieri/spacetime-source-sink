@@ -1,0 +1,145 @@
+diff --git a/external/HMcode/hmcode.c b/external/HMcode/hmcode.c
+index 54df307..f1cfe90 100644
+--- a/external/HMcode/hmcode.c
++++ b/external/HMcode/hmcode.c
+@@ -751,6 +751,8 @@ int hmcode_compute(
+                            ratio_m = pow(pba->h*mass[index_mass_p]/mb,2.); //hmod%nbar
+                            fb = pba->Omega0_b/pba->Omega0_m;
+                            fc = pba->Omega0_cdm/pba->Omega0_m;
++                           /* ivac: Omega0_cdm is the early-time value; the CDM in halos today is Omega0_cdm_today */
++                           if (pba->has_ivac == _TRUE_) fc = pba->Omega0_cdm_today/pba->Omega0_m;
+                            fs = sb;
+                            DMONLY_halo_mass_fraction = fc+(fb-fs)*ratio_m/(1.+ratio_m);
+ 
+@@ -2354,6 +2356,9 @@ int hmcode_noradiation_growth_init(
+   phg->Omega_cdm = pba->Omega0_m-pba->Omega0_b;//pba->Omega0_cdm;
+   phg->Omega_b = pba->Omega0_b;
+   phg->Omega_v = pba->Omega0_lambda;
++  /* source-sink model (ivac): the interacting vacuum (w = -1) must be seen by HMcode's growth integration,
++     otherwise Omega_v = 0 and HMcode assumes a matter-only universe. Approximation: vacuum treated as constant. */
++  if (pba->has_ivac == _TRUE_) phg->Omega_v += pba->Omega0_ivac;
+   Omega_nu_rad = pba->Omega0_g*pba->Neff*7./8.*pow(4./11.,4./3.);
+ 
+   phg->Omega_nu = Omega_nu_rad;
+@@ -2377,6 +2382,108 @@ int hmcode_noradiation_growth_init(
+              phw->phg->error_message,
+              pfo->error_message);
+ 
++  /* source-sink model (ivac): replace HMcode's approximate growth history by the true one */
++  if (pba->has_ivac == _TRUE_) {
++    class_call(hmcode_ivac_growth(pba, pfo, phw),
++               pfo->error_message,
++               pfo->error_message);
++  }
++
++  return _SUCCESS_;
++}
++
++/**
++ * Source-sink model (ivac). HMcode integrates its own growth equation for a universe with conserved matter and
++ * a constant vacuum. In the source-sink model the vacuum exchanges energy with matter and the smooth matter
++ * returned by the sink dilutes the density contrast, so the true growth is very different at late times.
++ * Here, for all scale factors covered by the linear power spectrum table (z <= z_max_pk), the growth is taken
++ * from CLASS itself: D(a) = sqrt(P_lin(k_ref, a)), joined continuously to HMcode's growth at earlier times (where
++ * the exchange is negligible), and Omega_m(a) is taken from the CLASS background. All dependent tables
++ * (g(a)/a, accumulated growth, normalised growth and its inverse) are rebuilt.
++ * Set the environment variable IVAC_HMCODE_GROWTH=const to keep HMcode's own growth (vacuum treated as constant).
++ */
++int hmcode_ivac_growth(
++                       struct background *pba,
++                       struct fourier *pfo,
++                       struct hmcode_workspace *phw
++                       ){
++  struct hmcode_growth *phg = phw->phg;
++  int i, j, ik, index_pk, last_index = 0;
++  double kref = 0.02, a_match, tau, lntau, lnP, lnP_match, g_match, z, w;
++  double *g, *pvecback;
++  const char * mode = getenv("IVAC_HMCODE_GROWTH");
++
++  if (mode != NULL && strcmp(mode, "const") == 0) return _SUCCESS_;
++  if (pfo->ln_tau_size < 2) return _SUCCESS_;
++
++  index_pk = (pfo->has_pk_cb == _TRUE_) ? pfo->index_pk_cb : pfo->index_pk_m;
++  ik = 0;
++  while (ik < pfo->k_size-1 && pfo->k[ik] < kref) ik++;
++
++  class_alloc(g, phg->a_size*sizeof(double), pfo->error_message);
++  class_alloc(pvecback, pba->bg_size*sizeof(double), pfo->error_message);
++
++  /* earliest time in the linear table: joining point */
++  class_call(background_z_of_tau(pba, exp(pfo->ln_tau[0]), &z), pba->error_message, pfo->error_message);
++  a_match = 1./(1.+z) * 1.0001;
++
++  /* HMcode growth g(a) (growth_table holds g/a) and its value at the joining point (linear interpolation) */
++  for (i = 0; i < phg->a_size; i++) g[i] = phg->growth_table[i*phg->gt_size+phg->index_gt_g]*phg->a_table[i];
++  j = 0;
++  while (j < phg->a_size-2 && phg->a_table[j+1] < a_match) j++;
++  w = (a_match-phg->a_table[j])/(phg->a_table[j+1]-phg->a_table[j]);
++  g_match = g[j]*(1.-w) + g[j+1]*w;
++
++  /* ln P_lin(kref) at the joining point */
++  lnP_match = pfo->ln_pk_l[index_pk][0*pfo->k_size+ik];
++
++  for (i = 0; i < phg->a_size; i++) {
++    if (phg->a_table[i] < a_match) continue;
++    z = 1./phg->a_table[i]-1.;
++    if (z < 0.) z = 0.;
++    class_call(background_tau_of_z(pba, z, &tau), pba->error_message, pfo->error_message);
++    lntau = log(tau);
++    j = 0;
++    while (j < pfo->ln_tau_size-2 && pfo->ln_tau[j+1] < lntau) j++;
++    w = (lntau-pfo->ln_tau[j])/(pfo->ln_tau[j+1]-pfo->ln_tau[j]);
++    if (w > 1.) w = 1.;
++    lnP = pfo->ln_pk_l[index_pk][j*pfo->k_size+ik]*(1.-w) + pfo->ln_pk_l[index_pk][(j+1)*pfo->k_size+ik]*w;
++    g[i] = g_match*exp(0.5*(lnP-lnP_match));
++    /* the inverse table a(g) needs a strictly increasing growth */
++    if (i > 0 && g[i] <= g[i-1]) g[i] = g[i-1]*(1.+1e-9);
++    class_call(background_at_tau(pba, tau, long_info, inter_normal, &last_index, pvecback),
++               pba->error_message, pfo->error_message);
++    phg->growth_table[i*phg->gt_size+phg->index_gt_Omnorad] = pvecback[pba->index_bg_Omega_m];
++  }
++
++  for (i = 0; i < phg->a_size; i++) {
++    phg->growth_table[i*phg->gt_size+phg->index_gt_g] = g[i]/phg->a_table[i];
++    phg->normgrowth_table[i] = g[i]/g[phg->a_size-1];
++  }
++
++  class_call(array_spline_table_line_to_line(phg->a_table, phg->a_size, phg->growth_table, phg->gt_size,
++                                             phg->index_gt_g, phg->index_gt_ddg, _SPLINE_EST_DERIV_, pfo->error_message),
++             pfo->error_message, pfo->error_message);
++  class_call(array_integrate_spline_table_line_to_line(phg->a_table, phg->a_size, phg->growth_table, phg->gt_size,
++                                                       phg->index_gt_g, phg->index_gt_ddg, phg->index_gt_intg,
++                                                       pfo->error_message),
++             pfo->error_message, pfo->error_message);
++  class_call(array_spline_table_line_to_line(phg->a_table, phg->a_size, phg->growth_table, phg->gt_size,
++                                             phg->index_gt_intg, phg->index_gt_ddintg, _SPLINE_EST_DERIV_, pfo->error_message),
++             pfo->error_message, pfo->error_message);
++  class_call(array_spline_table_line_to_line(phg->a_table, phg->a_size, phg->growth_table, phg->gt_size,
++                                             phg->index_gt_Omnorad, phg->index_gt_ddOmnorad, _SPLINE_EST_DERIV_,
++                                             pfo->error_message),
++             pfo->error_message, pfo->error_message);
++  class_call(array_spline_table_columns(phg->a_table, phg->a_size, phg->normgrowth_table, 1, phg->ddnormgrowth_table,
++                                        _SPLINE_EST_DERIV_, pfo->error_message),
++             pfo->error_message, pfo->error_message);
++  class_call(array_spline_table_columns(phg->normgrowth_table, phg->a_size, phg->a_table, 1, phg->dda_table,
++                                        _SPLINE_EST_DERIV_, pfo->error_message),
++             pfo->error_message, pfo->error_message);
++
++  free(g);
++  free(pvecback);
+   return _SUCCESS_;
+ }
+ 
+diff --git a/external/HMcode/hmcode.h b/external/HMcode/hmcode.h
+index 3c3e642..d8265e2 100644
+--- a/external/HMcode/hmcode.h
++++ b/external/HMcode/hmcode.h
+@@ -274,6 +274,8 @@ extern "C" {
+                            double * ln_pk_nowiggle
+                            );
+ 
++  int hmcode_ivac_growth(struct background *pba, struct fourier *pfo, struct hmcode_workspace *phw);
++
+   int hmcode_noradiation_growth_init(
+                                      struct precision *ppr,
+                                      struct background *pba,

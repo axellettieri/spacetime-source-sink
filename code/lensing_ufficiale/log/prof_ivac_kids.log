@@ -1,0 +1,7 @@
+[ivac_theory.ivac_classy] `classy` module loaded successfully from /usr/local/lib/python3.13/dist-packages/classy
+/home/claude/spacetime-source-sink/code/lensing_ufficiale/profilo_rapido.py:64: RuntimeWarning: overflow encountered in scalar multiply
+  return -2 * sum(lp.loglikes), -2 * lp.logpost
+/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py:2540: RuntimeWarning: invalid value encountered in scalar multiply
+  tmp2 = (x - v) * (fx - fw)
+ivac @ best fit without lensing: chi2(lensing) = 133.76   [KiDSLegacy 133.76]   (-2 ln posterior incl. nuisance priors 161.78)
+  log10 T_AGN = 7.30
