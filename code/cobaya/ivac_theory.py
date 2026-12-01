@@ -95,7 +95,9 @@ class ivac_classy(classy):
         a_bg = {k: v for k, v in args.items() if k in _BG_KEYS}
         h, corr = self._closure(a_bg)
         args['h'] = h
-        args['Omega_ivac_corr'] = corr
+        # leave a tiny positive Lambda (1e-8): CLASS's HMcode returns NaN when Omega_Lambda is negative, even by 1e-11,
+        # which made about half of the proposed points fail at random (the closure residual has a random sign)
+        args['Omega_ivac_corr'] = corr - 1e-8
         self.param_dict_debug('Setting parameters: %r', args)
         self.classy.set(**args)
 

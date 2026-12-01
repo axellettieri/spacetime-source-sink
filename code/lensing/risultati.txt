@@ -1,0 +1,10 @@
+# best fit
+model: S8 0.7408 Om 0.3966
+LCDM best fit: S8 0.8148 Om 0.3031
+DES Y6       LCDM-equivalent S8 = 0.7905  (Om 0.294, fit chi2 11.25)
+KiDS-Legacy  LCDM-equivalent S8 = 0.7939  (Om 0.279, fit chi2 5.42)
+
+# lower gamma (0.96), other parameters fixed
+gamma 0.960 H0 69.61 model S8 0.7594 Om 0.3325
+  DES Y6       equivalent S8 0.7858  ratio 1.0347
+  KiDS-Legacy  equivalent S8 0.7893  ratio 1.0394
