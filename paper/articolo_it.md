@@ -1,10 +1,10 @@
 # Spazio creato dagli eventi al posto dell'energia oscura: un modello sorgente–pozzo e il confronto con i dati
 
-**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 15 novembre 2026 · bozza
+**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 1 dicembre 2026 · bozza v1.2 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
 
 ## Riassunto
 
-Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM, con una preferenza nominale fra 2,9 e 3,6 sigma secondo il campione di supernovae. Il modello usa un parametro in più di ΛCDM e uno in meno della parametrizzazione w0wa, che eguaglia.
+Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM. Nell'analisi finale, con le verosimiglianze complete di Planck, la lente di ACT DR6, DESI DR2 e Pantheon+, il χ² scende di 8,0 rispetto a ΛCDM: 2,8 sigma nominali per un parametro in più. La parametrizzazione w0wa, con un parametro in più del modello, scende di 7,7. Le analisi preliminari davano fra 2,9 e 3,6 sigma secondo il campione di supernovae.
 
 Il ritmo degli eventi è stato preso in due modi indipendenti: dalla storia osservata della formazione stellare e dal collasso gravitazionale della materia, calcolato con simulazioni a N corpi e con la teoria di Press e Schechter. I due orologi danno lo stesso accordo con i dati di Planck 2018, DESI DR2 e tre campioni di supernovae (Pantheon+, Union3, DES-Dovekie).
 
@@ -12,7 +12,7 @@ Se le masse continuano ad assorbire spazio anche dopo aver esaurito quello creat
 
 Una serie di esperimenti numerici esplorativi su grafi mostra che una regola locale di creazione può dare un effetto diffuso, che con un bilancio chiuso dell'energia si ottengono cicli di espansione e collasso, e che un oggetto in moto fatto di segnali interni rallenta il proprio tempo e si accorcia, come nella relatività, con scarti che calano al crescere dell'oggetto rispetto alla grana del grafo. Questi esperimenti sono giocattoli a due dimensioni e non costituiscono una derivazione del modello.
 
-Il modello fa previsioni numeriche per i dati completi di DESI e per Euclid, depositate prima della loro pubblicazione (sezione 4.10). L'analisi non è stata verificata in modo indipendente.
+Il modello fa previsioni numeriche per i dati completi di DESI e per Euclid, depositate prima della loro pubblicazione (sezione 4.10); l'analisi finale le conferma entro lo 0,3%. L'analisi non è stata verificata in modo indipendente.
 
 ## 1. Introduzione
 
@@ -43,7 +43,7 @@ Qui ψ è il ritmo degli eventi per volume comovente, α lo spazio creato per ev
 **Due orologi degli eventi.** Il ritmo ψ è stato preso in due modi indipendenti.
 
 | Orologio | Che cosa conta come evento | Da dove viene |
-|---|---|---|
+| --- | --- | --- |
 | Stellare | La formazione delle stelle | Storia osservata (Madau e Dickinson 2014) |
 | Emergente | La materia che entra per la prima volta in una regione collassata | Simulazioni a N corpi di questo lavoro e teoria di Press e Schechter |
 
@@ -58,7 +58,7 @@ Con l'orologio emergente la sorgente è proporzionale alla materia che collassa 
 Il modello è confrontato con tre famiglie di dati: supernovae, oscillazioni acustiche dei barioni e fondo cosmico a microonde.
 
 | Dati | Dettaglio |
-|---|---|
+| --- | --- |
 | Supernovae Pantheon+ | 1590 curve di luce di supernovae con la selezione ufficiale (redshift sopra 0,01), matrice di covarianza completa |
 | Supernovae Union3 e DES-Dovekie | Campioni alternativi, usati come controllo |
 | DESI DR2 | 13 misure di oscillazioni acustiche dei barioni |
@@ -71,14 +71,37 @@ Il modello è confrontato con tre famiglie di dati: supernovae, oscillazioni acu
 
 **Simulazioni.** L'orologio emergente viene da simulazioni a N corpi con metodo a griglia: 512³ particelle, scatole da 125 a 1000 Mpc, su una scheda grafica. Senza eventi, la crescita delle strutture a grande scala riproduce la teoria lineare entro il 2%.
 
+**Analisi finale.** I risultati della sezione 4.0 vengono da un'analisi più completa, condotta dopo le prime versioni dell'articolo. Lo scambio di energia è stato inserito nel codice di Boltzmann CLASS (v3.4.3, modifica pubblicata con il codice), che calcola esattamente fondo cosmico, lente e distanze, con la parte non lineare data da HMcode. Il campionamento usa cobaya con le verosimiglianze complete: Planck 2018 a bassi multipoli (TT ed EE), Planck NPIPE CamSpec ad alti multipoli (TT, TE, EE), lente del fondo cosmico di ACT DR6 con Planck, DESI DR2 e Pantheon+. Gli stessi dati e lo stesso codice sono usati per ΛCDM, per w0wa e per il modello. Per ogni modello quattro catene Monte Carlo sono state portate a una convergenza R−1 ≈ 0,015, e il miglior accordo è stato cercato con un minimizzatore partito dalle catene. I modelli sono confrontati con la somma dei χ² delle verosimiglianze, senza i termini dei priori, che cambiano da modello a modello.
+
 ## 4. Risultati
+
+### 4.0 Risultati finali (analisi completa, dicembre 2026)
+
+Con CLASS modificato e le verosimiglianze complete (sezione 3, Analisi finale) il modello migliora l'accordo con i dati quanto w0wa, con un parametro in meno.
+
+| Dati | w0wa − ΛCDM | Modello − ΛCDM |
+| --- | --- | --- |
+| Planck bassi multipoli, TT | +0,6 | +1,7 |
+| Planck bassi multipoli, EE | −0,9 | −0,2 |
+| Planck NPIPE CamSpec, TT TE EE | −2,4 | −2,5 |
+| Lente ACT DR6 + Planck | −0,5 | −0,1 |
+| DESI DR2 | −2,2 | −4,2 |
+| Pantheon+ | −2,4 | −2,6 |
+| **Totale Δχ²** | **−7,7** (2 parametri in più) | **−8,0** (1 parametro in più) |
+| Significatività nominale | 2,3 sigma | 2,8 sigma |
+
+Il miglioramento viene soprattutto dalle distanze di DESI e dalle supernovae, con un contributo del fondo cosmico ad alti multipoli. Rispetto a w0wa il modello si accorda meglio con DESI e un po' peggio con Planck a bassi multipoli. La differenza fra i due, 0,3, è dentro il rumore numerico del calcolo (circa ±0,5 su χ²).
+
+I parametri dello scambio valgono α = 0,113 ± 0,004 e γ = 1,4 ± 0,4. Per il resto: H0 = 67,7 ± 0,6 km/s/Mpc (ΛCDM 68,1 ± 0,3; w0wa 67,5 ± 0,6), Ωm oggi = 0,38 ± 0,03 (ΛCDM 0,303 ± 0,004), σ8 = 0,67 ± 0,05 e S8 = 0,75 ± 0,02 (ΛCDM 0,810 e 0,814). Per w0wa si ottiene w0 = −0,84 ± 0,05 e wa = −0,59 ± 0,20, come DESI. L'Ωm alto e il σ8 basso sono la stessa cosa vista da due lati: la materia restituita dal pozzo è diffusa, aumenta la densità media e diluisce i contrasti. Le misure di lente debole, che si ricavano assumendo ΛCDM, vanno confrontate con il modello in modo equivalente (sezione 4.11).
+
+Le sezioni 4.1–4.9 riportano le analisi preliminari, più rapide e approssimate (Planck compresso o plik-lite, codice di fondo semplificato). Restano utili per confrontare varianti e campioni di supernovae, ma i numeri di riferimento sono quelli di questa sezione.
 
 ### 4.1 Confronto principale
 
 Con Planck completo, DESI DR2 e Pantheon+ il modello sorgente–pozzo migliora il χ² di ΛCDM di 8,3–8,8 punti, quanto w0wa, con un parametro in meno di quest'ultimo.
 
 | Modello | Parametri in più di ΛCDM | χ² | Differenza da ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ΛCDM | 0 | 2008,70 | 0 |
 | w0wa | 2 | 2000,01 | −8,7 |
 | Sorgente–pozzo, orologio stellare, pozzo sulla massa accumulata | 1 | 2000,36 | −8,3 |
@@ -99,7 +122,7 @@ L'orologio calcolato dal collasso della materia vale quanto quello osservato, a 
 ### 4.4 Altri campioni di supernovae
 
 | Supernovae | Orologio stellare | Orologio emergente | Sigma nominali |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Pantheon+ | −8,3 | −8,7 | 2,9 |
 | Union3 | −13,0 | −12,7 | 3,6 |
 | DES-Dovekie | −10,9 | −11,0 | 3,3 |
@@ -123,7 +146,7 @@ La sorgente converte circa il 9% della materia in spazio, pari a circa 4,5 kg pe
 Il modello prevede che oggi la materia sia il 39–40% del totale, contro il 30% di ΛCDM, ma questo non entra in conflitto con le misure indipendenti di lente gravitazionale e di crescita. La materia restituita dal pozzo è distribuita in modo uniforme: aumenta la densità media e diluisce i contrasti nella stessa proporzione, così il prodotto dei due, che è ciò che la lente misura, resta quello di ΛCDM.
 
 | Redshift | Materia rispetto a ΛCDM | Contrasto rispetto a ΛCDM | Sorgente della lente rispetto a ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0 | 1,31 | 0,78 | 1,03 |
 | 0,2 | 1,10 | 0,92 | 1,01 |
 | 0,5 | 0,99 | 1,01 | 1,00 |
@@ -133,7 +156,7 @@ Il modello prevede che oggi la materia sia il 39–40% del totale, contro il 30%
 Valori per l'orologio stellare; con l'orologio emergente differiscono di meno dello 0,5% nell'ultima colonna. Pesata sulle distanze tipiche della lente debole, l'ampiezza del segnale è 1,004 volte quella di ΛCDM (w0wa: 1,017).
 
 | Misura | Valore osservato | Posizione del modello |
-|---|---|---|
+| --- | --- | --- |
 | Lente debole, KiDS-Legacy ([arXiv:2503.19441](https://arxiv.org/abs/2503.19441)) | S8 = 0,815 (+0,016, −0,021) | Come ΛCDM con i parametri di Planck (circa 0,81–0,82): in accordo |
 | Lente debole e raggruppamento, DES anno 6 ([arXiv:2601.14559](https://arxiv.org/abs/2601.14559)) | S8 = 0,789 ± 0,012 | Come ΛCDM: circa 2 sigma sopra, la stessa lieve tensione del modello standard |
 | Velocità di crescita, 7 misure di fσ8 |  | χ² = 5,8 contro 6,3 di ΛCDM |
@@ -155,7 +178,7 @@ w_a \simeq -0{,}41 \;-\; 1{,}61\,(1+w_0)
 Con le altre due forme del pozzo la pendenza è −1,46 (pozzo costante) e −1,23 (pozzo sullo spazio creato); il punto di partenza è lo stesso. La linea non passa per ΛCDM (w0 = −1, wa = 0): senza pozzo il modello dà w0 = −0,97 e wa = −0,46, ed è escluso dai dati.
 
 | Supernovae | Modello: w0, wa | w0wa libero sugli stessi dati: w0, wa |
-|---|---|---|
+| --- | --- | --- |
 | Pantheon+ | −0,82, −0,70 | −0,86, −0,51 |
 | DES-Dovekie | −0,81, −0,72 | −0,83, −0,63 |
 | DES anno 5 (versione precedente) | −0,76, −0,79 | −0,77, −0,77 |
@@ -170,8 +193,8 @@ Questa è la previsione che i prossimi dati possono smentire: quando l'incertezz
 Una catena di Markov completa (emcee, 32 camminatori, 7 parametri, 5040 passi) con l'orologio emergente della simulazione fine (scatola da 250 Mpc, soglia 10), lo spettro completo di Planck, DESI DR2 e Pantheon+ dà questi intervalli:
 
 | Grandezza | Valore centrale | Intervallo al 68% | Intervallo al 95% |
-|---|---|---|---|
-| Miglioramento del χ² rispetto a ΛCDM | −8,48 | | |
+| --- | --- | --- | --- |
+| Miglioramento del χ² rispetto a ΛCDM | −8,48 |  |  |
 | H0 (km/s/Mpc) | 67,9 | 67,3 – 68,6 | 66,7 – 69,4 |
 | Materia oggi (frazione) | 0,38 | 0,34 – 0,41 | 0,30 – 0,44 |
 | w0 equivalente | −0,84 | −0,88 – −0,80 | −0,94 – −0,76 |
@@ -186,30 +209,30 @@ Le previsioni seguenti sono state calcolate il 17 novembre 2026, prima della pub
 
 **Il punto (w0, wa).** Il modello prevede w0 = −0,84 (−0,88 – −0,80) e wa = −0,61 (−0,67 – −0,54), sulla linea della sezione 4.8. Una misura combinata che porti wa fuori da questo intervallo di più di due volte la propria incertezza, o che riporti il punto su ΛCDM (w0 = −1, wa = 0), smentisce il modello.
 
-**Distanze delle oscillazioni acustiche (DESI).** Rapporti fra distanza e orizzonte sonoro r_d alle distanze cosmiche dei campioni DESI. Intervalli al 68%.
+**Distanze delle oscillazioni acustiche (DESI).** Rapporti fra distanza e orizzonte sonoro r\_d alle distanze cosmiche dei campioni DESI. Intervalli al 68%.
 
 | Campione | Grandezza | Modello | ΛCDM | Modello − ΛCDM | DESI DR2 misurato |
-|---|---|---|---|---|---|
-| BGS (z = 0,295) | DV/r_d | 7,915 (7,878 – 7,954) | 7,949 | −0,43% | 7,942 ± 0,076 |
-| LRG1 (z = 0,510) | DM/r_d | 13,271 (13,214 – 13,327) | 13,331 | −0,45% | 13,588 ± 0,168 |
-| LRG1 (z = 0,510) | DH/r_d | 22,400 (22,321 – 22,479) | 22,559 | −0,70% | 21,863 ± 0,429 |
-| LRG2 (z = 0,706) | DM/r_d | 17,420 (17,361 – 17,479) | 17,504 | −0,48% | 17,351 ± 0,180 |
-| LRG2 (z = 0,706) | DH/r_d | 19,979 (19,913 – 20,045) | 20,061 | −0,41% | 19,455 ± 0,334 |
-| LRG3+ELG1 (z = 0,934) | DM/r_d | 21,688 (21,627 – 21,751) | 21,780 | −0,42% | 21,576 ± 0,162 |
-| LRG3+ELG1 (z = 0,934) | DH/r_d | 17,514 (17,467 – 17,563) | 17,515 | −0,01% | 17,641 ± 0,201 |
-| ELG2 (z = 1,321) | DM/r_d | 27,781 (27,717 – 27,844) | 27,856 | −0,27% | 27,601 ± 0,325 |
-| ELG2 (z = 1,321) | DH/r_d | 14,130 (14,107 – 14,155) | 14,059 | +0,51% | 14,176 ± 0,225 |
-| QSO (z = 1,484) | DM/r_d | 29,987 (29,923 – 30,053) | 30,050 | −0,21% | 30,512 ± 0,764 |
-| QSO (z = 1,484) | DH/r_d | 12,967 (12,950 – 12,985) | 12,884 | +0,65% | 12,817 ± 0,518 |
-| Lya (z = 2,330) | DM/r_d | 38,980 (38,916 – 39,042) | 38,971 | +0,02% | 38,989 ± 0,532 |
-| Lya (z = 2,330) | DH/r_d | 8,709 (8,701 – 8,718) | 8,637 | +0,83% | 8,632 ± 0,101 |
+| --- | --- | --- | --- | --- | --- |
+| BGS (z = 0,295) | DV/r\_d | 7,915 (7,878 – 7,954) | 7,949 | −0,43% | 7,942 ± 0,076 |
+| LRG1 (z = 0,510) | DM/r\_d | 13,271 (13,214 – 13,327) | 13,331 | −0,45% | 13,588 ± 0,168 |
+| LRG1 (z = 0,510) | DH/r\_d | 22,400 (22,321 – 22,479) | 22,559 | −0,70% | 21,863 ± 0,429 |
+| LRG2 (z = 0,706) | DM/r\_d | 17,420 (17,361 – 17,479) | 17,504 | −0,48% | 17,351 ± 0,180 |
+| LRG2 (z = 0,706) | DH/r\_d | 19,979 (19,913 – 20,045) | 20,061 | −0,41% | 19,455 ± 0,334 |
+| LRG3+ELG1 (z = 0,934) | DM/r\_d | 21,688 (21,627 – 21,751) | 21,780 | −0,42% | 21,576 ± 0,162 |
+| LRG3+ELG1 (z = 0,934) | DH/r\_d | 17,514 (17,467 – 17,563) | 17,515 | −0,01% | 17,641 ± 0,201 |
+| ELG2 (z = 1,321) | DM/r\_d | 27,781 (27,717 – 27,844) | 27,856 | −0,27% | 27,601 ± 0,325 |
+| ELG2 (z = 1,321) | DH/r\_d | 14,130 (14,107 – 14,155) | 14,059 | +0,51% | 14,176 ± 0,225 |
+| QSO (z = 1,484) | DM/r\_d | 29,987 (29,923 – 30,053) | 30,050 | −0,21% | 30,512 ± 0,764 |
+| QSO (z = 1,484) | DH/r\_d | 12,967 (12,950 – 12,985) | 12,884 | +0,65% | 12,817 ± 0,518 |
+| Lya (z = 2,330) | DM/r\_d | 38,980 (38,916 – 39,042) | 38,971 | +0,02% | 38,989 ± 0,532 |
+| Lya (z = 2,330) | DH/r\_d | 8,709 (8,701 – 8,718) | 8,637 | +0,83% | 8,632 ± 0,101 |
 
 Il modello prevede distanze più corte di ΛCDM fino a z ≈ 1 (fra −0,3 e −0,7%) e una distanza radiale DH più lunga ad alto redshift (+0,5% a z = 1,3, +0,8% a z = 2,3, nella foresta Lyman-α dei quasar).
 
 **Velocità di crescita delle strutture, fσ8 (DESI ed Euclid).**
 
 | Redshift | Modello | ΛCDM | Modello − ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0,29 | 0,464 (0,457 – 0,471) | 0,464 | −0,2% |
 | 0,51 | 0,469 (0,462 – 0,476) | 0,468 | +0,2% |
 | 0,71 | 0,461 (0,454 – 0,468) | 0,458 | +0,7% |
@@ -225,16 +248,18 @@ Il modello prevede una crescita uguale a ΛCDM fino a z ≈ 0,5 e via via più a
 
 **Che cosa può decidere.** Le differenze da ΛCDM sono piccole: meno dell'1% sulle distanze e fino al 2% sulla crescita, valori paragonabili agli errori di un singolo punto misurato. A decidere sarà la combinazione di tutti i punti, cioè il punto (w0, wa), e soprattutto l'insieme di DESI completo ed Euclid. I dati finali di DESI includono anche quelli di DR2, già usati per adattare il modello: la prova del tutto indipendente è Euclid, insieme alla parte nuova dei dati DESI.
 
+**Verifica con l'analisi finale.** Le tabelle precedenti restano quelle depositate il 17 novembre e non vengono modificate. Ricalcolate su 40 combinazioni estratte dalle catene finali della sezione 4.0, le stesse grandezze cambiano al massimo dello 0,3% (per esempio DV/r\_d a z = 0,295: 7,930 invece di 7,915; DH/r\_d a z = 2,33: 8,704 invece di 8,709; fσ8 a z = 1,5: 0,381 invece di 0,384), cioè molto meno dell'ampiezza degli intervalli. Lo stesso per σ8 = 0,66 ± 0,04, S8 = 0,75 ± 0,02 e Ωm = 0,39 ± 0,03. Il calcolo è in `code/finali/` del repository.
+
 ### 4.11 Controlli aggiuntivi: lente del fondo cosmico, effetto Sachs–Wolfe integrato, buchi neri
 
 Calcolati su 200 combinazioni di parametri estratte dalla catena della sezione 4.9 e confrontati con il modello ΛCDM che meglio descrive gli stessi dati.
 
 | Controllo | Modello rispetto a ΛCDM (68%) | Misura | Esito |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Ampiezza della lente del fondo cosmico, multipoli 40–400 | 1,018 (1,004 – 1,036) | 1,025 ± 0,017, ACT + SPT + Planck ([arXiv:2504.20038](https://arxiv.org/abs/2504.20038)) | compatibile |
 | Correlazione fra effetto Sachs–Wolfe integrato e galassie, z ≈ 0,6 | 0,96 (0,91 – 1,02) | 0,96 ± 0,30, unWISE e Planck ([arXiv:2110.13959](https://arxiv.org/abs/2110.13959)) | compatibile |
-| La stessa correlazione, z ≈ 1,1 | 1,11 (1,09 – 1,13) | | compatibile |
-| La stessa correlazione, z ≈ 1,5 | 1,18 (1,16 – 1,19) | | compatibile |
+| La stessa correlazione, z ≈ 1,1 | 1,11 (1,09 – 1,13) |  | compatibile |
+| La stessa correlazione, z ≈ 1,5 | 1,18 (1,16 – 1,19) |  | compatibile |
 | Energia restituita alla materia dal pozzo (frazione della densità critica oggi) | 0,091 (0,060 – 0,119) | massa di tutti i buchi neri: circa 4×10⁻⁴ ([arXiv:2110.15607](https://arxiv.org/abs/2110.15607)) | esclusa la restituzione ai soli buchi neri |
 
 **Lente del fondo cosmico.** Il modello prevede un segnale dell'1,8% più alto di ΛCDM: è dentro l'incertezza delle misure attuali (1,7%) e va nella stessa direzione dello scarto misurato.
@@ -245,12 +270,14 @@ Calcolati su 200 combinazioni di parametri estratte dalla catena della sezione 4
 
 Questi controlli usano le stesse approssimazioni della sezione 2 (fluido efficace con la correzione per lo scambio diffuso) e, per l'effetto Sachs–Wolfe, una relazione fissa fra galassie e materia. Non sostituiscono un'analisi completa con le verosimiglianze delle singole misure.
 
+**Lente debole delle galassie (DES Y6, KiDS-Legacy).** Il valore S8 = 0,75 del modello non è confrontabile con quello pubblicato dai rilevamenti, ricavato assumendo ΛCDM. Per un confronto equo abbiamo calcolato gli spettri di distorsione delle galassie previsti dal modello nel miglior accordo, nelle bande di redshift dei due rilevamenti, e li abbiamo adattati con ΛCDM come farebbe un rilevamento. Il risultato è un S8 equivalente in ΛCDM di 0,79 per DES Y6 e di 0,79 per KiDS-Legacy: in accordo con DES Y6 (0,789 ± 0,012, lente e posizioni delle galassie) ed entro circa un sigma da KiDS-Legacy (0,815). Il modello quindi non è in tensione con la lente debole. La forma degli spettri però non è identica a quella di ΛCDM (scarto equivalente a un χ² di circa 11 per DES e 5 per KiDS), e questa differenza può diventare un test. Il confronto è approssimato: distribuzioni in redshift semplificate, nessun parametro di disturbo (allineamenti intrinseci, errori sui redshift fotometrici, effetti dei barioni), covarianza gaussiana e parte non lineare da HMcode, che è tarato su ΛCDM. Il calcolo è in `code/lensing/`.
+
 ## 5. Il futuro dell'espansione
 
 Con il pozzo proporzionale alla massa accumulata il modello prevede che l'espansione si fermi fra circa 30 miliardi di anni e che l'universo ricollassi. Due orologi indipendenti danno le stesse date.
 
 |  | Orologio stellare (catena completa) | Orologio emergente (simulazione) |
-|---|---|---|
+| --- | --- | --- |
 | Spazio creato esaurito | fra 17 miliardi di anni (13–26) | fra 16 |
 | Espansione ferma | fra 31 (26–41) | fra 29 |
 | Dimensione massima | 3,2 volte l'attuale (2,6–4,7) | 3,0 |
@@ -267,7 +294,7 @@ Fra parentesi l'intervallo al 68%. Questi valori sostituiscono quelli più appro
 Le equazioni del modello non sono derivate dal grafo causale. Otto esperimenti numerici esplorano se le idee qualitative dell'ipotesi reggono su grafi senza coordinate. Sono giocattoli, quasi tutti a due dimensioni, con regole scelte a mano: mostrano che un comportamento è possibile, non che sia quello vero.
 
 | Esperimento | Domanda | Risultato |
-|---|---|---|
+| --- | --- | --- |
 | 1. Crescita di un insieme causale con sorgente e pozzo | Che cosa separa gli eventi? | La larghezza del grafo segue la probabilità di legame; il grafo collassa a una catena solo se c'è il pozzo |
 | 2. Gas su un anello | La regola "gli eventi creano spazio, le masse lo assorbono" produce un'espansione? | Espansione, arresto e collasso senza equazioni imposte; espansione non uniforme, che si media su zone grandi |
 | 3. Rete di triangoli senza coordinate | Lo spazio creato in un punto resta lì? | Senza rilassamento i vertici nuovi non creano distanza; con poco rilassamento lo spazio resta locale; con rilassamento forte si sparge ovunque (93%) |
@@ -295,10 +322,11 @@ Quattro indicazioni utili per l'ipotesi.
 ### 7.2 Limiti
 
 - **Il segnale non è nuovo.** La preferenza statistica è in buona parte la stessa che DESI riporta per w0wa. Il modello ne offre un'interpretazione fisica; non la scopre e non la rafforza oltre il risparmio di un parametro.
-- **La significatività è sotto la soglia di una scoperta**, e dipende dal campione di supernovae.
+- **La significatività è sotto la soglia di una scoperta**: 2,8 sigma nominali nell'analisi finale. Nelle analisi preliminari dipendeva dal campione di supernovae; l'analisi finale usa solo Pantheon+.
 - **Manca il meccanismo.** Non c'è una teoria che dica perché un evento dovrebbe creare spazio, né che giustifichi un'energia creata circa 3000 volte superiore a quella dissipata.
 - **L'orologio emergente ha un parametro scelto sui dati** (la soglia di collasso o la massa minima), anche se il valore cade nell'intervallo fisicamente atteso.
 - **Le perturbazioni sono trattate in modo approssimato.** Il fluido efficace e la correzione di lente valgono per lo scambio diffuso; lente del fondo cosmico ed effetto Sachs–Wolfe integrato sono stati confrontati con i dati solo in forma semplificata (sezione 4.11), il conteggio degli ammassi non ancora.
+- **Limiti numerici dell'analisi finale.** La parte non lineare (HMcode) è tarata su ΛCDM; il calcolo ha un rumore numerico di circa ±0,5 su χ², quindi la differenza con w0wa non è significativa; le catene sono convergenti a R−1 ≈ 0,015, non al valore più severo di 0,01; il confronto con la lente debole è semplificato.
 - **Il legame con il grafo causale è qualitativo.** Gli esperimenti della sezione 6 non derivano le equazioni della sezione 2.
 - **Poche previsioni che lo distinguano.** Espansione, lente e crescita coincidono con quelle di w0wa entro l'1–2%. Ciò che distingue il modello è la linea obbligata nel piano (w0, wa) della sezione 4.8, il legame con la storia delle strutture e il futuro, che non è osservabile.
 - **Nessuna verifica indipendente.** Analisi e codice sono stati prodotti in sessioni di lavoro assistite da un modello di intelligenza artificiale; durante il lavoro sono stati trovati e corretti diversi errori, e altri possono essere rimasti.
@@ -306,7 +334,7 @@ Quattro indicazioni utili per l'ipotesi.
 ### 7.3 Relazione con la letteratura
 
 | Lavoro | Relazione con questo modello |
-|---|---|
+| --- | --- |
 | DESI DR2 (arXiv:2503.14738) | Fonte della preferenza per un'energia oscura variabile; i nostri valori per w0wa riproducono i loro |
 | Vuoto interagente (letteratura ampia) | Il modello ne è un caso particolare, con lo scambio legato a un orologio astrofisico |
 | Croker e altri, buchi neri accoppiati alla cosmologia (arXiv:2405.12282) | Stessa idea di una sorgente legata alla formazione stellare, senza pozzo; la nostra variante con sola sorgente riproduce il loro H0 vicino a 70 |
@@ -319,22 +347,22 @@ Le proposte di una proporzione variabile fra spazio e tempo nell'universo primor
 
 ## 8. Conclusioni e lavoro futuro
 
-Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. La preferenza rispetto al modello standard è fra 2,9 e 3,6 sigma nominali: un indizio, non una scoperta.
+Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. Nell'analisi finale, con le verosimiglianze complete, la preferenza rispetto al modello standard è di 2,8 sigma nominali (Δχ² = −8,0), quanto w0wa con un parametro in meno: un indizio, non una scoperta. Il modello non è in tensione con la lente debole delle galassie, se il confronto è fatto in modo equivalente.
 
 L'ipotesi di partenza ne esce confermata in una parte e smentita in un'altra. La parte confermata è l'accumulo: lo spazio creato resta, e i dati accettano questa forma mentre rifiutano le alternative provate. La parte smentita è la località dell'effetto: l'espansione non è più veloce dove ci sono più eventi, e la tensione di Hubble resta inspiegata.
 
 Lavoro futuro, in ordine di priorità:
 
 1. Verifica indipendente dei calcoli principali da parte di un cosmologo.
-1. Confronto delle previsioni della sezione 4.10 con i dati completi di DESI e con Euclid, appena pubblicati.
-1. Analisi completa, con le verosimiglianze delle misure, della lente del fondo cosmico, dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
-1. Orologio emergente con un vero cercatore di aloni, per fissare la massa minima senza guardare i dati.
-1. Un insieme causale che cresce evento per evento in più dimensioni, con la materia fatta di catene di eventi: è il passo che legherebbe le equazioni al grafo, ed è un problema aperto anche nella ricerca.
+2. Confronto delle previsioni della sezione 4.10 con i dati completi di DESI e con Euclid, appena pubblicati.
+3. Analisi con le verosimiglianze ufficiali della lente debole (DES Y6, KiDS-Legacy) e, in seguito, dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi; una precisione numerica di CLASS più alta per ridurre il rumore su χ².
+4. Orologio emergente con un vero cercatore di aloni, per fissare la massa minima senza guardare i dati.
+5. Un insieme causale che cresce evento per evento in più dimensioni, con la materia fatta di catene di eventi: è il passo che legherebbe le equazioni al grafo, ed è un problema aperto anche nella ricerca.
 
 ## Glossario
 
 | Termine | Significato |
-|---|---|
+| --- | --- |
 | Energia oscura | Ciò che fa accelerare l'espansione dell'universo. Non si sa che cosa sia; se ne misura solo l'effetto. |
 | ΛCDM | Il modello standard della cosmologia: energia oscura costante nel tempo (Λ) più materia oscura fredda (CDM). |
 | w0wa | Non una teoria ma una descrizione: lascia che l'energia oscura cambi nel tempo e usa due numeri per dire come. w0 dice com'è oggi, wa quanto cambia andando nel passato. Con w0 = −1 e wa = 0 si ritrova ΛCDM. |
@@ -368,16 +396,16 @@ Lavoro futuro, in ordine di priorità:
 
 ## 9. Riproducibilità e riferimenti
 
-Tutti i risultati si rifanno con il codice dell'archivio modello_sorgente_pozzo_v18.zip (cartella `code/`); gli esperimenti sui grafi dal 4 al 7 sono stati rieseguiti su una seconda macchina con numeri identici. Il codice è nella cartella `code/` di questo repository; il diario completo del lavoro, con le correzioni fatte in corso d'opera, è disponibile su richiesta. Versione inglese: [article_en.md](article_en.md).
+Tutti i risultati si rifanno con il codice dell'archivio modello\_sorgente\_pozzo\_v18.zip; gli esperimenti sui grafi dal 4 al 7 sono stati rieseguiti su una seconda macchina con numeri identici. Il diario completo del lavoro, con le correzioni fatte in corso d'opera, è nel documento [Ipotesi dello spaziotempo generato dagli eventi: modello e primi test](https://claude.ai/artifact/GV7Jv498RhJAm2CC1UGV5w).
 
 | Parte | Script |
-|---|---|
+| --- | --- |
 | Modello e confronto rapido | fit3.py |
-| Planck completo, orologio stellare | cmb_full.py, mcmc_cmb.py |
-| Planck completo, orologio emergente | cmb_orologio.py |
-| Simulazioni a N corpi | universo3d.py, adatta3d.py, corsa3d.sh, collasso.sh, scala_fine.sh |
+| Planck completo, orologio stellare | cmb\_full.py, mcmc\_cmb.py |
+| Planck completo, orologio emergente | cmb\_orologio.py |
+| Simulazioni a N corpi | universo3d.py, adatta3d.py, corsa3d.sh, collasso.sh, scala\_fine.sh |
 | Esperimenti sui grafi | grafo/percolazione.py, grafo/esperimento1.py … esperimento8.py |
-| Catena delle incertezze, orologio emergente | mcmc_orologio.py, analizza_orologio.py, catena_orologio.sh |
+| Catena delle incertezze, orologio emergente | mcmc\_orologio.py, analizza\_orologio.py, catena\_orologio.sh |
 
 **Riferimenti**
 

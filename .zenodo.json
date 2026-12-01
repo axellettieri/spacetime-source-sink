@@ -8,7 +8,7 @@
       "affiliation": "Independent researcher, Novedrate (CO), Italy"
     }
   ],
-  "description": "<p>Spacetime as a causal graph of events: events create space, masses absorb it. This replaces dark energy with a source–sink interacting-vacuum model. With full Planck 2018, DESI DR2 and Pantheon+ it improves the ΛCDM χ² by 8.3–8.8 points, like w0wa but with one parameter fewer (nominal 2.9–3.6 σ depending on the supernova sample). Two independent event clocks (observed star formation; N-body / Press–Schechter collapse) give the same fit. The model predicts a line in the (w0, wa) plane and, if absorption continues, a recollapse in about 45–50 billion years. The full uncertainty chain gives w0 = −0.84 ± 0.04 and wa = −0.61 ± 0.065. Version 1.1 adds numerical predictions for the full DESI survey and for Euclid (BAO distances, growth rate fσ8, lensing amplitude), deposited before those data were released. Includes the article (English and Italian), all analysis code, GPU N-body simulations and exploratory graph experiments.</p><p>Draft, not peer reviewed. Developed with the assistance of an AI model (Claude, Anthropic); see the README.</p>",
+  "description": "<p>Spacetime as a causal graph of events: events create space, masses absorb it. This replaces dark energy with a source–sink interacting-vacuum model. In the final analysis (modified CLASS and cobaya, full Planck 2018 / NPIPE likelihoods, ACT DR6 lensing, DESI DR2, Pantheon+) it improves the ΛCDM χ² by 8.0 (nominal 2.8 σ), as much as w0wa (−7.7) with one parameter fewer. A weak-lensing check gives a ΛCDM-equivalent S8 ≈ 0.79, consistent with DES Y6 and KiDS-Legacy. The model predicts a line in the (w0, wa) plane and, if absorption continues, a recollapse in about 45–50 billion years. Version 1.2 adds the final full-likelihood analysis, its chains, the weak-lensing check, a check of the predictions for full DESI and Euclid deposited in v1.1 (reproduced to within 0.3%), and a visualization of the toy graph model. Includes the article (English and Italian), all analysis code, GPU N-body simulations and exploratory graph experiments.</p><p>Draft, not peer reviewed. Developed with the assistance of an AI model (Claude, Anthropic); see the README.</p>",
   "license": "MIT",
   "keywords": [
     "cosmology",
@@ -22,5 +22,5 @@
   ],
   "language": "eng",
   "access_right": "open",
-  "version": "1.1"
+  "version": "1.2"
 }

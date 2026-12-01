@@ -10,8 +10,8 @@ authors:
 type: software
 license: MIT
 repository-code: "https://github.com/axellettieri/spacetime-source-sink"
-date-released: 2026-11-17
-version: "1.1"
+date-released: 2026-12-01
+version: "1.2"
 doi: 10.5281/zenodo.24250555
 keywords:
   - cosmology
@@ -23,5 +23,6 @@ keywords:
   - N-body simulation
 abstract: >-
   Spacetime as a causal graph of events: events create space, masses absorb it. This replaces dark energy with a
-  source–sink interacting-vacuum model, which fits Planck 2018, DESI DR2 and supernova data better than ΛCDM
-  (nominal 2.9–3.6 sigma) with one parameter fewer than w0wa, and predicts a line in the (w0, wa) plane.
+  source–sink interacting-vacuum model. With the full Planck, ACT DR6 lensing, DESI DR2 and Pantheon+ likelihoods
+  it improves on ΛCDM by Δχ² = −8.0 (nominal 2.8 sigma), as much as w0wa with one parameter fewer, and predicts
+  a line in the (w0, wa) plane.

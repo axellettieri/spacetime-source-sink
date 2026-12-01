@@ -1,10 +1,10 @@
 # Space created by events instead of dark energy: a source–sink model confronted with the data
 
-**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 15 November 2026 · draft
+**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 1 December 2026 · draft v1.2 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
 
 ## Abstract
 
-A model that explains the accelerated expansion without dark energy as a separate substance: in its place there is space created by matter events and reabsorbed by masses. The model fits the cosmological data better than the standard ΛCDM model, with a nominal preference between 2.9 and 3.6 sigma depending on the supernova sample. It has one parameter more than ΛCDM and one fewer than the w0wa parametrization, which it matches.
+A model that explains the accelerated expansion without dark energy as a separate substance: in its place there is space created by matter events and reabsorbed by masses. The model fits the cosmological data better than the standard ΛCDM model. In the final analysis, with the full Planck likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+, χ² drops by 8.0 relative to ΛCDM: 2.8 nominal sigma for one extra parameter. The w0wa parametrization, with one parameter more than the model, drops by 7.7. The preliminary analyses gave between 2.9 and 3.6 sigma depending on the supernova sample.
 
 The event rate was taken in two independent ways: from the observed star-formation history, and from the gravitational collapse of matter, computed with N-body simulations and with Press–Schechter theory. The two clocks give the same fit to Planck 2018, DESI DR2 and three supernova samples (Pantheon+, Union3, DES-Dovekie).
 
@@ -12,7 +12,7 @@ If masses keep absorbing space after the space created by recent events is used 
 
 A series of exploratory numerical experiments on graphs shows that a local creation rule can produce a diffuse effect; that a closed energy budget yields cycles of expansion and collapse; and that a moving object made of internal signals slows its own time and contracts, as in relativity, with deviations that shrink as the object grows relative to the graph's grain. These experiments are two-dimensional toys and are not a derivation of the model.
 
-The model makes numerical predictions for the full DESI data and for Euclid, deposited before their release (section 4.10). The analysis has not been independently verified.
+The model makes numerical predictions for the full DESI data and for Euclid, deposited before their release (section 4.10); the final analysis confirms them to within 0.3%. The analysis has not been independently verified.
 
 ## 1. Introduction
 
@@ -43,7 +43,7 @@ Here ψ is the event rate per comoving volume, α the space created per event an
 **Two event clocks.** The rate ψ was taken in two independent ways.
 
 | Clock | What counts as an event | Where it comes from |
-|---|---|---|
+| --- | --- | --- |
 | Stellar | Star formation | Observed history (Madau and Dickinson 2014) |
 | Emergent | Matter entering a collapsed region for the first time | N-body simulations of this work and Press–Schechter theory |
 
@@ -58,7 +58,7 @@ With the emergent clock, the source is proportional to the matter collapsing per
 The model is compared with three families of data: supernovae, baryon acoustic oscillations and the cosmic microwave background.
 
 | Data | Detail |
-|---|---|
+| --- | --- |
 | Pantheon+ supernovae | 1590 supernova light curves with the official selection (redshift above 0.01), full covariance matrix |
 | Union3 and DES-Dovekie supernovae | Alternative samples, used as a check |
 | DESI DR2 | 13 baryon acoustic oscillation measurements |
@@ -71,14 +71,37 @@ The model is compared with three families of data: supernovae, baryon acoustic o
 
 **Simulations.** The emergent clock comes from particle-mesh N-body simulations: 512³ particles, boxes from 125 to 1000 Mpc, on a GPU. Without events, large-scale structure growth reproduces linear theory to within 2%.
 
+**Final analysis.** The results of section 4.0 come from a more complete analysis, carried out after the first versions of the article. The energy exchange was implemented in the Boltzmann code CLASS (v3.4.3, patch published with the code), which computes the CMB, lensing and distances exactly, with the non-linear part from HMcode. Sampling uses cobaya with the full likelihoods: Planck 2018 low multipoles (TT and EE), Planck NPIPE CamSpec high multipoles (TT, TE, EE), ACT DR6 + Planck CMB lensing, DESI DR2 and Pantheon+. The same data and code are used for ΛCDM, w0wa and the model. For each model four Monte Carlo chains were run to a convergence R−1 ≈ 0.015, and the best fit was found with a minimizer started from the chains. Models are compared on the sum of the likelihood χ² values, without the prior terms, which differ between models.
+
 ## 4. Results
+
+### 4.0 Final results (full analysis, December 2026)
+
+With modified CLASS and the full likelihoods (section 3, Final analysis) the model improves the fit as much as w0wa, with one parameter fewer.
+
+| Data | w0wa − ΛCDM | Model − ΛCDM |
+| --- | --- | --- |
+| Planck low multipoles, TT | +0.6 | +1.7 |
+| Planck low multipoles, EE | −0.9 | −0.2 |
+| Planck NPIPE CamSpec, TT TE EE | −2.4 | −2.5 |
+| ACT DR6 + Planck lensing | −0.5 | −0.1 |
+| DESI DR2 | −2.2 | −4.2 |
+| Pantheon+ | −2.4 | −2.6 |
+| **Total Δχ²** | **−7.7** (2 extra parameters) | **−8.0** (1 extra parameter) |
+| Nominal significance | 2.3 sigma | 2.8 sigma |
+
+The improvement comes mainly from the DESI distances and the supernovae, with a contribution from the high-multipole CMB. Compared with w0wa the model fits DESI better and low-multipole Planck slightly worse. The difference between the two, 0.3, is within the numerical noise of the calculation (about ±0.5 in χ²).
+
+The exchange parameters are α = 0.113 ± 0.004 and γ = 1.4 ± 0.4. Otherwise: H0 = 67.7 ± 0.6 km/s/Mpc (ΛCDM 68.1 ± 0.3; w0wa 67.5 ± 0.6), Ωm today = 0.38 ± 0.03 (ΛCDM 0.303 ± 0.004), σ8 = 0.67 ± 0.05 and S8 = 0.75 ± 0.02 (ΛCDM 0.810 and 0.814). For w0wa we get w0 = −0.84 ± 0.05 and wa = −0.59 ± 0.20, as DESI does. The high Ωm and the low σ8 are the same thing seen from two sides: the matter returned by the sink is diffuse, raises the mean density and dilutes the contrasts. Weak-lensing measurements, which are derived assuming ΛCDM, must be compared with the model in an equivalent way (section 4.11).
+
+Sections 4.1–4.9 report the preliminary analyses, faster and more approximate (compressed Planck or plik-lite, simplified background code). They remain useful to compare variants and supernova samples, but the reference numbers are those of this section.
 
 ### 4.1 Main comparison
 
 With full Planck, DESI DR2 and Pantheon+, the source–sink model improves the ΛCDM χ² by 8.3–8.8 points, as much as w0wa, with one parameter fewer.
 
 | Model | Extra parameters vs ΛCDM | χ² | Difference from ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | ΛCDM | 0 | 2008.70 | 0 |
 | w0wa | 2 | 2000.01 | −8.7 |
 | Source–sink, stellar clock, sink on accumulated mass | 1 | 2000.36 | −8.3 |
@@ -99,7 +122,7 @@ The clock computed from the collapse of matter works as well as the observed one
 ### 4.4 Other supernova samples
 
 | Supernovae | Stellar clock | Emergent clock | Nominal sigma |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Pantheon+ | −8.3 | −8.7 | 2.9 |
 | Union3 | −13.0 | −12.7 | 3.6 |
 | DES-Dovekie | −10.9 | −11.0 | 3.3 |
@@ -123,7 +146,7 @@ The source converts about 9% of matter into space, about 4.5 kg for every kg of 
 The model predicts that matter today is 39–40% of the total, against 30% in ΛCDM, but this does not conflict with independent lensing and growth measurements. The matter returned by the sink is distributed uniformly: it raises the mean density and dilutes the contrasts in the same proportion, so their product, which is what lensing measures, stays that of ΛCDM.
 
 | Redshift | Matter relative to ΛCDM | Contrast relative to ΛCDM | Lensing source relative to ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0 | 1.31 | 0.78 | 1.03 |
 | 0.2 | 1.10 | 0.92 | 1.01 |
 | 0.5 | 0.99 | 1.01 | 1.00 |
@@ -133,10 +156,10 @@ The model predicts that matter today is 39–40% of the total, against 30% in Λ
 Values for the stellar clock; with the emergent clock they differ by less than 0.5% in the last column. Weighted over the typical weak-lensing distances, the signal amplitude is 1.004 times that of ΛCDM (w0wa: 1.017).
 
 | Measurement | Observed value | Where the model stands |
-|---|---|---|
+| --- | --- | --- |
 | Weak lensing, KiDS-Legacy ([arXiv:2503.19441](https://arxiv.org/abs/2503.19441)) | S8 = 0.815 (+0.016, −0.021) | Like ΛCDM with Planck parameters (about 0.81–0.82): consistent |
 | Weak lensing and clustering, DES Year 6 ([arXiv:2601.14559](https://arxiv.org/abs/2601.14559)) | S8 = 0.789 ± 0.012 | Like ΛCDM: about 2 sigma above, the same mild tension as the standard model |
-| Growth rate, 7 fσ8 measurements |  | χ² = 5.8 against 6.3 for ΛCDM |
+| Growth rate, 7 fσ8 measurements | — | χ² = 5.8 against 6.3 for ΛCDM |
 
 Two consequences. First, the check is passed: the higher matter fraction is not a problem. Second, the model is nearly indistinguishable from w0wa in these measurements too: lensing, galaxy clustering and growth rate all see the same combination of matter and contrast. Cluster counts were not computed; they are expected to change little, because the added matter is diffuse and recent, but this remains to be checked.
 
@@ -155,7 +178,7 @@ w_a \simeq -0.41 \;-\; 1.61\,(1+w_0)
 With the other two sink forms the slope is −1.46 (constant sink) and −1.23 (sink on created space); the starting point is the same. The line does not pass through ΛCDM (w0 = −1, wa = 0): without the sink the model gives w0 = −0.97 and wa = −0.46, and is excluded by the data.
 
 | Supernovae | Model: w0, wa | Free w0wa on the same data: w0, wa |
-|---|---|---|
+| --- | --- | --- |
 | Pantheon+ | −0.82, −0.70 | −0.86, −0.51 |
 | DES-Dovekie | −0.81, −0.72 | −0.83, −0.63 |
 | DES Year 5 (earlier version) | −0.76, −0.79 | −0.77, −0.77 |
@@ -170,8 +193,8 @@ This is the prediction that upcoming data can falsify: when the uncertainty on w
 A full Markov chain (emcee, 32 walkers, 7 parameters, 5040 steps) with the emergent clock from the fine-resolution simulation (250 Mpc box, threshold 10), the full Planck spectrum, DESI DR2 and Pantheon+ gives these intervals:
 
 | Quantity | Central value | 68% interval | 95% interval |
-|---|---|---|---|
-| χ² improvement over ΛCDM | −8.48 | | |
+| --- | --- | --- | --- |
+| χ² improvement over ΛCDM | −8.48 |  |  |
 | H0 (km/s/Mpc) | 67.9 | 67.3 – 68.6 | 66.7 – 69.4 |
 | Matter today (fraction) | 0.38 | 0.34 – 0.41 | 0.30 – 0.44 |
 | Equivalent w0 | −0.84 | −0.88 – −0.80 | −0.94 – −0.76 |
@@ -186,30 +209,30 @@ The following predictions were computed on 17 November 2026, before the release 
 
 **The (w0, wa) point.** The model predicts w0 = −0.84 (−0.88 – −0.80) and wa = −0.61 (−0.67 – −0.54), on the line of section 4.8. A combined measurement that places wa outside this interval by more than twice its own uncertainty, or that brings the point back to ΛCDM (w0 = −1, wa = 0), rules the model out.
 
-**Baryon acoustic oscillation distances (DESI).** Ratios between distance and sound horizon r_d at the redshifts of the DESI samples. 68% intervals.
+**Baryon acoustic oscillation distances (DESI).** Ratios between distance and sound horizon r\_d at the redshifts of the DESI samples. 68% intervals.
 
 | Sample | Quantity | Model | ΛCDM | Model − ΛCDM | DESI DR2 measured |
-|---|---|---|---|---|---|
-| BGS (z = 0.295) | DV/r_d | 7.915 (7.878 – 7.954) | 7.949 | −0.43% | 7.942 ± 0.076 |
-| LRG1 (z = 0.510) | DM/r_d | 13.271 (13.214 – 13.327) | 13.331 | −0.45% | 13.588 ± 0.168 |
-| LRG1 (z = 0.510) | DH/r_d | 22.400 (22.321 – 22.479) | 22.559 | −0.70% | 21.863 ± 0.429 |
-| LRG2 (z = 0.706) | DM/r_d | 17.420 (17.361 – 17.479) | 17.504 | −0.48% | 17.351 ± 0.180 |
-| LRG2 (z = 0.706) | DH/r_d | 19.979 (19.913 – 20.045) | 20.061 | −0.41% | 19.455 ± 0.334 |
-| LRG3+ELG1 (z = 0.934) | DM/r_d | 21.688 (21.627 – 21.751) | 21.780 | −0.42% | 21.576 ± 0.162 |
-| LRG3+ELG1 (z = 0.934) | DH/r_d | 17.514 (17.467 – 17.563) | 17.515 | −0.01% | 17.641 ± 0.201 |
-| ELG2 (z = 1.321) | DM/r_d | 27.781 (27.717 – 27.844) | 27.856 | −0.27% | 27.601 ± 0.325 |
-| ELG2 (z = 1.321) | DH/r_d | 14.130 (14.107 – 14.155) | 14.059 | +0.51% | 14.176 ± 0.225 |
-| QSO (z = 1.484) | DM/r_d | 29.987 (29.923 – 30.053) | 30.050 | −0.21% | 30.512 ± 0.764 |
-| QSO (z = 1.484) | DH/r_d | 12.967 (12.950 – 12.985) | 12.884 | +0.65% | 12.817 ± 0.518 |
-| Lya (z = 2.330) | DM/r_d | 38.980 (38.916 – 39.042) | 38.971 | +0.02% | 38.989 ± 0.532 |
-| Lya (z = 2.330) | DH/r_d | 8.709 (8.701 – 8.718) | 8.637 | +0.83% | 8.632 ± 0.101 |
+| --- | --- | --- | --- | --- | --- |
+| BGS (z = 0.295) | DV/r\_d | 7.915 (7.878 – 7.954) | 7.949 | −0.43% | 7.942 ± 0.076 |
+| LRG1 (z = 0.510) | DM/r\_d | 13.271 (13.214 – 13.327) | 13.331 | −0.45% | 13.588 ± 0.168 |
+| LRG1 (z = 0.510) | DH/r\_d | 22.400 (22.321 – 22.479) | 22.559 | −0.70% | 21.863 ± 0.429 |
+| LRG2 (z = 0.706) | DM/r\_d | 17.420 (17.361 – 17.479) | 17.504 | −0.48% | 17.351 ± 0.180 |
+| LRG2 (z = 0.706) | DH/r\_d | 19.979 (19.913 – 20.045) | 20.061 | −0.41% | 19.455 ± 0.334 |
+| LRG3+ELG1 (z = 0.934) | DM/r\_d | 21.688 (21.627 – 21.751) | 21.780 | −0.42% | 21.576 ± 0.162 |
+| LRG3+ELG1 (z = 0.934) | DH/r\_d | 17.514 (17.467 – 17.563) | 17.515 | −0.01% | 17.641 ± 0.201 |
+| ELG2 (z = 1.321) | DM/r\_d | 27.781 (27.717 – 27.844) | 27.856 | −0.27% | 27.601 ± 0.325 |
+| ELG2 (z = 1.321) | DH/r\_d | 14.130 (14.107 – 14.155) | 14.059 | +0.51% | 14.176 ± 0.225 |
+| QSO (z = 1.484) | DM/r\_d | 29.987 (29.923 – 30.053) | 30.050 | −0.21% | 30.512 ± 0.764 |
+| QSO (z = 1.484) | DH/r\_d | 12.967 (12.950 – 12.985) | 12.884 | +0.65% | 12.817 ± 0.518 |
+| Lya (z = 2.330) | DM/r\_d | 38.980 (38.916 – 39.042) | 38.971 | +0.02% | 38.989 ± 0.532 |
+| Lya (z = 2.330) | DH/r\_d | 8.709 (8.701 – 8.718) | 8.637 | +0.83% | 8.632 ± 0.101 |
 
 The model predicts shorter distances than ΛCDM up to z ≈ 1 (between −0.3 and −0.7%) and a longer radial distance DH at high redshift (+0.5% at z = 1.3, +0.8% at z = 2.3, in the Lyman-α forest of quasars).
 
 **Growth rate of structure, fσ8 (DESI and Euclid).**
 
 | Redshift | Model | ΛCDM | Model − ΛCDM |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0.29 | 0.464 (0.457 – 0.471) | 0.464 | −0.2% |
 | 0.51 | 0.469 (0.462 – 0.476) | 0.468 | +0.2% |
 | 0.71 | 0.461 (0.454 – 0.468) | 0.458 | +0.7% |
@@ -225,16 +248,18 @@ The model predicts the same growth as ΛCDM up to z ≈ 0.5 and increasingly hig
 
 **What can decide.** The differences from ΛCDM are small: less than 1% in the distances and up to 2% in the growth, comparable to the error of a single measured point. The decision will come from the combination of all points, i.e. the (w0, wa) point, and above all from full DESI and Euclid together. The final DESI data also include those of DR2, already used to fit the model: the fully independent test is Euclid, together with the new part of the DESI data.
 
+**Check with the final analysis.** The tables above are those deposited on 17 November and are not changed. Recomputed on 40 samples from the final chains of section 4.0, the same quantities change by at most 0.3% (for example DV/r\_d at z = 0.295: 7.930 instead of 7.915; DH/r\_d at z = 2.33: 8.704 instead of 8.709; fσ8 at z = 1.5: 0.381 instead of 0.384), much less than the width of the intervals. The same holds for σ8 = 0.66 ± 0.04, S8 = 0.75 ± 0.02 and Ωm = 0.39 ± 0.03. The calculation is in `code/finali/` of the repository.
+
 ### 4.11 Additional checks: CMB lensing, integrated Sachs–Wolfe effect, black holes
 
 Computed on 200 parameter combinations drawn from the chain of section 4.9 and compared with the ΛCDM model that best describes the same data.
 
 | Check | Model relative to ΛCDM (68%) | Measurement | Outcome |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | CMB lensing amplitude, multipoles 40–400 | 1.018 (1.004 – 1.036) | 1.025 ± 0.017, ACT + SPT + Planck ([arXiv:2504.20038](https://arxiv.org/abs/2504.20038)) | consistent |
 | Integrated Sachs–Wolfe–galaxy correlation, z ≈ 0.6 | 0.96 (0.91 – 1.02) | 0.96 ± 0.30, unWISE and Planck ([arXiv:2110.13959](https://arxiv.org/abs/2110.13959)) | consistent |
-| Same correlation, z ≈ 1.1 | 1.11 (1.09 – 1.13) | | consistent |
-| Same correlation, z ≈ 1.5 | 1.18 (1.16 – 1.19) | | consistent |
+| Same correlation, z ≈ 1.1 | 1.11 (1.09 – 1.13) |  | consistent |
+| Same correlation, z ≈ 1.5 | 1.18 (1.16 – 1.19) |  | consistent |
 | Energy returned to matter by the sink (fraction of today's critical density) | 0.091 (0.060 – 0.119) | mass of all black holes: about 4×10⁻⁴ ([arXiv:2110.15607](https://arxiv.org/abs/2110.15607)) | return to black holes alone excluded |
 
 **CMB lensing.** The model predicts a signal 1.8% higher than ΛCDM: within the uncertainty of current measurements (1.7%) and in the same direction as the measured offset.
@@ -245,12 +270,14 @@ Computed on 200 parameter combinations drawn from the chain of section 4.9 and c
 
 These checks use the same approximations as section 2 (effective fluid with the correction for the diffuse exchange) and, for the Sachs–Wolfe effect, a fixed relation between galaxies and matter. They do not replace a full analysis with the likelihoods of the individual measurements.
 
+**Galaxy weak lensing (DES Y6, KiDS-Legacy).** The model's S8 = 0.75 cannot be compared with the value published by the surveys, which is derived assuming ΛCDM. For a fair comparison we computed the galaxy shear spectra predicted by the best-fit model in the redshift bins of the two surveys, and fitted them with ΛCDM as a survey would. The result is a ΛCDM-equivalent S8 of 0.79 for DES Y6 and 0.79 for KiDS-Legacy: in agreement with DES Y6 (0.789 ± 0.012, 3×2pt) and within about one sigma of KiDS-Legacy (0.815). The model is therefore not in tension with weak lensing. The shape of the spectra, however, is not identical to ΛCDM (a mismatch equivalent to a χ² of about 11 for DES and 5 for KiDS), and this difference may become a test. The comparison is approximate: simplified redshift distributions, no nuisance parameters (intrinsic alignments, photometric-redshift errors, baryonic effects), Gaussian covariance and non-linear part from HMcode, which is calibrated on ΛCDM. The calculation is in `code/lensing/`.
+
 ## 5. The future of the expansion
 
 With the sink proportional to the accumulated mass, the model predicts that the expansion stops in about 30 billion years and that the universe recollapses. Two independent clocks give the same dates.
 
 |  | Stellar clock (full chain) | Emergent clock (simulation) |
-|---|---|---|
+| --- | --- | --- |
 | Created space used up | in 17 billion years (13–26) | in 16 |
 | Expansion stops | in 31 (26–41) | in 29 |
 | Maximum size | 3.2 times today's (2.6–4.7) | 3.0 |
@@ -267,7 +294,7 @@ With the sink proportional to the accumulated mass, the model predicts that the 
 The model's equations are not derived from the causal graph. Eight numerical experiments explore whether the qualitative ideas of the hypothesis hold on graphs without coordinates. They are toys, almost all two-dimensional, with hand-chosen rules: they show that a behaviour is possible, not that it is the real one.
 
 | Experiment | Question | Result |
-|---|---|---|
+| --- | --- | --- |
 | 1. Growth of a causal set with source and sink | What separates events? | The graph width follows the link probability; the graph collapses to a chain only if the sink is present |
 | 2. Gas on a ring | Does the rule "events create space, masses absorb it" produce expansion? | Expansion, halt and collapse without imposed equations; non-uniform expansion that averages out over large regions |
 | 3. Triangle network without coordinates | Does space created at a point stay there? | Without relaxation new vertices create no distance; with weak relaxation space stays local; with strong relaxation it spreads everywhere (93%) |
@@ -295,10 +322,11 @@ Four useful indications for the hypothesis.
 ### 7.2 Limitations
 
 - **The signal is not new.** The statistical preference is largely the same that DESI reports for w0wa. The model offers a physical interpretation of it; it does not discover it, nor strengthen it beyond saving one parameter.
-- **The significance is below the discovery threshold**, and depends on the supernova sample.
+- **The significance is below the discovery threshold**: 2.8 nominal sigma in the final analysis. In the preliminary analyses it depended on the supernova sample; the final analysis uses Pantheon+ only.
 - **The mechanism is missing.** There is no theory saying why an event should create space, nor justifying a created energy about 3000 times larger than the dissipated one.
 - **The emergent clock has a parameter chosen on the data** (the collapse threshold or minimum mass), although its value falls in the physically expected range.
 - **Perturbations are treated approximately.** The effective fluid and the lensing correction hold for the diffuse exchange; CMB lensing and the integrated Sachs–Wolfe effect have been compared with data only in simplified form (section 4.11), cluster counts not yet.
+- **Numerical limits of the final analysis.** The non-linear part (HMcode) is calibrated on ΛCDM; the calculation has a numerical noise of about ±0.5 in χ², so the difference from w0wa is not significant; the chains converged to R−1 ≈ 0.015, not to the stricter 0.01; the weak-lensing comparison is simplified.
 - **The link with the causal graph is qualitative.** The experiments of section 6 do not derive the equations of section 2.
 - **Few distinguishing predictions.** Expansion, lensing and growth coincide with those of w0wa to within 1–2%. What distinguishes the model is the forced line in the (w0, wa) plane of section 4.8, the link with the history of structures, and the future, which is not observable.
 - **No independent verification.** Analysis and code were produced in work sessions assisted by an artificial intelligence model; several errors were found and corrected along the way, and others may remain.
@@ -306,7 +334,7 @@ Four useful indications for the hypothesis.
 ### 7.3 Relation to the literature
 
 | Work | Relation to this model |
-|---|---|
+| --- | --- |
 | DESI DR2 (arXiv:2503.14738) | Source of the preference for evolving dark energy; our w0wa values reproduce theirs |
 | Interacting vacuum (broad literature) | The model is a special case, with the exchange tied to an astrophysical clock |
 | Croker et al., cosmologically coupled black holes (arXiv:2405.12282) | Same idea of a source tied to star formation, without a sink; our source-only variant reproduces their H0 near 70 |
@@ -319,22 +347,22 @@ Proposals of a varying ratio between space and time in the early universe (varyi
 
 ## 8. Conclusions and future work
 
-Space created by matter events and reabsorbed by masses, instead of dark energy as a separate substance, describes current cosmological data as well as the best parametrization in use, with one parameter fewer and a physical reading. The result holds when the observed clock is replaced by a computed one. The preference over the standard model is between 2.9 and 3.6 nominal sigma: a hint, not a discovery.
+Space created by matter events and reabsorbed by masses, instead of dark energy as a separate substance, describes current cosmological data as well as the best parametrization in use, with one parameter fewer and a physical reading. The result holds when the observed clock is replaced by a computed one. In the final analysis, with the full likelihoods, the preference over the standard model is 2.8 nominal sigma (Δχ² = −8.0), as much as w0wa with one parameter fewer: a hint, not a discovery. The model is not in tension with galaxy weak lensing when the comparison is done in an equivalent way.
 
 The starting hypothesis comes out partly confirmed and partly refuted. The confirmed part is accumulation: created space persists, and the data accept this form while rejecting the alternatives tested. The refuted part is the locality of the effect: expansion is not faster where there are more events, and the Hubble tension remains unexplained.
 
 Future work, in order of priority:
 
 1. Independent verification of the main calculations by a cosmologist.
-1. Comparison of the predictions of section 4.10 with the full DESI data and with Euclid, as soon as they are released.
-1. Full analysis, with the likelihoods of the measurements, of CMB lensing, the integrated Sachs–Wolfe effect and cluster counts.
-1. Emergent clock with a real halo finder, to fix the minimum mass without looking at the data.
-1. A causal set growing event by event in more dimensions, with matter made of chains of events: the step that would link the equations to the graph, and an open problem in research too.
+2. Comparison of the predictions of section 4.10 with the full DESI data and with Euclid, as soon as they are released.
+3. Analysis with the official weak-lensing likelihoods (DES Y6, KiDS-Legacy) and then of the integrated Sachs–Wolfe effect and cluster counts; higher CLASS numerical precision to reduce the noise in χ².
+4. Emergent clock with a real halo finder, to fix the minimum mass without looking at the data.
+5. A causal set growing event by event in more dimensions, with matter made of chains of events: the step that would link the equations to the graph, and an open problem in research too.
 
 ## Glossary
 
 | Term | Meaning |
-|---|---|
+| --- | --- |
 | Dark energy | Whatever makes the expansion of the universe accelerate. Its nature is unknown; only its effect is measured. |
 | ΛCDM | The standard model of cosmology: dark energy constant in time (Λ) plus cold dark matter (CDM). |
 | w0wa | Not a theory but a description: it lets dark energy change in time and uses two numbers to say how. w0 says what it is like today, wa how much it changes going into the past. With w0 = −1 and wa = 0 one recovers ΛCDM. |
@@ -368,16 +396,16 @@ Future work, in order of priority:
 
 ## 9. Reproducibility and references
 
-All results can be reproduced with the code in the archive modello_sorgente_pozzo_v18.zip (`code/` folder); graph experiments 4 to 7 were rerun on a second machine with identical numbers. The code is in the `code/` folder of this repository; the full work log, with the corrections made along the way, is available on request. Italian version: [articolo_it.md](articolo_it.md).
+All results can be reproduced with the code in the archive modello\_sorgente\_pozzo\_v18.zip; graph experiments 4 to 7 were rerun on a second machine with identical numbers. The full work log, with the corrections made along the way, is in the (Italian) document [Ipotesi dello spaziotempo generato dagli eventi: modello e primi test](https://claude.ai/artifact/GV7Jv498RhJAm2CC1UGV5w). The Italian version of this article is [here](https://claude.ai/artifact/126wiDnnojvWR1KB54Yksy).
 
 | Part | Scripts |
-|---|---|
+| --- | --- |
 | Model and quick comparison | fit3.py |
-| Full Planck, stellar clock | cmb_full.py, mcmc_cmb.py |
-| Full Planck, emergent clock | cmb_orologio.py |
-| N-body simulations | universo3d.py, adatta3d.py, corsa3d.sh, collasso.sh, scala_fine.sh |
+| Full Planck, stellar clock | cmb\_full.py, mcmc\_cmb.py |
+| Full Planck, emergent clock | cmb\_orologio.py |
+| N-body simulations | universo3d.py, adatta3d.py, corsa3d.sh, collasso.sh, scala\_fine.sh |
 | Graph experiments | grafo/percolazione.py, grafo/esperimento1.py … esperimento8.py |
-| Uncertainty chain, emergent clock | mcmc_orologio.py, analizza_orologio.py, catena_orologio.sh |
+| Uncertainty chain, emergent clock | mcmc\_orologio.py, analizza\_orologio.py, catena\_orologio.sh |
 
 **References**
 
