@@ -36,7 +36,7 @@ for run in runs:
     cov = next((c for c in (f'catene/{model}_prova.covmat', f'catene/{model}.covmat') if os.path.exists(c)), None)
     # the timing test's covariance already includes the weak-lensing nuisance parameters
     info['sampler'] = {'mcmc': dict({'Rminus1_stop': R, 'Rminus1_cl_stop': 0.2, 'drag': True,
-                                     'oversample_power': 0.4, 'proposal_scale': 1.9, 'max_tries': 10000,
+                                     'oversample_power': 0, 'proposal_scale': 1.9, 'max_tries': 10000,
                                      'output_every': '60s', 'learn_proposal': True},
                                     **({'covmat': cov} if cov else {}))}
     info['output'] = f'catene/{model}_{DST}'
