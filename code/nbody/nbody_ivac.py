@@ -30,6 +30,8 @@ try:
     from cupyx import scatter_add
     GPU = True
     xp.fft.config.get_plan_cache().set_size(0)        # do not keep cuFFT plans (their work areas are large)
+    if os.environ.get('MANAGED'):                     # safety net: unified memory, spills to system RAM if needed
+        xp.cuda.set_allocator(xp.cuda.MemoryPool(xp.cuda.malloc_managed).malloc)
 except ImportError:
     xp = np
     GPU = False
