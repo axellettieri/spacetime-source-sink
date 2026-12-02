@@ -18,6 +18,7 @@ LCDM results (see verifica.py).
 
 The theory must provide 'rho_m_class' (matter density in CLASS units, Mpc^-2): see classy_bg in ivac_theory.py.
 """
+import os
 import numpy as np
 from scipy.special import j0, jv
 from scipy.interpolate import interp1d
@@ -27,14 +28,56 @@ C1_RHOCRIT = 0.0134       # C1 rho_crit0 of the NLA model (cosmosis value, dimen
 ARCMIN = np.pi / 180 / 60
 
 
+def _nbody_correction(path, kmin_taper=(0.02, 0.05), z_taper=(2.0, 3.0), dex=0.15, kmax_trust=None):
+    """C(k, z) = R_sim / R_HMcode(true growth) from analizza_nbody.py, smoothed with a running mean of +-dex/2 in
+    log k at each output redshift. Outside the measured range: C -> 1 at large scales (log taper between
+    kmin_taper), held at its last value at small scales (or, with kmax_trust, -> 1 between kmax_trust and
+    2 kmax_trust: the simulations lose resolution there), linear in z between outputs, -> 1 between z_taper."""
+    d = np.load(path)
+    zs = np.array(sorted(float(z) for z in d['zout']))
+    lk = np.linspace(np.log10(kmin_taper[0]), 2.7, 300)
+    tab = []
+    for z in zs:
+        k, C = d['k_z%.2f' % z], d['C_z%.2f' % z]
+        x = np.log10(k)
+        Cs = np.array([C[abs(x - xi) <= dex / 2].mean() for xi in x])
+        w = np.clip((lk - np.log10(kmin_taper[0])) / np.log10(kmin_taper[1] / kmin_taper[0]), 0, 1)
+        if kmax_trust:
+            w = w * np.clip(1 - (lk - np.log10(kmax_trust)) / np.log10(2.), 0, 1)
+        tab.append(1 + w * (np.interp(lk, x, Cs) - 1))
+    tab = np.array(tab)
+
+    def C(K, Z):
+        x = np.clip(np.log10(K), lk[0], lk[-1])
+        i = np.clip(np.searchsorted(zs, Z) - 1, 0, len(zs) - 2)
+        t = np.clip((Z - zs[i]) / (zs[i + 1] - zs[i]), 0, 1)
+        out = np.empty(K.shape)
+        for j in range(len(zs) - 1):
+            m = i == j
+            if m.any():
+                a = np.interp(x[m], lk, tab[j]); b = np.interp(x[m], lk, tab[j + 1])
+                out[m] = a + t[m] * (b - a)
+        taper = np.clip((z_taper[1] - Z) / (z_taper[1] - z_taper[0]), 0, 1)
+        return 1 + taper * (out - 1)
+    return C
+
+
 class _ShearBase(Likelihood):
     data_file: str = ''
     zmax: float = 4.0
     nchi: int = 1200
     lmax: float = 1e5
 
+    nbody_correction: str = ''   # optional correzione_nbody.npz: P_nl *= C(k, z) measured with paired N-body runs
+
     def initialize(self):
         self.d = np.load(self.data_file)
+        self._C = None
+        path = self.nbody_correction or os.environ.get('IVAC_NBODY_CORR', '')
+        if path:
+            km = float(os.environ.get('IVAC_NBODY_KMAX', 0)) or None
+            self._C = _nbody_correction(path, kmax_trust=km)
+            self.log.info('N-body correction of the non-linear spectrum from %s (k_max trusted: %s)', path, km)
         self.zg = np.concatenate([[1e-4], np.geomspace(0.005, self.zmax, self.nchi - 1)])
         self.ell = np.geomspace(1., self.lmax, 140)
         self.icov = np.linalg.inv(self.d['cov'])
@@ -64,6 +107,8 @@ class _ShearBase(Likelihood):
         K = (self.ell[:, None] + 0.5) / chi[None, :]
         Z = np.broadcast_to(self.zg[None, :], K.shape)
         P = np.where(K < 500., Pnl.P(Z.ravel(), np.minimum(K, 499.).ravel(), grid=False).reshape(K.shape), 0.)
+        if self._C is not None:
+            P = P * self._C(K, Z)
         return dict(chi=chi, rho=rho, Hz=Hz, D=D, Om0=Om0, P=P)
 
     def _kernels(self, c, nz_list, zsrc):
