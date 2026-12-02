@@ -98,6 +98,25 @@ python previsioni.py catena_orologio_fine_L250_s1_10.npy fine_L250_s1.json 10 40
 
 Draws 400 parameter sets from the chain and computes what the model predicts for the full DESI survey and for Euclid: BAO distances D_M/r_d, D_H/r_d, D_V/r_d at the DESI redshifts, the growth rate fσ8, σ8 and σ8·Ωm. It compares them with the best-fit ΛCDM model and with the DESI DR2 measurements. About 4 minutes with 2 processes. The output is `previsioni_<clock>_<threshold>.json` (section 4.10 of the article).
 
+## Weak lensing with the official likelihoods (`lensing_ufficiale/`, v1.3)
+
+KiDS-Legacy COSEBIs and DES Y6 ξ± as cobaya likelihoods (`shear_like.py`), on top of the modified CLASS of `cobaya/`
+(which needs `hmcode_ivac.patch`, already included in `class_ivac.patch`).
+
+1. `python prepara_dati.py <KiDS-Legacy data folder> <cosmosis-standard-library> <CosmoPipe> <DES Y6 NLA chain>` writes `dati/*.npz`.
+2. `python verifica.py`, `python verifica_des.py`: χ² against the official chains.
+3. `python prepara_yaml.py both lcdm w0wa ivac`, then the minimization rounds `setup_lente.sh`, `giro2.sh`, `giro3.sh`;
+   systematic checks `giro_const.sh` (`IVAC_HMCODE_GROWTH=const`) and `giro_nbody.sh` (`IVAC_NBODY_CORR`, `IVAC_NBODY_KMAX`).
+
+The χ² at the minima are in `lensing_ufficiale/risultati_minimi.md`.
+
+## Paired N-body simulations for the non-linear spectrum (`nbody/`, v1.3)
+
+`prepara_nbody.py` writes the background, linear and HMcode tables of each model at its best fit; `nbody_ivac.py`
+(CuPy particle-mesh, 512³ particles, fits a 16 GB V100) runs ΛCDM and the source–sink model with the same initial
+conditions; `analizza_nbody.py` measures R = [P_model/P_ΛCDM]_sim / [P_model/P_ΛCDM]_linear and the correction to HMcode.
+`lancia_nbody.sh` runs the 8 simulations (about 2 h). Results: `nbody/risultati/`.
+
 ## Graph experiments (`grafo/`)
 
 Exploratory toy models on graphs without coordinates (see section 6 of the article).

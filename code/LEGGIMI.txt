@@ -69,3 +69,8 @@ catena_orologio.sh   lancia mcmc_orologio.py (3000 passi, 32 camminatori) e poi 
                      Risultato in analisi_orologio.txt: intervalli di errore dei parametri, H0, materia oggi, punto (w0, wa).
 Servono nella cartella: dati, planck-lite-py e CAMB come per mcmc_cmb.py; fine_L250_s1.json e i file .json di partenza sono nell'archivio.
 Altri campioni di supernovae (facoltativo): SNSET=union3 python mcmc_orologio.py fine_L250_s1.json 10 3000 16
+
+=== LENTE DEBOLE UFFICIALE E SIMULAZIONI ACCOPPIATE (versione 1.3, 2 dicembre 2026) ===
+lensing_ufficiale/: verosimiglianze ufficiali di KiDS-Legacy e DES Y6 come moduli di cobaya, patch di HMcode, script dei giri di minimizzazione,
+  chi quadro ai minimi in risultati_minimi.md. Istruzioni in code/README.md.
+nbody/: simulazioni a N corpi accoppiate LCDM / modello (CuPy, una V100 da 16 GB) per tarare lo spettro non lineare; risultati in nbody/risultati/.

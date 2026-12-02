@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24250555.svg)](https://doi.org/10.5281/zenodo.24250555)
 
-**A source–sink cosmological model, tested against Planck, DESI DR2 and supernova data**
+**A source–sink cosmological model, tested against Planck, DESI DR2, supernova and weak-lensing data**
 
 https://github.com/user-attachments/assets/6d67d64c-ee3d-48f8-9f8c-95ca485e37e0
 
@@ -21,7 +21,20 @@ The model turns this idea into two terms inside general relativity:
 
 ## Main results
 
-**Final analysis (v1.2).** Modified CLASS + cobaya, with the full Planck 2018 / NPIPE likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+:
+**With weak lensing (v1.3).** Adding the official KiDS-Legacy (COSEBIs) and DES Y6 (ξ±) cosmic-shear likelihoods, with all their nuisance parameters, and correcting the model's non-linear power spectrum with paired N-body simulations:
+
+| | w0wa − ΛCDM | Source–sink − ΛCDM |
+|---|---|---|
+| Δχ² (all data) | −4.2 | −7.9 |
+| of which KiDS + DES | +1.5 | −0.1 |
+| Extra parameters | 2 | 1 |
+| Nominal significance | 1.5 σ | 2.8 σ |
+
+- Weak lensing is neutral for the model and penalizes w0wa. Best fit: H0 = 67.4 km/s/Mpc, Ωm = 0.395, σ8 = 0.647, S8 = 0.743.
+- **Non-linear modelling.** HMcode is calibrated on ΛCDM. Paired particle-mesh simulations (512³ particles, 1000 and 250 Mpc boxes, two seeds) show that near z = 0 HMcode underestimates the model's non-linear power by up to ~15% at k ≈ 0.5/Mpc. With the measured correction the result is stable (−7.7 to −7.9 for two small-scale extrapolations). Two errors in the model's HMcode implementation were also fixed.
+- Results are χ² minima (no full chains with lensing yet). Details: article section 4.0.1, `code/lensing_ufficiale/risultati_minimi.md`, `code/nbody/risultati/`.
+
+**Final analysis without galaxy lensing (v1.2).** Modified CLASS + cobaya, with the full Planck 2018 / NPIPE likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+:
 
 | | w0wa − ΛCDM | Source–sink − ΛCDM |
 |---|---|---|
@@ -48,7 +61,9 @@ The model turns this idea into two terms inside general relativity:
 | `code/` | All scripts: data fits, full Planck with CAMB, MCMC, GPU N-body simulations, graph experiments (`code/grafo/`) |
 | `code/cobaya/`, `code/class_ivac.patch` | Final analysis: modified CLASS and cobaya set-up |
 | `code/finali/` | Final chains, best fits, logs and recomputed predictions |
-| `code/lensing/` | Weak-lensing check (ΛCDM-equivalent S8) |
+| `code/lensing/` | Approximate weak-lensing check (ΛCDM-equivalent S8, v1.2) |
+| `code/lensing_ufficiale/` | Official KiDS-Legacy and DES Y6 likelihoods as cobaya modules, HMcode patch, run scripts, χ² at the minima |
+| `code/nbody/` | Paired ΛCDM / source–sink N-body simulations (CuPy, GPU) calibrating the non-linear spectrum, with results |
 | `media/` | Animation and video of the toy graph model |
 
 How to run the code is described in [`code/README.md`](code/README.md) (English) and `code/LEGGIMI.txt` (Italian). Comments and screen output are in English; file and variable names are in Italian, with a glossary in `code/README.md`.
@@ -64,7 +79,7 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.2). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.3). It has not been peer reviewed, and the calculations have not yet been verified independently.
 
 ## Use of AI
 
