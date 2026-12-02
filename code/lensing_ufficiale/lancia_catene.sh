@@ -16,7 +16,7 @@ if [ "$1" = stato ]; then
 fi
 cp lente_ai_one/prepara_catene.py .
 python prepara_catene.py lente lcdm:giro3 ivac:nbk2 || exit 1
-setsid nohup mpirun -n 4 cobaya-run -f lcdm_lente.yaml > log/lcdm_lente.log 2>&1 < /dev/null &
+setsid nohup mpirun -n 4 --bind-to none cobaya-run -f lcdm_lente.yaml > log/lcdm_lente.log 2>&1 < /dev/null &
 export IVAC_NBODY_CORR=$Q/nbody/correzione_nbody.npz IVAC_NBODY_KMAX=2
-setsid nohup mpirun -n 4 cobaya-run -f ivac_lente.yaml > log/ivac_lente.log 2>&1 < /dev/null &
+setsid nohup mpirun -n 4 --bind-to none cobaya-run -f ivac_lente.yaml > log/ivac_lente.log 2>&1 < /dev/null &
 echo "chains started: log/lcdm_lente.log, log/ivac_lente.log"
