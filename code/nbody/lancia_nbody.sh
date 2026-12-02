@@ -12,7 +12,7 @@ deactivate
 cd nbody
 for L in 1000 250; do for s in 1 2; do for m in lcdm ivac; do
   [ -f sim_${m}_L${L}_s${s}.npz ] || ~/cosmo/venv/bin/python ../nbody_ivac.py tables_$m.npz sim_${m}_L${L}_s${s} \
-       --np 512 --ng 768 --L $L --steps 300 --seed $s > log_${m}_L${L}_s${s}.txt 2>&1
+       --np 512 --ng 640 --L $L --steps 300 --seed $s > log_${m}_L${L}_s${s}.txt 2>&1
   echo "$(date +%H:%M) sim_${m}_L${L}_s${s} done"
 done; done; done
 source ~/cosmo-venv/bin/activate

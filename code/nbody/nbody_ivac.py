@@ -21,7 +21,7 @@ Output: <name>.npz with k [1/Mpc], P(k) [Mpc^3] (CIC-deconvolved, raw: the Poiss
 lattice start is sub-Poissonian) at the requested z,
 number of modes, particle counts.
 
-Usage: python nbody_ivac.py <tables.npz> <name> [--np 512 --ng 768 --L 500 --steps 300 --seed 1]"""
+Usage: python nbody_ivac.py <tables.npz> <name> [--np 512 --ng 640 --L 500 --steps 300 --seed 1]"""
 import numpy as np, math, os, sys, time, argparse
 try:
     if os.environ.get('CPU'):
@@ -29,6 +29,7 @@ try:
     import cupy as xp
     from cupyx import scatter_add
     GPU = True
+    xp.fft.config.get_plan_cache().set_size(0)        # do not keep cuFFT plans (their work areas are large)
 except ImportError:
     xp = np
     GPU = False
@@ -38,6 +39,12 @@ except ImportError:
 def tonp(a):
     return xp.asnumpy(a) if GPU else a
 
+def free():
+    if GPU:
+        xp.get_default_memory_pool().free_all_blocks()
+
+MI = np.complex64(-1j)                                # keep all spectra in single precision
+
 def normal(rng, shape):
     return rng.standard_normal(shape, dtype=xp.float32) if GPU else rng.standard_normal(shape).astype(np.float32)
 
@@ -46,7 +53,7 @@ def uniform(rng, shape):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('tab'); ap.add_argument('name')
-ap.add_argument('--np', type=int, default=512); ap.add_argument('--ng', type=int, default=768)
+ap.add_argument('--np', type=int, default=512); ap.add_argument('--ng', type=int, default=640)
 ap.add_argument('--L', type=float, default=500.); ap.add_argument('--steps', type=int, default=300)
 ap.add_argument('--seed', type=int, default=1); ap.add_argument('--chunk', type=int, default=1 << 24)
 A = ap.parse_args()
@@ -149,13 +156,14 @@ q = (xp.arange(NP, dtype=f32) + 0.5) * (L / NP)
 k2p = xp.where(kk == 0, 1., kk ** 2)
 fH = float(T['f_ini']) * Hof(a_ini)
 for ax, kax in enumerate((kx, ky, kz)):
-    psi = xp.fft.irfftn(1j * kax / k2p * dk, s=(NP,) * 3).astype(f32)
+    psi = xp.fft.irfftn(dk * (kax / k2p * np.complex64(1j)), s=(NP,) * 3).astype(f32)
     qq = xp.broadcast_to(q[:, None, None] if ax == 0 else (q[None, :, None] if ax == 1 else q[None, None, :]), (NP,) * 3)
     pos[:N0, ax] = ((qq + psi) % L).ravel()
     mom[:N0, ax] = (a_ini ** 2 * fH * psi).ravel()
     del psi
 del dk, Pk, kk, k2p
 w[:N0] = m0
+free()
 print('%s | particles %d^3, grid %d^3, box %.0f Mpc, seed %d, steps %d, a_ini %.4f | capacity %d'
       % ('GPU' if GPU else 'CPU', NP, NG, L, A.seed, A.steps, a_ini, cap), flush=True)
 
@@ -163,13 +171,19 @@ print('%s | particles %d^3, grid %d^3, box %.0f Mpc, seed %d, steps %d, a_ini %.
 def accel(pos_n, w_n, a):
     rho = cic_deposit(pos_n, w_n) / h ** 3                  # comoving density, units rho_crit0
     rho -= rho.mean()
-    phik = xp.fft.rfftn(rho) * GREEN * (1.5 * H0 ** 2 / a)
+    phik = xp.fft.rfftn(rho)
     del rho
+    phik *= GREEN
+    phik *= np.float32(1.5 * H0 ** 2 / a)
     g = []
     for kax in (KX, KY, KZ):
-        gr = xp.fft.irfftn(-1j * kax * phik, s=(NG,) * 3).astype(f32)
+        tmp = phik * (kax * MI)
+        gr = xp.fft.irfftn(tmp, s=(NG,) * 3).astype(f32)
+        del tmp
         g.append(cic_gather(gr, pos_n))                       # gr = irfft(-i k phi_k) = -grad(phi)
         del gr
+    del phik
+    free()
     return g
 
 def mean_momentum_field(pos_n, w_n, mom_n):
@@ -238,6 +252,8 @@ def power(pos_n, w_n):
     ok = (idx >= 0) & (idx < 60)
     Pk = xp.zeros(60); Nk = xp.zeros(60); Kk = xp.zeros(60)
     scatter_add(Pk, idx[ok], (p * wt)[ok]); scatter_add(Nk, idx[ok], wt[ok]); scatter_add(Kk, idx[ok], (kmag * wt)[ok])
+    del p, kmag, wt, idx, ok
+    free()
     Nk_ = tonp(Nk)
     good = Nk_ > 0
     shot = L ** 3 * W2 / W ** 2
