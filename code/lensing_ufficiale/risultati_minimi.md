@@ -16,3 +16,23 @@ Extra parameters with respect to ΛCDM: w0wa 2, source–sink model 1. Nominal s
 
 Run scripts: `giro2.sh`, `giro3.sh`, `giro_const.sh`, `giro_nbody.sh` (`IVAC_NBODY_CORR`, `IVAC_NBODY_KMAX`).
 N-body correction: `../nbody/risultati/correzione_nbody.npz`, comparison table `../nbody/risultati/confronto_nbody.txt`.
+
+## Full chains with weak lensing (v1.4)
+
+`lancia_catene.sh` (4 MPI chains per model, R−1 stop 0.02, stopped at ~135,000 accepted points per model).
+Per-parameter Gelman–Rubin (first 30% discarded, `analisi_catene.py`): every cosmological parameter < 0.02;
+cobaya's global criterion 0.05 (ΛCDM) and 0.12 (model), driven by Planck/DES nuisance parameters.
+
+| | ΛCDM | Source–sink model |
+|---|---|---|
+| mean χ² | 12846.97 | 12839.38 (Δ = −7.6) |
+| H0 | 68.15 ± 0.24 | 67.7 ± 0.6 |
+| σ8 | 0.810 ± 0.004 | 0.666 ± 0.040 |
+| Ωm | | 0.382 ± 0.030 |
+| S8 | | 0.749 ± 0.017 |
+| α | | 0.1131 ± 0.0035 |
+| γ | | 1.39 ± 0.37 |
+
+Minimizers restarted from the best chain points (`prepara_min_catene.py`, runs `*_mincat`): ΛCDM χ² 12829.78
+(−log posterior 6441.21), model 12822.10 (6438.39), Δχ² = −7.68. The earlier minima (6437.98 for the model) remain
+slightly better in posterior; all estimates agree within the ±0.5 numerical noise.

@@ -1,10 +1,10 @@
 # Spazio creato dagli eventi al posto dell'energia oscura: un modello sorgente–pozzo e il confronto con i dati
 
-**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 2 dicembre 2026 · bozza v1.3 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
+**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 7 dicembre 2026 · bozza v1.4 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
 
 ## Riassunto
 
-Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM. Nell'analisi finale, con le verosimiglianze complete di Planck, la lente di ACT DR6, DESI DR2 e Pantheon+, il χ² scende di 8,0 rispetto a ΛCDM: 2,8 sigma nominali per un parametro in più. La parametrizzazione w0wa, con un parametro in più del modello, scende di 7,7. Aggiungendo la lente debole delle galassie con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6, e la parte non lineare tarata su simulazioni a N corpi del modello, il vantaggio resta: Δχ² = −7,9, ancora 2,8 sigma, mentre w0wa scende a −4,2 (1,5 sigma). Le analisi preliminari davano fra 2,9 e 3,6 sigma secondo il campione di supernovae.
+Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM. Nell'analisi finale, con le verosimiglianze complete di Planck, la lente di ACT DR6, DESI DR2 e Pantheon+, il χ² scende di 8,0 rispetto a ΛCDM: 2,8 sigma nominali per un parametro in più. La parametrizzazione w0wa, con un parametro in più del modello, scende di 7,7. Aggiungendo la lente debole delle galassie con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6, e la parte non lineare tarata su simulazioni a N corpi del modello, il vantaggio resta: Δχ² = −7,7, ancora 2,8 sigma, confermato da catene Monte Carlo complete (−7,6 sul χ² medio), mentre w0wa scende a −4,2 (1,5 sigma). Le analisi preliminari davano fra 2,9 e 3,6 sigma secondo il campione di supernovae.
 
 Il ritmo degli eventi è stato preso in due modi indipendenti: dalla storia osservata della formazione stellare e dal collasso gravitazionale della materia, calcolato con simulazioni a N corpi e con la teoria di Press e Schechter. I due orologi danno lo stesso accordo con i dati di Planck 2018, DESI DR2 e tre campioni di supernovae (Pantheon+, Union3, DES-Dovekie).
 
@@ -123,7 +123,7 @@ Aggiungendo KiDS-Legacy e DES Y6 (sezione 3), tutti i modelli sono stati riminim
 | Pantheon+ | −2,5 | −2,7 |
 | KiDS-Legacy | +0,4 | −1,1 |
 | DES Y6 | +1,2 | +1,0 |
-| **Totale Δχ²** | **−4,2** (2 parametri in più) | **−7,9** (1 parametro in più) |
+| **Totale Δχ²** | **−4,2** (2 parametri in più) | **−7,9** (1 parametro in più; −7,7 ripartendo dalle catene) |
 | Significatività nominale | 1,5 sigma | 2,8 sigma |
 
 La colonna del modello usa lo spettro non lineare corretto con le simulazioni. La lente debole è neutra per il modello (−0,1 in tutto) e penalizza w0wa (+1,5): w0wa alza l'ampiezza delle strutture, mentre il modello la abbassa, come la lente preferisce. Il vantaggio del modello resta quindi quello di distanze e fondo cosmico. Nel miglior accordo H0 = 67,4 km/s/Mpc, Ωm = 0,395, σ8 = 0,647, S8 = 0,743, α = 0,114 e γ = 1,53; il riscaldamento dei barioni va al bordo inferiore dell'intervallo ammesso (log T = 7,3–7,35, effetto dei barioni debole), come per ΛCDM.
@@ -141,7 +141,21 @@ Le simulazioni mostrano che a redshift 0,5 e oltre la crescita non lineare del m
 
 **Confronto con la letteratura.** Anche nelle analisi delle collaborazioni la lente debole non rafforza w0wa: per KiDS-Legacy w0wa non migliora significativamente su ΛCDM con la sola lente (distorsione delle galassie più lente del fondo cosmico), e combinando tutte le sonde la tensione è di 2,6 sigma (Reischke e altri 2025, [arXiv:2512.11041](https://arxiv.org/abs/2512.11041)); con tutte le sonde DES più DESI e il fondo cosmico la preferenza per w0wa è di 3,0 sigma, con w0 = −0,82 ± 0,05 e wa = −0,63 (+0,21, −0,18) (DES Collaboration 2026, [arXiv:2605.27221](https://arxiv.org/abs/2605.27221)), vicino al punto previsto dal modello (sezione 4.10). Quelle analisi usano dati e combinazioni diversi dai nostri, quindi i numeri non sono direttamente confrontabili.
 
-**Limiti.** La correzione delle simulazioni è misurata nella sola cosmologia del miglior accordo (che si sposta pochissimo) ed è applicata come fattore moltiplicativo anche agli effetti dei barioni; le simulazioni sono a griglia, senza barioni. Per ΛCDM e w0wa resta HMcode, tarato su ΛCDM. Le catene complete con la lente non sono state fatte: i risultati sono minimi del χ².
+**Catene complete (versione 1.4).** Per ΛCDM e il modello sono state fatte catene Monte Carlo complete con la lente, con tutti i 43–44 parametri liberi: 4 catene per modello, circa 135 000 punti accettati ciascuno. Escluso il primo 30%, la convergenza di Gelman–Rubin di ogni parametro cosmologico è R−1 < 0,02 (quasi tutti sotto 0,005); il criterio globale di cobaya, che combina tutti i parametri, resta a 0,05 per ΛCDM e 0,12 per il modello, frenato da alcuni parametri di disturbo (calibrazioni di Planck e di DES). Intervalli al 68%:
+
+| Parametro | Modello | ΛCDM |
+| --- | --- | --- |
+| H0 (km/s/Mpc) | 67,7 ± 0,6 | 68,15 ± 0,24 |
+| Ωm | 0,382 ± 0,030 | — |
+| σ8 | 0,666 ± 0,040 | 0,810 ± 0,004 |
+| S8 | 0,749 ± 0,017 | — |
+| α | 0,1131 ± 0,0035 | — |
+| γ | 1,39 ± 0,37 | — |
+| n_s | 0,9646 ± 0,0033 | 0,9690 ± 0,0032 |
+
+La differenza dei χ² medi delle catene è −7,6, e i minimizzatori ripartiti dai punti migliori delle catene danno −7,7 (12822,1 contro 12829,8): le tre stime (−7,9, −7,7, −7,6) coincidono entro il rumore numerico, e come riferimento si usa la più prudente fra quelle ai minimi, −7,7. La sorgente α è misurata al 3%; il pozzo γ molto meno (27%): i dati richiedono un pozzo, ma non ne fissano bene l'intensità. Questo va letto dentro il modello: se il modello è giusto, i dati richiedono γ ≈ 1,4 ± 0,4; il segnale di fondo, un'energia oscura che sembra cambiare nel tempo, ammette anche altre interpretazioni, come w0wa.
+
+**Limiti.** La correzione delle simulazioni è misurata nella sola cosmologia del miglior accordo (che si sposta pochissimo) ed è applicata come fattore moltiplicativo anche agli effetti dei barioni; le simulazioni sono a griglia, senza barioni. Per ΛCDM e w0wa resta HMcode, tarato su ΛCDM. Per w0wa con la lente ci sono solo minimi del χ².
 
 ### 4.1 Confronto principale
 
@@ -375,7 +389,7 @@ Quattro indicazioni utili per l'ipotesi.
 - **Manca il meccanismo.** Non c'è una teoria che dica perché un evento dovrebbe creare spazio, né che giustifichi un'energia creata circa 3000 volte superiore a quella dissipata.
 - **L'orologio emergente ha un parametro scelto sui dati** (la soglia di collasso o la massa minima), anche se il valore cade nell'intervallo fisicamente atteso.
 - **Le perturbazioni sono trattate in modo approssimato.** Il fluido efficace e la correzione di lente valgono per lo scambio diffuso; lente del fondo cosmico ed effetto Sachs–Wolfe integrato sono stati confrontati con i dati solo in forma semplificata (sezione 4.11), il conteggio degli ammassi non ancora.
-- **Limiti numerici dell'analisi finale.** Il calcolo ha un rumore numerico di circa ±0,5 su χ²; le catene senza lente sono convergenti a R−1 ≈ 0,015, non al valore più severo di 0,01; con la lente ci sono solo minimi. La parte non lineare del modello è tarata con simulazioni a griglia, affidabili fino a k ≈ 2/Mpc e senza barioni.
+- **Limiti numerici dell'analisi finale.** Il calcolo ha un rumore numerico di circa ±0,5 su χ²; le catene senza lente sono convergenti a R−1 ≈ 0,015; con la lente ogni parametro cosmologico ha R−1 < 0,02, mentre il criterio globale, frenato da alcuni parametri di disturbo, resta a 0,05–0,12. La parte non lineare del modello è tarata con simulazioni a griglia, affidabili fino a k ≈ 2/Mpc e senza barioni.
 - **Il legame con il grafo causale è qualitativo.** Gli esperimenti della sezione 6 non derivano le equazioni della sezione 2.
 - **Poche previsioni che lo distinguano.** Espansione, lente e crescita coincidono con quelle di w0wa entro l'1–2%. Ciò che distingue il modello è la linea obbligata nel piano (w0, wa) della sezione 4.8, il legame con la storia delle strutture e il futuro, che non è osservabile.
 - **Nessuna verifica indipendente.** Analisi e codice sono stati prodotti in sessioni di lavoro assistite da un modello di intelligenza artificiale; durante il lavoro sono stati trovati e corretti diversi errori, e altri possono essere rimasti.
@@ -396,7 +410,7 @@ Le proposte di una proporzione variabile fra spazio e tempo nell'universo primor
 
 ## 8. Conclusioni e lavoro futuro
 
-Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. Nell'analisi finale, con le verosimiglianze complete, la preferenza rispetto al modello standard è di 2,8 sigma nominali (Δχ² = −8,0), quanto w0wa con un parametro in meno: un indizio, non una scoperta. Con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6 e la parte non lineare tarata su simulazioni del modello, la lente debole delle galassie è neutra per il modello e il vantaggio resta di 2,8 sigma (Δχ² = −7,9), mentre quello di w0wa scende a 1,5 sigma.
+Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. Nell'analisi finale, con le verosimiglianze complete, la preferenza rispetto al modello standard è di 2,8 sigma nominali (Δχ² = −8,0), quanto w0wa con un parametro in meno: un indizio, non una scoperta. Con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6 e la parte non lineare tarata su simulazioni del modello, la lente debole delle galassie è neutra per il modello e il vantaggio resta di 2,8 sigma (Δχ² = −7,7, confermato dalle catene complete), mentre quello di w0wa scende a 1,5 sigma. Se il modello è giusto, i dati richiedono un pozzo di intensità γ = 1,4 ± 0,4.
 
 L'ipotesi di partenza ne esce confermata in una parte e smentita in un'altra. La parte confermata è l'accumulo: lo spazio creato resta, e i dati accettano questa forma mentre rifiutano le alternative provate. La parte smentita è la località dell'effetto: l'espansione non è più veloce dove ci sono più eventi, e la tensione di Hubble resta inspiegata.
 
@@ -404,7 +418,7 @@ Lavoro futuro, in ordine di priorità:
 
 1. Verifica indipendente dei calcoli principali da parte di un cosmologo.
 2. Confronto delle previsioni della sezione 4.10 con i dati completi di DESI e con Euclid, appena pubblicati.
-3. Catene complete con la lente debole e una precisione numerica di CLASS più alta per ridurre il rumore su χ²; simulazioni a più alta risoluzione, con barioni, per la parte non lineare; analisi dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
+3. Analisi finale con tutti i campioni di supernovae (Pantheon+, Union3, DES-SN5YR), riportati uno per uno, e con le misure di crescita delle strutture di DESI (forma completa dello spettro, fσ8), dove il modello e w0wa fanno previsioni opposte; una precisione numerica di CLASS più alta per ridurre il rumore su χ²; simulazioni a più alta risoluzione, con barioni, per la parte non lineare; analisi dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
 4. Orologio emergente con un vero cercatore di aloni, per fissare la massa minima senza guardare i dati.
 5. Un insieme causale che cresce evento per evento in più dimensioni, con la materia fatta di catene di eventi: è il passo che legherebbe le equazioni al grafo, ed è un problema aperto anche nella ricerca.
 

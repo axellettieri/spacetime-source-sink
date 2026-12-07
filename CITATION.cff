@@ -10,8 +10,8 @@ authors:
 type: software
 license: MIT
 repository-code: "https://github.com/axellettieri/spacetime-source-sink"
-date-released: 2026-12-02
-version: "1.3"
+date-released: 2026-12-07
+version: "1.4"
 doi: 10.5281/zenodo.24250555
 keywords:
   - cosmology
@@ -26,5 +26,5 @@ abstract: >-
   Spacetime as a causal graph of events: events create space, masses absorb it. This replaces dark energy with a
   source–sink interacting-vacuum model. With the full Planck, ACT DR6 lensing, DESI DR2, Pantheon+ and the official KiDS-Legacy
   and DES Y6 cosmic-shear likelihoods (non-linear spectrum calibrated on paired N-body simulations) it improves on
-  ΛCDM by Δχ² = −7.9 (nominal 2.8 sigma) with one extra parameter, while w0wa, with two, reaches −4.2 (1.5 sigma).
+  ΛCDM by Δχ² = −7.7 (nominal 2.8 sigma, confirmed by full Monte Carlo chains) with one extra parameter, while w0wa, with two, reaches −4.2 (1.5 sigma).
   It predicts a line in the (w0, wa) plane.

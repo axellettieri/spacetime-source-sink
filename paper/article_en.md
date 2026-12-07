@@ -1,10 +1,10 @@
 # Space created by events instead of dark energy: a source–sink model confronted with the data
 
-**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 2 December 2026 · draft v1.3 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
+**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Independent researcher, Novedrate (CO), Italy · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 7 December 2026 · draft v1.4 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
 
 ## Abstract
 
-A model that explains the accelerated expansion without dark energy as a separate substance: in its place there is space created by matter events and reabsorbed by masses. The model fits the cosmological data better than the standard ΛCDM model. In the final analysis, with the full Planck likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+, χ² drops by 8.0 relative to ΛCDM: 2.8 nominal sigma for one extra parameter. The w0wa parametrization, with one parameter more than the model, drops by 7.7. Adding galaxy weak lensing with the official KiDS-Legacy and DES Y6 likelihoods, and a non-linear part calibrated on N-body simulations of the model, the advantage remains: Δχ² = −7.9, still 2.8 sigma, while w0wa falls to −4.2 (1.5 sigma). The preliminary analyses gave between 2.9 and 3.6 sigma depending on the supernova sample.
+A model that explains the accelerated expansion without dark energy as a separate substance: in its place there is space created by matter events and reabsorbed by masses. The model fits the cosmological data better than the standard ΛCDM model. In the final analysis, with the full Planck likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+, χ² drops by 8.0 relative to ΛCDM: 2.8 nominal sigma for one extra parameter. The w0wa parametrization, with one parameter more than the model, drops by 7.7. Adding galaxy weak lensing with the official KiDS-Legacy and DES Y6 likelihoods, and a non-linear part calibrated on N-body simulations of the model, the advantage remains: Δχ² = −7.7, still 2.8 sigma, confirmed by full Monte Carlo chains (−7.6 on the mean χ²), while w0wa falls to −4.2 (1.5 sigma). The preliminary analyses gave between 2.9 and 3.6 sigma depending on the supernova sample.
 
 The event rate was taken in two independent ways: from the observed star-formation history, and from the gravitational collapse of matter, computed with N-body simulations and with Press–Schechter theory. The two clocks give the same fit to Planck 2018, DESI DR2 and three supernova samples (Pantheon+, Union3, DES-Dovekie).
 
@@ -123,7 +123,7 @@ Adding KiDS-Legacy and DES Y6 (section 3), all models were re-minimized three ti
 | Pantheon+ | −2.5 | −2.7 |
 | KiDS-Legacy | +0.4 | −1.1 |
 | DES Y6 | +1.2 | +1.0 |
-| **Total Δχ²** | **−4.2** (2 extra parameters) | **−7.9** (1 extra parameter) |
+| **Total Δχ²** | **−4.2** (2 extra parameters) | **−7.9** (1 extra parameter; −7.7 restarting from the chains) |
 | Nominal significance | 1.5 sigma | 2.8 sigma |
 
 The model column uses the non-linear spectrum corrected with the simulations. Weak lensing is neutral for the model (−0.1 in total) and penalizes w0wa (+1.5): w0wa raises the amplitude of structure, while the model lowers it, as lensing prefers. The model's advantage therefore remains that of distances and the CMB. At the best fit H0 = 67.4 km/s/Mpc, Ωm = 0.395, σ8 = 0.647, S8 = 0.743, α = 0.114 and γ = 1.53; the baryon heating goes to the lower edge of the allowed range (log T = 7.3–7.35, weak baryonic effect), as for ΛCDM.
@@ -141,7 +141,21 @@ The simulations show that at redshift 0.5 and above the non-linear growth of the
 
 **Comparison with the literature.** In the collaborations' own analyses weak lensing does not strengthen w0wa either: for KiDS-Legacy w0wa does not improve significantly on ΛCDM with lensing alone (cosmic shear plus CMB lensing), and combining all probes the tension is 2.6 sigma (Reischke et al. 2025, [arXiv:2512.11041](https://arxiv.org/abs/2512.11041)); with all DES probes plus DESI and the CMB the preference for w0wa is 3.0 sigma, with w0 = −0.82 ± 0.05 and wa = −0.63 (+0.21, −0.18) (DES Collaboration 2026, [arXiv:2605.27221](https://arxiv.org/abs/2605.27221)), close to the point predicted by the model (section 4.10). Those analyses use data and combinations different from ours, so the numbers are not directly comparable.
 
-**Limitations.** The simulation correction is measured only at the best-fit cosmology (which moves very little) and is applied as a multiplicative factor also on top of baryonic effects; the simulations are particle-mesh, without baryons. ΛCDM and w0wa keep HMcode, calibrated on ΛCDM. Full chains with lensing were not run: the results are χ² minima.
+**Full chains (version 1.4).** For ΛCDM and the model, full Monte Carlo chains with lensing were run, with all 43–44 parameters free: 4 chains per model, about 135,000 accepted points each. Discarding the first 30%, the Gelman–Rubin convergence of every cosmological parameter is R−1 < 0.02 (almost all below 0.005); cobaya's global criterion, which combines all parameters, stays at 0.05 for ΛCDM and 0.12 for the model, slowed by a few nuisance parameters (Planck and DES calibrations). 68% intervals:
+
+| Parameter | Model | ΛCDM |
+| --- | --- | --- |
+| H0 (km/s/Mpc) | 67.7 ± 0.6 | 68.15 ± 0.24 |
+| Ωm | 0.382 ± 0.030 | — |
+| σ8 | 0.666 ± 0.040 | 0.810 ± 0.004 |
+| S8 | 0.749 ± 0.017 | — |
+| α | 0.1131 ± 0.0035 | — |
+| γ | 1.39 ± 0.37 | — |
+| n_s | 0.9646 ± 0.0033 | 0.9690 ± 0.0032 |
+
+The difference of the chains' mean χ² is −7.6, and the minimizers restarted from the best chain points give −7.7 (12822.1 against 12829.8): the three estimates (−7.9, −7.7, −7.6) agree within the numerical noise, and the reference value is the most cautious of those at the minima, −7.7. The source α is measured to 3%; the sink γ much less well (27%): the data require a sink but do not pin down its strength. This is to be read within the model: if the model is right, the data require γ ≈ 1.4 ± 0.4; the underlying signal, a dark energy that seems to change with time, also admits other interpretations, such as w0wa.
+
+**Limitations.** The simulation correction is measured only at the best-fit cosmology (which moves very little) and is applied as a multiplicative factor also on top of baryonic effects; the simulations are particle-mesh, without baryons. ΛCDM and w0wa keep HMcode, calibrated on ΛCDM. For w0wa with lensing there are only χ² minima.
 
 ### 4.1 Main comparison
 
@@ -375,7 +389,7 @@ Four useful indications for the hypothesis.
 - **The mechanism is missing.** There is no theory saying why an event should create space, nor justifying a created energy about 3000 times larger than the dissipated one.
 - **The emergent clock has a parameter chosen on the data** (the collapse threshold or minimum mass), although its value falls in the physically expected range.
 - **Perturbations are treated approximately.** The effective fluid and the lensing correction hold for the diffuse exchange; CMB lensing and the integrated Sachs–Wolfe effect have been compared with data only in simplified form (section 4.11), cluster counts not yet.
-- **Numerical limits of the final analysis.** The calculation has a numerical noise of about ±0.5 in χ²; the chains without lensing converged to R−1 ≈ 0.015, not to the stricter 0.01; with lensing there are only minima. The model's non-linear part is calibrated with particle-mesh simulations, reliable up to k ≈ 2/Mpc and without baryons.
+- **Numerical limits of the final analysis.** The calculation has a numerical noise of about ±0.5 in χ²; the chains without lensing converged to R−1 ≈ 0.015; with lensing every cosmological parameter has R−1 < 0.02, while the global criterion, slowed by a few nuisance parameters, stays at 0.05–0.12. The model's non-linear part is calibrated with particle-mesh simulations, reliable up to k ≈ 2/Mpc and without baryons.
 - **The link with the causal graph is qualitative.** The experiments of section 6 do not derive the equations of section 2.
 - **Few distinguishing predictions.** Expansion, lensing and growth coincide with those of w0wa to within 1–2%. What distinguishes the model is the forced line in the (w0, wa) plane of section 4.8, the link with the history of structures, and the future, which is not observable.
 - **No independent verification.** Analysis and code were produced in work sessions assisted by an artificial intelligence model; several errors were found and corrected along the way, and others may remain.
@@ -396,7 +410,7 @@ Proposals of a varying ratio between space and time in the early universe (varyi
 
 ## 8. Conclusions and future work
 
-Space created by matter events and reabsorbed by masses, instead of dark energy as a separate substance, describes current cosmological data as well as the best parametrization in use, with one parameter fewer and a physical reading. The result holds when the observed clock is replaced by a computed one. In the final analysis, with the full likelihoods, the preference over the standard model is 2.8 nominal sigma (Δχ² = −8.0), as much as w0wa with one parameter fewer: a hint, not a discovery. With the official KiDS-Legacy and DES Y6 likelihoods and a non-linear part calibrated on simulations of the model, galaxy weak lensing is neutral for the model and the advantage remains 2.8 sigma (Δχ² = −7.9), while that of w0wa falls to 1.5 sigma.
+Space created by matter events and reabsorbed by masses, instead of dark energy as a separate substance, describes current cosmological data as well as the best parametrization in use, with one parameter fewer and a physical reading. The result holds when the observed clock is replaced by a computed one. In the final analysis, with the full likelihoods, the preference over the standard model is 2.8 nominal sigma (Δχ² = −8.0), as much as w0wa with one parameter fewer: a hint, not a discovery. With the official KiDS-Legacy and DES Y6 likelihoods and a non-linear part calibrated on simulations of the model, galaxy weak lensing is neutral for the model and the advantage remains 2.8 sigma (Δχ² = −7.7, confirmed by the full chains), while that of w0wa falls to 1.5 sigma. If the model is right, the data require a sink of strength γ = 1.4 ± 0.4.
 
 The starting hypothesis comes out partly confirmed and partly refuted. The confirmed part is accumulation: created space persists, and the data accept this form while rejecting the alternatives tested. The refuted part is the locality of the effect: expansion is not faster where there are more events, and the Hubble tension remains unexplained.
 
@@ -404,7 +418,7 @@ Future work, in order of priority:
 
 1. Independent verification of the main calculations by a cosmologist.
 2. Comparison of the predictions of section 4.10 with the full DESI data and with Euclid, as soon as they are released.
-3. Full chains with weak lensing and higher CLASS numerical precision to reduce the noise in χ²; higher-resolution simulations with baryons for the non-linear part; analysis of the integrated Sachs–Wolfe effect and cluster counts.
+3. Final analysis with all supernova samples (Pantheon+, Union3, DES-SN5YR), reported one by one, and with the DESI structure-growth measurements (full-shape spectrum, fσ8), where the model and w0wa make opposite predictions; higher CLASS numerical precision to reduce the noise in χ²; higher-resolution simulations with baryons for the non-linear part; analysis of the integrated Sachs–Wolfe effect and cluster counts.
 4. Emergent clock with a real halo finder, to fix the minimum mass without looking at the data.
 5. A causal set growing event by event in more dimensions, with matter made of chains of events: the step that would link the equations to the graph, and an open problem in research too.
 

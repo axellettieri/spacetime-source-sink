@@ -25,14 +25,14 @@ The model turns this idea into two terms inside general relativity:
 
 | | w0wa − ΛCDM | Source–sink − ΛCDM |
 |---|---|---|
-| Δχ² (all data) | −4.2 | −7.9 |
+| Δχ² (all data) | −4.2 | −7.7 (−7.9 earlier minimum, −7.6 chain mean) |
 | of which KiDS + DES | +1.5 | −0.1 |
 | Extra parameters | 2 | 1 |
 | Nominal significance | 1.5 σ | 2.8 σ |
 
 - Weak lensing is neutral for the model and penalizes w0wa. Best fit: H0 = 67.4 km/s/Mpc, Ωm = 0.395, σ8 = 0.647, S8 = 0.743.
 - **Non-linear modelling.** HMcode is calibrated on ΛCDM. Paired particle-mesh simulations (512³ particles, 1000 and 250 Mpc boxes, two seeds) show that near z = 0 HMcode underestimates the model's non-linear power by up to ~15% at k ≈ 0.5/Mpc. With the measured correction the result is stable (−7.7 to −7.9 for two small-scale extrapolations). Two errors in the model's HMcode implementation were also fixed.
-- Results are χ² minima (no full chains with lensing yet). Details: article section 4.0.1, `code/lensing_ufficiale/risultati_minimi.md`, `code/nbody/risultati/`.
+- Full Monte Carlo chains (v1.4, every cosmological parameter R−1 < 0.02): H0 = 67.7 ± 0.6, Ωm = 0.382 ± 0.030, σ8 = 0.666 ± 0.040, S8 = 0.749 ± 0.017, α = 0.1131 ± 0.0035, γ = 1.39 ± 0.37 (the sink is required by the data within the model but poorly constrained). Details: article section 4.0.1, `code/lensing_ufficiale/risultati_minimi.md`, `code/nbody/risultati/`.
 
 **Final analysis without galaxy lensing (v1.2).** Modified CLASS + cobaya, with the full Planck 2018 / NPIPE likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+:
 
@@ -79,7 +79,7 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.3). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.4). It has not been peer reviewed, and the calculations have not yet been verified independently.
 
 ## Use of AI
 
