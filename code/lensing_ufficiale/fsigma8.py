@@ -48,6 +48,9 @@ def build(model, src):
     for th in info['theory'].values():
         if isinstance(th, dict):
             th['stop_at_error'] = True          # show CLASS errors instead of a silent -inf
+            ea = th.get('extra_args') or {}
+            for k in ('lensing', 'l_max_scalars'):  # no CMB spectra are needed here
+                ea.pop(k, None)
     info['likelihood'] = {'fs8': {'external': lambda _self=None: 0.,
                                   'requires': {'sigma8_z': {'z': ZG}, 'rho_m_class': {'z': ZG}}}}
     m = get_model(info)
