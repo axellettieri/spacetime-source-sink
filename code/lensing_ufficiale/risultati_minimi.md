@@ -51,4 +51,4 @@ Total χ² = BAO + CMB + SN + ACT lensing + KiDS + DES.
 | DESY5 (original) | 13072.61 | 13061.98 (−10.6, 2.8σ) | 13057.82 (−14.8, 3.8σ) |
 
 The samples share many supernovae (especially at low redshift): they are not independent and are not combined.
-Weak lensing (KiDS + DES) relative to ΛCDM, model: −0.7 to −0.8 for Union3/Dovekie/DESY5; w0wa: +2.0 to +2.1.
+Weak lensing (KiDS + DES) relative to ΛCDM with Union3/Dovekie/DESY5: model +0.4/+0.3/+0.5, w0wa +2.0/+1.7/+2.1.
