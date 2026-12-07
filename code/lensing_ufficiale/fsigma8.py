@@ -20,7 +20,10 @@ DESI = [  # z_eff, f sigma_s8, error  (BGS, LRG1, LRG2, LRG3, ELG2, QSO)
     (0.919, 0.438454, 0.041), (1.317, 0.372661, 0.034), (1.491, 0.436849, 0.046)]
 RUNS = {'lcdm': ('mincat', 'lente'), 'w0wa': ('giro3', None), 'ivac': ('nbk2', 'lente')}
 NS = int(sys.argv[sys.argv.index('--n') + 1]) if '--n' in sys.argv else 60
-ZG = np.linspace(0., 2.0, 81)
+# same redshifts as the weak-lensing likelihoods (cobaya merges the requests): extra values would lengthen the
+# z_pk list passed to CLASS beyond its input buffer ('buffer overflow detected')
+_zp = np.concatenate([[0.], np.linspace(0.02, 4., 90)])
+ZG = _zp[_zp <= 2.05]
 
 
 def minimum(f):
