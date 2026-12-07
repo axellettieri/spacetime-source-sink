@@ -36,3 +36,19 @@ cobaya's global criterion 0.05 (ΛCDM) and 0.12 (model), driven by Planck/DES nu
 Minimizers restarted from the best chain points (`prepara_min_catene.py`, runs `*_mincat`): ΛCDM χ² 12829.78
 (−log posterior 6441.21), model 12822.10 (6438.39), Δχ² = −7.68. The earlier minima (6437.98 for the model) remain
 slightly better in posterior; all estimates agree within the ±0.5 numerical noise.
+
+## Supernova-sample check with weak lensing (v1.5 draft)
+
+`lancia_sn.sh`: Pantheon+ replaced by Union3, DES-Dovekie (DES-SN5YR recalibrated, arXiv:2511.07517) or DESY5
+(original calibration, superseded by Dovekie). Minima started from lcdm/w0wa giro3 and ivac nbk2 (N-body correction).
+Total χ² = BAO + CMB + SN + ACT lensing + KiDS + DES.
+
+| SN sample | ΛCDM χ² | w0wa χ² (Δ, σ for 2 extra par.) | Model χ² (Δ, σ for 1 extra par.) |
+|---|---|---|---|
+| Pantheon+ | 12829.46 | 12825.30 (−4.2, 1.5σ) | 12821.55 (−7.9; −7.7 from the chains, 2.8σ) |
+| Union3 | 11452.25 | 11446.04 (−6.2, 2.0σ) | 11442.01 (−10.2, 3.2σ) |
+| DES-Dovekie | 13058.30 | 13051.10 (−7.2, 2.2σ) | 13048.45 (−9.9, 3.1σ) |
+| DESY5 (original) | 13072.61 | 13061.98 (−10.6, 2.8σ) | 13057.82 (−14.8, 3.8σ) |
+
+The samples share many supernovae (especially at low redshift): they are not independent and are not combined.
+Weak lensing (KiDS + DES) relative to ΛCDM, model: −0.7 to −0.8 for Union3/Dovekie/DESY5; w0wa: +2.0 to +2.1.
