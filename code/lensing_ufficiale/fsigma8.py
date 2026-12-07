@@ -36,6 +36,15 @@ def build(model, src):
     info = yaml.safe_load(open(sorted(glob.glob(f'catene/{model}_{src}*updated.yaml'))[0]))
     for k in ('sampler', 'output', 'resume', 'force'):
         info.pop(k, None)
+    # keep only the cosmology: drop the likelihoods' nuisance parameters and their chi2/prior bookkeeping
+    nuis = {'A_planck', 'amp_143', 'amp_217', 'amp_143x217', 'n_143', 'n_217', 'n_143x217', 'calTE', 'calEE'}
+    info['params'] = {k: v for k, v in info['params'].items()
+                      if not (k in nuis or k.startswith(('chi2', 'minuslogprior', 'kids_', 'des_')))}
+    for th in info['theory'].values():
+        if isinstance(th, dict):
+            for k in ('input_params', 'output_params'):
+                th.pop(k, None)
+    info.pop('prior', None)
     info['likelihood'] = {'fs8': {'external': lambda _self=None: 0.,
                                   'requires': {'sigma8_z': {'z': ZG}, 'rho_m_class': {'z': ZG}}}}
     m = get_model(info)
