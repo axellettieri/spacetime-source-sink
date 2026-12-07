@@ -10,7 +10,7 @@ SAMPLES="union3 desdovekie desy5"
 if [ "$1" = stato ]; then
   for s in $SAMPLES; do for m in lcdm w0wa ivac; do
     f=catene/${m}_sn_${s}.minimum
-    if [ -f $f ]; then printf '%-5s %-11s chi2 %s  SN %s\n' $m $s "$(grep -w chi2 $f | awk '{print $2}')" "$(grep -E 'chi2__sn\.' $f | awk '{print $2}')"
+    if [ -f $f ]; then python -c "import numpy as np; h=open('$f.txt').readline().lstrip('#').split(); d=np.loadtxt('$f.txt',ndmin=2)[0]; r=dict(zip(h,d)); sn=[v for k,v in r.items() if k.startswith('chi2__sn.')][0]; print('%-5s %-11s chi2 %.2f  SN %.2f  KiDS %.2f  DES %.2f' % ('$m','$s',r['chi2'],sn,r['chi2__shear_like.KiDSLegacy'],r['chi2__shear_like.DESY6Shear']))"
     elif [ -f log/${m}_sn_${s}.log ]; then echo "$m $s running: $(tail -n 1 log/${m}_sn_${s}.log | cut -c1-80)"
     else echo "$m $s waiting"; fi
   done; done

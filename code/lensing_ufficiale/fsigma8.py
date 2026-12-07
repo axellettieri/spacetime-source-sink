@@ -45,6 +45,9 @@ def build(model, src):
             for k in ('input_params', 'output_params'):
                 th.pop(k, None)
     info.pop('prior', None)
+    for th in info['theory'].values():
+        if isinstance(th, dict):
+            th['stop_at_error'] = True          # show CLASS errors instead of a silent -inf
     info['likelihood'] = {'fs8': {'external': lambda _self=None: 0.,
                                   'requires': {'sigma8_z': {'z': ZG}, 'rho_m_class': {'z': ZG}}}}
     m = get_model(info)
@@ -52,7 +55,12 @@ def build(model, src):
 
 
 def fs8(m, names, point):
-    m.logposterior({k: point[k] for k in names})
+    missing = [k for k in names if k not in point]
+    if missing:
+        raise ValueError(f'point lacks {missing}')
+    lp = m.logposterior({k: point[k] for k in names})
+    if not np.isfinite(lp.logpost):
+        raise ValueError(f'log-posterior {lp.logpost}, log-priors {lp.logpriors}')
     p = m.provider
     s8 = np.asarray(p.get_sigma8_z(ZG))
     rho = p.get_rho_m_class(ZG)
