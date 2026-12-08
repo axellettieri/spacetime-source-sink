@@ -10,8 +10,8 @@ authors:
 type: software
 license: MIT
 repository-code: "https://github.com/axellettieri/spacetime-source-sink"
-date-released: 2026-12-07
-version: "1.4"
+date-released: 2026-12-08
+version: "1.5"
 doi: 10.5281/zenodo.24250555
 keywords:
   - cosmology
@@ -27,4 +27,4 @@ abstract: >-
   source–sink interacting-vacuum model. With the full Planck, ACT DR6 lensing, DESI DR2, Pantheon+ and the official KiDS-Legacy
   and DES Y6 cosmic-shear likelihoods (non-linear spectrum calibrated on paired N-body simulations) it improves on
   ΛCDM by Δχ² = −7.7 (nominal 2.8 sigma, confirmed by full Monte Carlo chains) with one extra parameter, while w0wa, with two, reaches −4.2 (1.5 sigma).
-  It predicts a line in the (w0, wa) plane.
+  With the Union3 and DES-Dovekie supernova samples the gain is 3.2 and 3.1 sigma. It predicts a line in the (w0, wa) plane.

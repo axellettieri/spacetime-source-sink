@@ -34,6 +34,8 @@ The model turns this idea into two terms inside general relativity:
 - **Non-linear modelling.** HMcode is calibrated on ΛCDM. Paired particle-mesh simulations (512³ particles, 1000 and 250 Mpc boxes, two seeds) show that near z = 0 HMcode underestimates the model's non-linear power by up to ~15% at k ≈ 0.5/Mpc. With the measured correction the result is stable (−7.7 to −7.9 for two small-scale extrapolations). Two errors in the model's HMcode implementation were also fixed.
 - Full Monte Carlo chains (v1.4, every cosmological parameter R−1 < 0.02): H0 = 67.7 ± 0.6, Ωm = 0.382 ± 0.030, σ8 = 0.666 ± 0.040, S8 = 0.749 ± 0.017, α = 0.1131 ± 0.0035, γ = 1.39 ± 0.37 (the sink is required by the data within the model but poorly constrained). Details: article section 4.0.1, `code/lensing_ufficiale/risultati_minimi.md`, `code/nbody/risultati/`.
 
+**Supernova samples and structure growth (v1.5).** With the three current supernova samples the gain ranges from 2.8σ (Pantheon+, Δχ² = −7.7) to 3.1σ (DES-Dovekie, −9.9) and 3.2σ (Union3, −10.2), always larger than w0wa's (−4.2 to −7.2, with two parameters); the original DES-SN5YR calibration, now superseded, gives 3.8σ (reported for comparison only). The samples share many supernovae and are not combined. The DESI DR1 fσ8 measurements do not distinguish the models (χ² 4.8, 4.5, 4.8 for ΛCDM, w0wa and the model on 6 points): in the model density growth slows near today while velocity growth follows ΛCDM.
+
 **Final analysis without galaxy lensing (v1.2).** Modified CLASS + cobaya, with the full Planck 2018 / NPIPE likelihoods, ACT DR6 lensing, DESI DR2 and Pantheon+:
 
 | | w0wa − ΛCDM | Source–sink − ΛCDM |
@@ -79,7 +81,7 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.4). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.5). It has not been peer reviewed, and the calculations have not yet been verified independently.
 
 ## Use of AI
 

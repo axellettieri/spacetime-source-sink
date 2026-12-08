@@ -1,10 +1,10 @@
 # Spazio creato dagli eventi al posto dell'energia oscura: un modello sorgente–pozzo e il confronto con i dati
 
-**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 7 dicembre 2026 · bozza v1.4 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
+**Pasquale Axel Lettieri** ([ORCID 0009-0001-0756-6467](https://orcid.org/0009-0001-0756-6467)) · Ricercatore indipendente, Novedrate (CO), Italia · [axellettieri83@gmail.com](mailto:axellettieri83@gmail.com) · 8 dicembre 2026 · bozza v1.5 · DOI [10.5281/zenodo.24250555](https://doi.org/10.5281/zenodo.24250555)
 
 ## Riassunto
 
-Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM. Nell'analisi finale, con le verosimiglianze complete di Planck, la lente di ACT DR6, DESI DR2 e Pantheon+, il χ² scende di 8,0 rispetto a ΛCDM: 2,8 sigma nominali per un parametro in più. La parametrizzazione w0wa, con un parametro in più del modello, scende di 7,7. Aggiungendo la lente debole delle galassie con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6, e la parte non lineare tarata su simulazioni a N corpi del modello, il vantaggio resta: Δχ² = −7,7, ancora 2,8 sigma, confermato da catene Monte Carlo complete (−7,6 sul χ² medio), mentre w0wa scende a −4,2 (1,5 sigma). Le analisi preliminari davano fra 2,9 e 3,6 sigma secondo il campione di supernovae.
+Un modello che spiega l'accelerazione dell'espansione senza un'energia oscura come sostanza a sé: al suo posto c'è spazio creato dagli eventi della materia e riassorbito dalle masse. Il modello si accorda con i dati cosmologici meglio del modello standard ΛCDM. Nell'analisi finale, con le verosimiglianze complete di Planck, la lente di ACT DR6, DESI DR2 e Pantheon+, il χ² scende di 8,0 rispetto a ΛCDM: 2,8 sigma nominali per un parametro in più. La parametrizzazione w0wa, con un parametro in più del modello, scende di 7,7. Aggiungendo la lente debole delle galassie con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6, e la parte non lineare tarata su simulazioni a N corpi del modello, il vantaggio resta: Δχ² = −7,7, ancora 2,8 sigma, confermato da catene Monte Carlo complete (−7,6 sul χ² medio), mentre w0wa scende a −4,2 (1,5 sigma). Con gli altri campioni di supernovae attuali (Union3, DES-Dovekie) il vantaggio sale a 3,1–3,2 sigma, sempre maggiore di quello di w0wa; le misure di crescita delle strutture di DESI non distinguono i modelli. Le analisi preliminari davano fra 2,9 e 3,6 sigma secondo il campione di supernovae.
 
 Il ritmo degli eventi è stato preso in due modi indipendenti: dalla storia osservata della formazione stellare e dal collasso gravitazionale della materia, calcolato con simulazioni a N corpi e con la teoria di Press e Schechter. I due orologi danno lo stesso accordo con i dati di Planck 2018, DESI DR2 e tre campioni di supernovae (Pantheon+, Union3, DES-Dovekie).
 
@@ -156,6 +156,29 @@ Le simulazioni mostrano che a redshift 0,5 e oltre la crescita non lineare del m
 La differenza dei χ² medi delle catene è −7,6, e i minimizzatori ripartiti dai punti migliori delle catene danno −7,7 (12822,1 contro 12829,8): le tre stime (−7,9, −7,7, −7,6) coincidono entro il rumore numerico, e come riferimento si usa la più prudente fra quelle ai minimi, −7,7. La sorgente α è misurata al 3%; il pozzo γ molto meno (27%): i dati richiedono un pozzo, ma non ne fissano bene l'intensità. Questo va letto dentro il modello: se il modello è giusto, i dati richiedono γ ≈ 1,4 ± 0,4; il segnale di fondo, un'energia oscura che sembra cambiare nel tempo, ammette anche altre interpretazioni, come w0wa.
 
 **Limiti.** La correzione delle simulazioni è misurata nella sola cosmologia del miglior accordo (che si sposta pochissimo) ed è applicata come fattore moltiplicativo anche agli effetti dei barioni; le simulazioni sono a griglia, senza barioni. Per ΛCDM e w0wa resta HMcode, tarato su ΛCDM. Per w0wa con la lente ci sono solo minimi del χ².
+
+### 4.0.2 Altri campioni di supernovae e crescita delle strutture (versione 1.5)
+
+**Campioni di supernovae.** L'analisi finale con la lente è stata rifatta sostituendo Pantheon+ con Union3, con DES-Dovekie (DES-SN5YR ricalibrato, [arXiv:2511.07517](https://arxiv.org/abs/2511.07517)) e, per confronto, con DES-SN5YR nella calibrazione originale (DESY5), poi sostituita da Dovekie. Per ogni campione i tre modelli sono stati riminimizzati con tutti gli altri dati.
+
+| Supernovae | w0wa − ΛCDM (2 parametri) | Modello − ΛCDM (1 parametro) |
+| --- | --- | --- |
+| Pantheon+ (riferimento) | −4,2 (1,5 sigma) | −7,7 (2,8 sigma) |
+| Union3 | −6,2 (2,0 sigma) | −10,2 (3,2 sigma) |
+| DES-Dovekie | −7,2 (2,2 sigma) | −9,9 (3,1 sigma) |
+| DESY5, calibrazione originale (superata) | −10,6 (2,8 sigma) | −14,8 (3,8 sigma) |
+
+Con i tre campioni attuali la significatività del modello va da 2,8 a 3,2 sigma; il valore di 3,8 sigma si ottiene solo con la calibrazione originale di DES-SN5YR, superata dalla ricalibrazione, ed è riportato solo per confronto. In tutti i casi il modello fa meglio di w0wa di 2,7–4,2 in χ², con un parametro in meno; la lente debole costa al modello +0,3/+0,5 e a w0wa +1,7/+2,1. I campioni hanno molte supernovae in comune, soprattutto a basso redshift: non sono indipendenti e non vanno combinati. Il riferimento resta Pantheon+, il più prudente.
+
+**Crescita delle strutture.** Le misure di fσ8 di DESI DR1 (analisi a forma completa ShapeFit, 6 intervalli di redshift fra 0,3 e 1,5; [arXiv:2411.12021](https://arxiv.org/abs/2411.12021)) sono state confrontate con i tre modelli, con i soli errori diagonali.
+
+| Modello | χ² (6 punti) |
+| --- | --- |
+| ΛCDM | 4,77 |
+| w0wa | 4,54 |
+| Modello | 4,79 |
+
+I tre modelli sono indistinguibili. Nel modello, però, crescita della densità e crescita delle velocità si separano: la materia creata uniformemente diluisce i contrasti, e a z ≈ 0,3 la densità cresce con f = 0,25 contro 0,67 di ΛCDM (σ8 scende leggermente da z = 0,3 a oggi); la materia aggiunta segue però il flusso, e le velocità, che sono ciò che le distorsioni misurano, crescono come in ΛCDM. Senza questo termine il modello avrebbe χ² = 25. Il risultato dipende dall'ipotesi, la stessa delle simulazioni, che lo scambio sia uniforme e che la materia creata segua il flusso locale. Un confronto diretto fra crescita della densità (lente gravitazionale) e crescita delle velocità, per esempio con la statistica E_G, potrebbe distinguere il modello: in ΛCDM e w0wa le due crescite coincidono. Il calcolo è in `code/lensing_ufficiale/fsigma8.py`.
 
 ### 4.1 Confronto principale
 
@@ -385,7 +408,7 @@ Quattro indicazioni utili per l'ipotesi.
 ### 7.2 Limiti
 
 - **Il segnale non è nuovo.** La preferenza statistica è in buona parte la stessa che DESI riporta per w0wa. Il modello ne offre un'interpretazione fisica; non la scopre e non la rafforza oltre il risparmio di un parametro.
-- **La significatività è sotto la soglia di una scoperta**: 2,8 sigma nominali nell'analisi finale, con o senza la lente debole. Nelle analisi preliminari dipendeva dal campione di supernovae; l'analisi finale usa solo Pantheon+.
+- **La significatività è sotto la soglia di una scoperta**: 2,8 sigma nominali nell'analisi finale con Pantheon+, con o senza la lente debole; da 2,8 a 3,2 sigma con i tre campioni di supernovae attuali (sezione 4.0.2), che non sono indipendenti.
 - **Manca il meccanismo.** Non c'è una teoria che dica perché un evento dovrebbe creare spazio, né che giustifichi un'energia creata circa 3000 volte superiore a quella dissipata.
 - **L'orologio emergente ha un parametro scelto sui dati** (la soglia di collasso o la massa minima), anche se il valore cade nell'intervallo fisicamente atteso.
 - **Le perturbazioni sono trattate in modo approssimato.** Il fluido efficace e la correzione di lente valgono per lo scambio diffuso; lente del fondo cosmico ed effetto Sachs–Wolfe integrato sono stati confrontati con i dati solo in forma semplificata (sezione 4.11), il conteggio degli ammassi non ancora.
@@ -410,7 +433,7 @@ Le proposte di una proporzione variabile fra spazio e tempo nell'universo primor
 
 ## 8. Conclusioni e lavoro futuro
 
-Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. Nell'analisi finale, con le verosimiglianze complete, la preferenza rispetto al modello standard è di 2,8 sigma nominali (Δχ² = −8,0), quanto w0wa con un parametro in meno: un indizio, non una scoperta. Con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6 e la parte non lineare tarata su simulazioni del modello, la lente debole delle galassie è neutra per il modello e il vantaggio resta di 2,8 sigma (Δχ² = −7,7, confermato dalle catene complete), mentre quello di w0wa scende a 1,5 sigma. Se il modello è giusto, i dati richiedono un pozzo di intensità γ = 1,4 ± 0,4.
+Spazio creato dagli eventi della materia e riassorbito dalle masse, al posto di un'energia oscura come sostanza a sé, descrive i dati cosmologici attuali quanto la migliore parametrizzazione in uso, con un parametro in meno e una lettura fisica. Il risultato regge sostituendo l'orologio osservato con uno calcolato. Nell'analisi finale, con le verosimiglianze complete, la preferenza rispetto al modello standard è di 2,8 sigma nominali (Δχ² = −8,0), quanto w0wa con un parametro in meno: un indizio, non una scoperta. Con le verosimiglianze ufficiali di KiDS-Legacy e DES Y6 e la parte non lineare tarata su simulazioni del modello, la lente debole delle galassie è neutra per il modello e il vantaggio resta di 2,8 sigma (Δχ² = −7,7, confermato dalle catene complete), mentre quello di w0wa scende a 1,5 sigma. Se il modello è giusto, i dati richiedono un pozzo di intensità γ = 1,4 ± 0,4. Con i tre campioni di supernovae attuali il vantaggio va da 2,8 a 3,2 sigma, sempre maggiore di quello di w0wa; le misure di crescita delle strutture di DESI sono compatibili con il modello quanto con ΛCDM.
 
 L'ipotesi di partenza ne esce confermata in una parte e smentita in un'altra. La parte confermata è l'accumulo: lo spazio creato resta, e i dati accettano questa forma mentre rifiutano le alternative provate. La parte smentita è la località dell'effetto: l'espansione non è più veloce dove ci sono più eventi, e la tensione di Hubble resta inspiegata.
 
@@ -418,7 +441,7 @@ Lavoro futuro, in ordine di priorità:
 
 1. Verifica indipendente dei calcoli principali da parte di un cosmologo.
 2. Confronto delle previsioni della sezione 4.10 con i dati completi di DESI e con Euclid, appena pubblicati.
-3. Analisi finale con tutti i campioni di supernovae (Pantheon+, Union3, DES-SN5YR), riportati uno per uno, e con le misure di crescita delle strutture di DESI (forma completa dello spettro, fσ8), dove il modello e w0wa fanno previsioni opposte; una precisione numerica di CLASS più alta per ridurre il rumore su χ²; simulazioni a più alta risoluzione, con barioni, per la parte non lineare; analisi dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
+3. Confronto diretto fra crescita della densità e crescita delle velocità (statistica E_G e analoghe), dove il modello si separa da ΛCDM e w0wa; analisi completa della forma dello spettro di DESI per un modello in cui la materia non si conserva; una precisione numerica di CLASS più alta per ridurre il rumore su χ²; simulazioni a più alta risoluzione, con barioni, per la parte non lineare; analisi dell'effetto Sachs–Wolfe integrato e del conteggio degli ammassi.
 4. Orologio emergente con un vero cercatore di aloni, per fissare la massa minima senza guardare i dati.
 5. Un insieme causale che cresce evento per evento in più dimensioni, con la materia fatta di catene di eventi: è il passo che legherebbe le equazioni al grafo, ed è un problema aperto anche nella ricerca.
 
