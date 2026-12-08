@@ -11,7 +11,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/axellettieri/spacetime-source-sink"
 date-released: 2026-12-08
-version: "1.5"
+version: "1.6"
 doi: 10.5281/zenodo.24250555
 keywords:
   - cosmology
@@ -24,7 +24,8 @@ keywords:
   - weak lensing
 abstract: >-
   Spacetime as a causal graph of events: events create space, masses absorb it. This replaces dark energy with a
-  source–sink interacting-vacuum model. With the full Planck, ACT DR6 lensing, DESI DR2, Pantheon+ and the official KiDS-Legacy
-  and DES Y6 cosmic-shear likelihoods (non-linear spectrum calibrated on paired N-body simulations) it improves on
-  ΛCDM by Δχ² = −7.7 (nominal 2.8 sigma, confirmed by full Monte Carlo chains) with one extra parameter, while w0wa, with two, reaches −4.2 (1.5 sigma).
-  With the Union3 and DES-Dovekie supernova samples the gain is 3.2 and 3.1 sigma. It predicts a line in the (w0, wa) plane.
+  source–sink interacting-vacuum model. With the full Planck, ACT DR6 lensing, DESI DR2, Pantheon+ and the official
+  KiDS-Legacy and DES Y6 cosmic-shear likelihoods, and the nuisance-parameter priors included, it improves on ΛCDM by
+  Δχ² = −6.3 against −9.2 for w0wa; counting the fitted clock threshold both have two extra parameters (about 2.0 and
+  2.6 sigma; 2.5–2.6 and 2.8–3.0 sigma with Union3 or DES-Dovekie). The model fits as well as w0wa, not better.
+  Version 1.6 corrects overstated results of versions 1.3–1.5.

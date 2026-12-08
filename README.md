@@ -17,9 +17,21 @@ Spacetime is treated as a causal graph of events. Every event that dissipates en
 The model turns this idea into two terms inside general relativity:
 
 - a **source**, proportional to the rate of events (star formation, or matter collapsing into halos)
-- a **sink**, proportional to the absorbing mass
+- a **sink**, proportional to the fraction of collapsed matter (in the implementation it is not diluted by the expansion: the absorption per unit mass grows as a³, and the predicted recollapse depends on this)
 
 ## Main results
+
+**Correction (v1.6).** Versions 1.3–1.5 overstated the result. A critical review found that the comparison left out the Gaussian priors on the nuisance parameters (identical for all models) and that the threshold of the event clock, chosen on the data, was not counted as a parameter. Corrected comparison at the minima (Δ relative to ΛCDM, χ² of the likelihoods plus the Gaussian nuisance priors; script `code/lensing_ufficiale/confronto_con_priori.py`, all minima in `code/lensing_ufficiale/minimi/`):
+
+| Data | w0wa (2 extra par.) | Source–sink (2 extra par., counting the threshold) |
+|---|---|---|
+| without weak lensing, Pantheon+ | −8.8 (2.5σ) | −8.8 (2.5σ) |
+| with weak lensing, Pantheon+ | −9.2 (2.6σ) | −6.3 (2.0σ) |
+| with weak lensing, Union3 | −10.8 (2.8σ) | −9.5 (2.6σ) |
+| with weak lensing, DES-Dovekie | −11.7 (3.0σ) | −9.0 (2.5σ) |
+
+The model fits the data as well as w0wa, not better. The sections below keep the earlier tables (likelihood χ² only) for the record; their claims of an advantage over w0wa are withdrawn.
+
 
 **With weak lensing (v1.3).** Adding the official KiDS-Legacy (COSEBIs) and DES Y6 (ξ±) cosmic-shear likelihoods, with all their nuisance parameters, and correcting the model's non-linear power spectrum with paired N-body simulations:
 
@@ -81,7 +93,7 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.5). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.6). It has not been peer reviewed, and the calculations have not yet been verified independently.
 
 ## Use of AI
 
