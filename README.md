@@ -32,6 +32,8 @@ The model turns this idea into two terms inside general relativity:
 
 The model fits the data as well as w0wa, not better. The sections below keep the earlier tables (likelihood χ² only) for the record; their claims of an advantage over w0wa are withdrawn.
 
+**Clock fixed in advance (v1.7, closed without execution).** A test with a parameter-free event clock (haloes above the atomic-cooling mass, Sheth–Tormen) was pre-registered and reviewed, then closed before running: three independent estimates agree on Δχ² ≈ −4 vs ΛCDM, about 2σ nominal with one extra parameter, roughly equal to ΛCDM and behind w0wa by the Akaike criterion. The model's preference depends on a clock tuned to late events (haloes of 10¹⁰–10¹¹ solar masses). Protocol and review: `preregistration/`.
+
 
 **With weak lensing (v1.3).** Adding the official KiDS-Legacy (COSEBIs) and DES Y6 (ξ±) cosmic-shear likelihoods, with all their nuisance parameters, and correcting the model's non-linear power spectrum with paired N-body simulations:
 
