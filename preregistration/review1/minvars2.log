@@ -1,0 +1,4 @@
+VAR x3        chi2 at baseline best-fit params=6243.43 ; re-minimized chi2=1416.109 (dchi2 vs LCDM -4.633) x=[0.1178, -3.9193, -0.276] nfev=228
+VAR d3        chi2 at baseline best-fit params=6714.85 ; re-minimized chi2=1416.993 (dchi2 vs LCDM -3.749) x=[0.1177, -4.4687, -0.4708] nfev=247
+VAR ps        chi2 at baseline best-fit params=1438.59 ; re-minimized chi2=1415.893 (dchi2 vs LCDM -4.849) x=[0.1179, -4.2066, -0.6225] nfev=174
+VAR bgD       chi2 at baseline best-fit params=1416.97 ; re-minimized chi2=1416.556 (dchi2 vs LCDM -4.186) x=[0.1177, -4.2039, -0.4019] nfev=150

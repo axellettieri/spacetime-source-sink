@@ -1,0 +1,4 @@
+VAR k50       chi2 at baseline best-fit params=1477.11 ; re-minimized chi2=1416.531 (dchi2 vs LCDM -4.211) x=[0.1177, -4.1758, -0.3837] nfev=153
+VAR z20       chi2 at baseline best-fit params=1464.44 ; re-minimized chi2=1416.539 (dchi2 vs LCDM -4.203) x=[0.1177, -4.1792, -0.3839] nfev=138
+VAR rhotoday  chi2 at baseline best-fit params=1663.96 ; re-minimized chi2=1416.692 (dchi2 vs LCDM -4.050) x=[0.1177, -4.2648, -0.4035] nfev=240
+VAR BLtoday   chi2 at baseline best-fit params=1479.12 ; re-minimized chi2=1416.644 (dchi2 vs LCDM -4.098) x=[0.1177, -4.2355, -0.3953] nfev=156
