@@ -39,6 +39,12 @@ slightly better in posterior; all estimates agree within the ±0.5 numerical noi
 
 ## Supernova-sample check with weak lensing (v1.5 draft)
 
+**Warning (v1.8).** The runs with Union3, DES-Dovekie and DESY5 did not move from their starting point, the Pantheon+
+minimum (w0 = −0.861, wa = −0.553 or −0.554 and α = 0.1139 for every sample): the values in the table below for those
+samples are not minima and underestimate the improvement of both models. In the quick comparison a model held at the
+Pantheon+ minimum loses 2–4 in χ² with Union3 and DESY5 and 0.1–0.3 with DES-Dovekie (`../revisione_v18/`). The χ²
+values are also likelihood-only, without the Gaussian nuisance priors (see the v1.6 correction).
+
 `lancia_sn.sh`: Pantheon+ replaced by Union3, DES-Dovekie (DES-SN5YR recalibrated, arXiv:2511.07517) or DESY5
 (original calibration, superseded by Dovekie). Minima started from lcdm/w0wa giro3 and ivac nbk2 (N-body correction).
 Total χ² = BAO + CMB + SN + ACT lensing + KiDS + DES.

@@ -117,6 +117,20 @@ The χ² at the minima are in `lensing_ufficiale/risultati_minimi.md`.
 conditions; `analizza_nbody.py` measures R = [P_model/P_ΛCDM]_sim / [P_model/P_ΛCDM]_linear and the correction to HMcode.
 `lancia_nbody.sh` runs the 8 simulations (about 2 h). Results: `nbody/risultati/`.
 
+## Checks of the second review (`revisione_v18/`, v1.8)
+
+`quick.py` and `quick_clock.py` repeat the quick comparison of `fit3.py` for four supernova samples, several forms of
+the sink (including one diluted like matter) and twelve positions of the clock peak. From `code/`, after
+`scarica_dati.py`:
+
+```
+python revisione_v18/quick.py data quick_results.json
+python revisione_v18/quick_clock.py data clock_scan.json
+```
+
+About 2–3 minutes each on 4 cores. The tables are in `revisione_v18/controlli_revisione.md` (Italian); details in
+`revisione_v18/README.md`.
+
 ## Graph experiments (`grafo/`)
 
 Exploratory toy models on graphs without coordinates (see section 6 of the article).
@@ -175,4 +189,5 @@ Example for experiment 8:
 | originale | original (sink form) | diluito | diluted |
 | ritmo | rate | massa | mass |
 | oggi | today | fine | end |
+| revisione | review | campione | sample |
 | alfa | alpha | ripresa | restart |

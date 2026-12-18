@@ -74,3 +74,11 @@ Altri campioni di supernovae (facoltativo): SNSET=union3 python mcmc_orologio.py
 lensing_ufficiale/: verosimiglianze ufficiali di KiDS-Legacy e DES Y6 come moduli di cobaya, patch di HMcode, script dei giri di minimizzazione,
   chi quadro ai minimi in risultati_minimi.md. Istruzioni in code/README.md.
 nbody/: simulazioni a N corpi accoppiate LCDM / modello (CuPy, una V100 da 16 GB) per tarare lo spettro non lineare; risultati in nbody/risultati/.
+
+=== CONTROLLI DELLA SECONDA REVISIONE (versione 1.8, 18 dicembre 2026) ===
+revisione_v18/quick.py        confronto rapido (come fit3.py) con quattro campioni di supernovae e piu' forme del pozzo,
+                              compreso il pozzo diluito come la materia.
+revisione_v18/quick_clock.py  lo stesso confronto spostando il picco dell'orologio degli eventi (redshift da 0,3 a 12).
+  Dalla cartella code, dopo scarica_dati.py:   python revisione_v18/quick.py data quick_results.json
+                                               python revisione_v18/quick_clock.py data clock_scan.json
+  Circa 2-3 minuti ciascuno su 4 core. Tabelle dei risultati in revisione_v18/controlli_revisione.md.
