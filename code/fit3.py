@@ -41,6 +41,10 @@ for l in open(D+'desi_mean.txt'):
     a=l.split(); bz.append(float(a[0]));bv.append(float(a[1]));bt.append(a[2])
 bz=np.array(bz);bv=np.array(bv);bCi=np.linalg.inv(np.loadtxt(D+'desi_cov.txt'))
 # Planck 2018 distance priors (Chen, Huang & Wang 2019): R, l_a, omega_b
+# KNOWN ISSUE (found on 19 December 2026, after v1.8): with the sound-horizon formula used below, LCDM at the Planck
+# values gives l_A = 302.39, not 301.471: this prior is applied 10 standard deviations away from the Planck value.
+# Effect and corrected tables: revisione_v18/calibrazione_19dic.md (revisione_v18/quick_calibrato.py). The numbers
+# of this script are left as published; the calibrated target will replace this one in the next version.
 cm=np.array([1.7502,301.471,0.02236]); cs_=np.array([0.0046,0.090,0.00015])
 cc=np.array([[1,0.46,-0.66],[0.46,1,-0.33],[-0.66,-0.33,1]]); cCi=np.linalg.inv(cc*np.outer(cs_,cs_))
 OR=4.184e-5; ZMAX=30.0; NU=300

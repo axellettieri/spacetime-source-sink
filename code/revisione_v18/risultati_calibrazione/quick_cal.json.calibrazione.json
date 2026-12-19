@@ -1,0 +1,14 @@
+{
+ "l_A_target": 302.38769115522473,
+ "l_A_published": 301.471,
+ "l_A_formula_at_planck_lcdm": 302.38769115522473,
+ "R_formula_at_planck_lcdm": 1.7502449064289651,
+ "chi2_cmb_of_planck_lcdm_published_target": 131.98363998414277,
+ "chi2_cmb_of_planck_lcdm": 0.00028768632233436796,
+ "reference": {
+  "wb": 0.02236,
+  "wc": 0.1202,
+  "h": 0.6727
+ },
+ "calibrated": true
+}

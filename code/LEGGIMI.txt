@@ -82,3 +82,22 @@ revisione_v18/quick_clock.py  lo stesso confronto spostando il picco dell'orolog
   Dalla cartella code, dopo scarica_dati.py:   python revisione_v18/quick.py data quick_results.json
                                                python revisione_v18/quick_clock.py data clock_scan.json
   Circa 2-3 minuti ciascuno su 4 core. Tabelle dei risultati in revisione_v18/controlli_revisione.md.
+
+=== DOPO LA VERSIONE 1.8 (19 dicembre 2026) ===
+Calibrazione del confronto rapido. Il confronto rapido (fit3.py, quick.py, quick_clock.py) applicava il vincolo compresso di Planck
+  sulla scala acustica a 10 deviazioni standard (0,3%) dal valore giusto. Spiegazione e tabelle corrette: revisione_v18/calibrazione_19dic.md.
+  revisione_v18/quick_calibrato.py     riesegue quick.py o quick_clock.py con il bersaglio calibrato su LCDM:
+                                       python revisione_v18/quick_calibrato.py revisione_v18/quick.py data quick_cal.json
+  revisione_v18/tabelle_calibrazione.py  scrive le tabelle di calibrazione_19dic.md.
+  L'analisi finale (spettri completi di Planck) non usa il vincolo compresso e non cambia.
+
+Analisi finale con l'orologio stellare (preparata, non ancora eseguita). Protocollo fissato prima della corsa: lensing_ufficiale/protocollo_stellare.md.
+  cobaya/orologio_stellare.py, cobaya/clock_stellare.dat   l'orologio stellare come tabella per il CLASS modificato.
+  lensing_ufficiale/prova_stellare.py             controllo del fondo: la chiusura riproduce il minimo pubblicato, la tabella e' quella registrata.
+  lensing_ufficiale/controllo_rapido_stellare.py  adattamento rapido di una tabella dell'orologio (BAO, supernovae, Planck compresso) con l'espansione del CLASS modificato.
+  lensing_ufficiale/cerca_minimo.py               ricerca del minimo per verosimiglianze con valli curve e rugosita' numerica (il BOBYQA di cobaya restava fermo).
+  lensing_ufficiale/prova_ricerca.py              prova della ricerca su una funzione sintetica.
+  lensing_ufficiale/lancia_stellare.py, lancia_stellare.sh   le 33 ricerche in tre stadi, con controlli prima della partenza, stato, ripresa e tabelle finali.
+  Sulla macchina di calcolo, nella cartella della corsa:   bash lente_ai_one/lancia_stellare.sh            (controlli, poi parte in background)
+                                                           bash lente_ai_one/lancia_stellare.sh stato      (avanzamento)
+                                                           bash lente_ai_one/lancia_stellare.sh riassunto  (tabelle di confronto)

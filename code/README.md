@@ -131,6 +131,90 @@ python revisione_v18/quick_clock.py data clock_scan.json
 About 2–3 minutes each on 4 cores. The tables are in `revisione_v18/controlli_revisione.md` (Italian); details in
 `revisione_v18/README.md`.
 
+## After v1.8 (19 December 2026)
+
+### Calibration of the quick comparison (`revisione_v18/`)
+
+The quick comparison (`fit3.py`, `quick.py`, `quick_clock.py`) applied the compressed Planck prior on the acoustic
+scale 0.3% (10 standard deviations) away from what Planck measures: the value given by its own approximate formula for
+the sound horizon was compared with the published l_A = 301.471 without checking that the formula reproduces it (for
+ΛCDM at the Planck values it gives 302.39). `quick_calibrato.py` runs the same scripts with the target calibrated on
+ΛCDM:
+
+```
+python revisione_v18/quick_calibrato.py revisione_v18/quick.py data quick_cal.json
+python revisione_v18/quick_calibrato.py revisione_v18/quick_clock.py data clock_cal.json
+```
+
+Effect: the models that fit well gain 1.3 to 2.4 in χ² over ΛCDM, w0wa and the source–sink model alike, and the
+comparisons among them (w0wa, forms of the sink, clock peaks between redshift 1.4 and 3) change by 0.25 at most. The
+variants that fit badly (source only, very early or very late clock peaks) gain less or nothing. The final analysis
+(full Planck likelihoods) does not use the compressed prior. Explanation and corrected tables:
+`revisione_v18/calibrazione_19dic.md` (Italian; made by `tabelle_calibrazione.py`).
+
+### Final run with the stellar clock (`lensing_ufficiale/`, prepared, not yet run)
+
+The final analysis repeated with the observed star-formation history as the event clock (no tuned parameter), and
+proper minimizations of ΛCDM, w0wa and the model for every supernova sample. The protocol, fixed before the run, is
+`lensing_ufficiale/protocollo_stellare.md`.
+
+| File | Content |
+|---|---|
+| `cobaya/orologio_stellare.py`, `cobaya/clock_stellare.dat` | The stellar clock as a table for the modified CLASS, and the script that writes it |
+| `lensing_ufficiale/prova_stellare.py` | Background check: the closure reproduces the stored best fit, the table is the registered one |
+| `lensing_ufficiale/controllo_rapido_stellare.py` | Quick fit of a clock table to BAO, supernovae and compressed Planck, with the expansion from the modified CLASS (starting point and expectation) |
+| `lensing_ufficiale/cerca_minimo.py` | Best-fit search for likelihoods with curved degeneracies and numerical roughness (see below) |
+| `lensing_ufficiale/prova_ricerca.py` | Test of the search on a synthetic function |
+| `lensing_ufficiale/lancia_stellare.py`, `lancia_stellare.sh` | The 33 searches in three stages, with checks before the start, status, resume and summary tables |
+
+**Why a new minimizer.** In the runs of v1.5 with Union3, DES-Dovekie and DESY5 cobaya's BOBYQA did not move from
+its starting point. It steps along the parameter axes by one conditional standard deviation; along the degeneracy
+directions such a step changes χ² very little, probably less than the numerical roughness of the likelihood (a few
+tenths). `cerca_minimo.py` moves along
+axes taken from the posterior covariance of the earlier chains: it probes every axis at two standard deviations,
+fits each axis that shows a slope with five points, applies the steps together, and then runs Py-BOBYQA on the axes
+of the cosmological parameters only (the degeneracies α–γ and w0–wa are curved valleys that single-axis probes
+cannot follow), with the nuisance parameters following by regression. The axes of the nuisance parameters move only
+those parameters, so that their probes do not need a new run of CLASS. Two tests:
+
+- a reduced version of the whole run (BAO, supernovae and priors in place of the CMB; 3 to 5 parameters, no
+  numerical noise), in which the launcher ran all three stages with one supernova sample. On the case with the most
+  curved valley (emergent clock, Union3), probes along the axes alone stopped 0.7 in −log posterior above the point
+  that cobaya's BOBYQA reached from the same region, and reported convergence; the search with the BOBYQA step went
+  0.03 below that point. The two starts of every model ended within 0.1 of each other (ΛCDM 0.00, w0wa 0.00, emergent
+  clock 0.00, stellar clock 0.08);
+- a synthetic function with 12 or 45 parameters, numerical noise, narrow valleys and, in the "tilted" cases, a
+  degeneracy rotated with respect to the old covariance (`python lensing_ufficiale/prova_ricerca.py`; `f` is the
+  function without the noise, 0 at the minimum; the tolerance of the search is 0.25):
+
+| Parameters | Minimum at (σ) | Degeneracy | Noise (sd) | f at the start | f after the search (evaluations) | f after BOBYQA as in cobaya (evaluations) |
+|---|---|---|---|---|---|---|
+| 12 | 1.5 | aligned | 0.16 | 2.42 | 0.028 (150) | 2.355 (51) |
+| 45 | 1.5 | aligned | 0.16 | 1.62 | 0.130 (290) | 1.720 (183) |
+| 45 | 3.0 | aligned | 0.17 | 9.13 | 0.074 (286) | 9.049 (183) |
+| 45 | 1.5 | aligned | 0.34 | 1.90 | 0.305 (327) | 2.364 (183) |
+| 45 | 0.0 | aligned | 0.17 | 0.00 | 0.396 (134) | 0.109 (186) |
+| 45 | 5.0 | aligned | 0.16 | 20.32 | 0.232 (295) | 19.969 (183) |
+| 12 | 1.5 | tilted | 0.16 | 1.90 | 0.041 (143) | 1.088 (54) |
+| 45 | 1.5 | tilted | 0.17 | 1.69 | 0.095 (297) | 1.695 (184) |
+| 45 | 3.0 | tilted | 0.16 | 12.78 | 0.171 (299) | 11.418 (187) |
+| 45 | 3.0 | tilted | 0.34 | 13.63 | 0.206 (355) | 13.945 (183) |
+| 45 | 0.0 | tilted | 0.16 | 0.00 | 0.050 (138) | 0.023 (183) |
+
+The search ends within 0.03 to 0.4 of the true minimum of the noise-free function; the two worst cases are the one
+with twice the noise and the one started exactly at the minimum, where the search moves to a nearby point at which
+the noisy function is lower. Differences of a few tenths in −log posterior are therefore below what it can resolve.
+BOBYQA with cobaya's settings ends near its starting point in every case: it never gains more than 1.4, also where
+20 was available.
+
+On the analysis machine (`~/calcoli_finali`, with the files of the earlier runs in place):
+
+```
+bash lente_ai_one/lancia_stellare.sh            # checks, then the 33 searches in background
+bash lente_ai_one/lancia_stellare.sh stato      # progress
+bash lente_ai_one/lancia_stellare.sh riassunto  # comparison tables (written at the end to risultati_stellare.md)
+```
+
 ## Graph experiments (`grafo/`)
 
 Exploratory toy models on graphs without coordinates (see section 6 of the article).
@@ -191,3 +275,8 @@ Example for experiment 8:
 | oggi | today | fine | end |
 | revisione | review | campione | sample |
 | alfa | alpha | ripresa | restart |
+| cerca minimo | minimum search | ricerca | search |
+| lancia | launch | stato | status |
+| prova | test, check | protocollo | protocol |
+| calibrazione, calibrato | calibration, calibrated | pubblicato | published |
+| tabelle | tables | controllo rapido | quick check |

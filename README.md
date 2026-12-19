@@ -21,6 +21,11 @@ The model turns this idea into two terms inside general relativity:
 
 ## Main results
 
+**After v1.8 (19 December 2026; not yet a release).**
+
+- **Quick comparison.** While preparing the next run, an error was found in the quick comparison (compressed Planck priors), which is used for the checks of v1.8 and for the preliminary sections of the article: the prior on the acoustic scale was applied 0.3% (10 standard deviations) away from the Planck value. With the scale calibrated, the models that fit well gain 1.3 to 2.4 in χ² over ΛCDM, w0wa and the source–sink model alike (with Pantheon+: w0wa −7.86 instead of −6.60, the model −8.82 instead of −7.31), and the comparisons among them change by 0.25 at most. No conclusion of v1.8 changes. The numbers of the quick comparison quoted below and in the article (section 4.0.4, sections 4.1–4.9) will be replaced in the next version. The final analysis (full Planck likelihoods) is not affected. Corrected tables: [`code/revisione_v18/calibrazione_19dic.md`](code/revisione_v18/calibrazione_19dic.md).
+- **Stellar clock.** The final analysis with the stellar clock, and proper minimizations for every supernova sample, are prepared but not yet run. The protocol was fixed before the run: [`code/lensing_ufficiale/protocollo_stellare.md`](code/lensing_ufficiale/protocollo_stellare.md).
+
 **Correction (v1.8).** A second review of the whole work (18 December 2026) found further errors in the published material. This version corrects the text only; it contains no new calculation with the final analysis.
 
 - **Supernova samples.** The minimizations with Union3, DES-Dovekie and DESY5 (v1.5, reused in the v1.6 table) did not move from the Pantheon+ minimum: the best-fit parameters are the same to the third digit for all samples. Those rows are not minima and underestimate the improvement of both models, by an estimated 2–4 in χ² for Union3 and DESY5 and 0.1–0.3 for DES-Dovekie.
