@@ -22,7 +22,7 @@ Usage (in the run folder, ~/calcoli_finali on the analysis machine):
   python lancia_stellare.py riassunto   comparison tables (also written to risultati_stellare.md)
 Environment: STELLARE_MAX_RUNS=n limits the runs started at the same time (default 3 with lensing, 4 without);
              STELLARE_STAGES=nl,pp runs only those stages;
-             STELLARE_PARALLEL=6x4 sets the runs at a time and the threads per run in every stage."""
+             STELLARE_PARALLEL=6x4 sets the runs at a time and the threads per run (per stage: nl=4x4,pp=5x5,sn=12x2)."""
 import os, re, sys, glob, json, time, math, shutil, tarfile, subprocess
 import numpy as np
 import yaml
@@ -35,9 +35,12 @@ COSMO = ('logA', 'n_s', 'omega_b', 'omega_cdm', 'tau_reio', 'logalpha', 'loggamm
 STELLAR_START = dict(omega_b=0.022403, omega_cdm=0.119504, logalpha=-2.3824, loggamma=0.1087)
 NBODY = dict(IVAC_NBODY_CORR=os.path.abspath('nbody/correzione_nbody.npz'), IVAC_NBODY_KMAX='2')
 PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5))                        # runs at a time, threads per run
-if os.environ.get('STELLARE_PARALLEL'):            # e.g. 6x4: six runs at a time, four threads each, in every stage
-    _n, _t = (int(x) for x in os.environ['STELLARE_PARALLEL'].lower().split('x'))
-    PARALLEL = {k: (min(_n, 4) if k == 'nl' else _n, _t) for k in PARALLEL}     # stage nl has 4 runs
+if os.environ.get('STELLARE_PARALLEL'):  # 6x4: six runs at a time, four threads each; or per stage: nl=4x4,pp=5x5,sn=12x2
+    for _item in os.environ['STELLARE_PARALLEL'].lower().split(','):
+        _st, _, _v = _item.rpartition('=')
+        _n, _t = (int(x) for x in _v.split('x'))
+        for k in ([_st] if _st else list(PARALLEL)):
+            PARALLEL[k] = (min(_n, 4) if k == 'nl' else _n, _t)                  # stage nl has 4 runs
 # Optima of the quick fits of 19 December 2026 (BAO, supernovae, compressed Planck with the calibrated acoustic scale):
 # LCDM and w0wa from revisione_v18/quick_calibrato.py, the clocks from controllo_rapido_stellare.py (expansion from
 # the modified CLASS). Only the differences between a sample and Pantheon+ are used, as shifts of the starting point.

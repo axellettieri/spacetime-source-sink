@@ -9,7 +9,7 @@
 #   bash ~/ivac/ivac.sh ferma             stops everything; 'lancia' again resumes (each search from its best point)
 #   bash ~/ivac/ivac.sh riassunto         comparison tables (written at the end anyway, with risultati_stellare.tgz)
 #   bash ~/ivac/ivac.sh verifica          lists what this work may have left outside the folder
-# Runs at a time and threads per run: STELLARE_PARALLEL=6x4 (default here). Removing everything: rm -rf ~/ivac
+# Runs at a time and threads per run: STELLARE_PARALLEL=nl=4x4,pp=5x5,sn=12x2 (default here). Removing everything: rm -rf ~/ivac
 # Expected in the folder: calcoli_finali/ and cosmo-packages/ (copied from ai-one), requisiti_ai_one.txt,
 # lancia_stellare.py (if newer than the repository's), this script.
 B="$(cd "$(dirname "$0")" && pwd)"
@@ -21,7 +21,7 @@ export UV_CACHE_DIR=$B/cache/uv UV_PYTHON_INSTALL_DIR=$B/python UV_PYTHON_BIN_DI
        XDG_CACHE_HOME=$B/cache XDG_CONFIG_HOME=$B/cache/config XDG_DATA_HOME=$B/cache/data \
        XDG_STATE_HOME=$B/cache/state PIP_CACHE_DIR=$B/cache/pip MPLCONFIGDIR=$B/cache/mpl \
        COBAYA_PACKAGES_PATH=$B/cosmo-packages PYTHONNOUSERSITE=1
-export STELLARE_PARALLEL=${STELLARE_PARALLEL:-6x4}
+export STELLARE_PARALLEL=${STELLARE_PARALLEL:-nl=4x4,pp=5x5,sn=12x2}
 mkdir -p $B/bin $B/cache
 
 copy_run_files() {
