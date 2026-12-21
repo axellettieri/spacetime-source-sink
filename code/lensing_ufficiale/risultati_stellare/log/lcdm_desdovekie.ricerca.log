@@ -1,0 +1,47 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[ivac_theory.classy_bg] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+[prior] *WARNING* There are unbounded parameters (['kids_dz1_u', 'kids_dz2_u', 'kids_dz3_u', 'kids_dz4_u', 'kids_dz5_u', 'kids_dz6_u', 'kids_ia1_u', 'kids_ia2_u', 'kids_ia3_u', 'kids_ia4_u', 'kids_ia5_u', 'kids_ia6_u', 'kids_ia7_u', 'kids_ia8_u', 'des_m1_u', 'des_m2_u', 'des_m3_u', 'des_m4_u', 'des_u0_u', 'des_u1_u', 'des_u2_u', 'des_u3_u', 'des_u4_u', 'des_u5_u', 'des_u6_u', 'des_alpha1', 'A_planck', 'calTE', 'calEE']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+lcdm_desdovekie: 43 sampled parameters; model ready in 35 s; one evaluation 29.3 s
+start: -log posterior 6554.740, chi2 13059.907  [TT 23.38, EE_sroll2 390.80, TTTEEE 10546.33, ACTDR6LensLike 20.92, desi_bao_all 13.18, KiDSLegacy 129.91, DESY6Shear 300.80, desdovekie 1634.58]
+axes: 7 theory, 28.9 s per evaluation; 14 KiDSLegacy, 0.5 s per evaluation; 13 DESY6Shear, 0.3 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 86 evaluations)
+    probed 15 of 43 axes, 3 with a step so far
+    probed 30 of 43 axes, 3 with a step so far
+  sweep: -log post 6554.740 -> 6554.554 (gain 0.186, promised 0.369), 5 axes moved, largest step 0.43 sigma
+    BOBYQA: 25 evaluations, best so far 6554.270
+  BOBYQA on 7 axes: -log post 6554.554 -> 6554.270 (gain 0.283), 31 evaluations
+    probed 15 of 43 axes, 0 with a step so far
+    probed 30 of 43 axes, 0 with a step so far
+  sweep: -log post 6554.270 -> 6554.197 (gain 0.073, promised 0.056), 2 axes moved, largest step 0.15 sigma
+    BOBYQA: 25 evaluations, best so far 6554.197
+  BOBYQA on 7 axes: -log post 6554.197 -> 6554.197 (gain 0.000), 30 evaluations
+lcdm_desdovekie: -log posterior 6554.197, chi2 13059.547, 296 evaluations, 56 min; last sweep and BOBYQA step gained 0.073 (converged)

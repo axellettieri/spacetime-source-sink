@@ -1,0 +1,21 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[classy] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[prior] *WARNING* There are unbounded parameters (['calTE', 'A_planck', 'calEE']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+lcdm_nl: 15 sampled parameters; model ready in 28 s; one evaluation 5.3 s
+start: -log posterior 6195.312, chi2 12397.713  [TT 22.66, EE_sroll2 391.27, TTTEEE 10545.27, ACTDR6LensLike 19.98, desi_bao_all 13.09, pantheonplus 1405.45]
+axes: 6 theory, 5.3 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 30 evaluations)
+  sweep: -log post 6195.312 -> 6195.175 (gain 0.138, promised 0.243), 2 axes moved, largest step 0.53 sigma
+    BOBYQA: 25 evaluations, best so far 6195.136
+  BOBYQA on 6 axes: -log post 6195.175 -> 6195.136 (gain 0.039), 25 evaluations
+lcdm_nl: -log posterior 6195.136, chi2 12397.558, 79 evaluations, 5 min; last sweep and BOBYQA step gained 0.177 (converged)

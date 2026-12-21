@@ -1,0 +1,28 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[ivac_theory.ivac_classy] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[prior] *WARNING* There are unbounded parameters (['calEE', 'calTE', 'A_planck']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+ivacst_nl: 16 sampled parameters; model ready in 29 s; one evaluation 10.3 s
+start: -log posterior 6195.014, chi2 12397.201  [TT 24.42, EE_sroll2 390.97, TTTEEE 10549.72, ACTDR6LensLike 19.75, desi_bao_all 9.45, pantheonplus 1402.89]
+axes: 7 theory, 10.2 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 32 evaluations)
+    probed 15 of 16 axes, 9 with a step so far
+  sweep: -log post 6195.014 -> 6192.489 (gain 2.525, promised 3.107), 9 axes moved, largest step 1.77 sigma
+    BOBYQA: 25 evaluations, best so far 6192.093
+  BOBYQA on 7 axes: -log post 6192.489 -> 6191.957 (gain 0.533), 35 evaluations
+    probed 15 of 16 axes, 9 with a step so far
+  sweep: -log post 6191.957 -> 6191.271 (gain 0.685, promised 0.861), 9 axes moved, largest step 0.44 sigma
+    BOBYQA: 25 evaluations, best so far 6191.265
+  BOBYQA on 7 axes: -log post 6191.271 -> 6191.242 (gain 0.029), 31 evaluations
+    probed 15 of 16 axes, 7 with a step so far
+  sweep: -log post 6191.242 -> 6191.155 (gain 0.088, promised 0.242), 7 axes moved, largest step 0.23 sigma
+ivacst_nl: -log posterior 6191.155, chi2 12389.298, 250 evaluations, 28 min; last sweep and BOBYQA step gained 0.088 (converged)

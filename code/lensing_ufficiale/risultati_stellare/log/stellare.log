@@ -1,0 +1,78 @@
+21/12 16:47  started
+21/12 16:47  stage nl: 4 runs to do, 0 already done
+21/12 16:47  lcdm_nl started (from catene/lcdm.minimum.txt)
+21/12 16:47  w0wa_nl started (from catene/w0wa.minimum.txt)
+21/12 16:47  ivac_nl started (from catene/ivac.minimum.txt)
+21/12 16:47  ivacst_nl started (from catene/ivac.minimum.txt; quick fit of 19 December 2026)
+21/12 16:50  stopped by hand
+21/12 16:50  started
+21/12 16:50  stage nl: 4 runs to do, 0 already done
+21/12 16:50  lcdm_nl started (from catene/lcdm.minimum.txt)
+21/12 16:50  w0wa_nl started (from catene/w0wa.minimum.txt)
+21/12 16:50  ivac_nl started (from catene/ivac.minimum.txt)
+21/12 16:50  ivacst_nl started (from catene/ivac.minimum.txt; quick fit of 19 December 2026)
+21/12 16:55  lcdm_nl finished
+21/12 16:58  w0wa_nl finished
+21/12 17:10  ivac_nl finished
+21/12 17:18  ivacst_nl finished
+21/12 17:18  stage pp: 5 runs to do, 0 already done
+21/12 17:18  lcdm_pp started (from catene/lcdm_giro3.minimum.txt)
+21/12 17:18  w0wa_pp started (from catene/w0wa_giro3.minimum.txt)
+21/12 17:18  ivac_pp started (from catene/ivac_nbk2.minimum.txt)
+21/12 17:18  ivacst_pp started (from catene/ivac_nbk2.minimum.txt; catene/ivacst_nl.best.txt)
+21/12 17:18  ivacsth_pp started (from catene/ivac_nbk2.minimum.txt; catene/ivacst_nl.best.txt)
+21/12 17:43  ivacst_pp finished
+21/12 17:51  lcdm_pp finished
+21/12 17:56  ivacsth_pp finished
+21/12 18:09  w0wa_pp finished
+21/12 18:32  ivac_pp finished
+21/12 18:32  stage sn: 24 runs to do, 0 already done
+21/12 18:32  lcdm_union3 started (from catene/lcdm_pp.best.txt)
+21/12 18:32  lcdm_union3_b started (from catene/lcdm_pp.best.txt; moved by omega_b +2e-06, omega_cdm -2.9e-05, H0 +0.0131)
+21/12 18:32  w0wa_union3 started (from catene/w0wa_pp.best.txt)
+21/12 18:32  w0wa_union3_b started (from catene/w0wa_pp.best.txt; moved by omega_b -3.5e-05, omega_cdm +0.000481, H0 -1.56, w0_fld +0.1686, wa_fld -0.4759)
+21/12 18:32  ivac_union3 started (from catene/ivac_pp.best.txt)
+21/12 18:32  ivac_union3_b started (from catene/ivac_pp.best.txt; moved by omega_b +2.8e-05, omega_cdm -0.000377, logalpha +0.0632, loggamma +0.4531)
+21/12 18:32  ivacst_union3 started (from catene/ivacst_pp.best.txt)
+21/12 18:32  ivacst_union3_b started (from catene/ivacst_pp.best.txt; moved by omega_b +3.1e-05, omega_cdm -0.000399, logalpha +0.0632, loggamma +0.4439)
+21/12 18:32  lcdm_desdovekie started (from catene/lcdm_pp.best.txt)
+21/12 18:32  lcdm_desdovekie_b started (from catene/lcdm_pp.best.txt; moved by omega_b -7e-06, omega_cdm +8.7e-05, H0 -0.0394)
+21/12 18:32  w0wa_desdovekie started (from catene/w0wa_pp.best.txt)
+21/12 18:32  w0wa_desdovekie_b started (from catene/w0wa_pp.best.txt; moved by omega_b -1.9e-05, omega_cdm +0.000254, H0 -0.1726, w0_fld +0.0327, wa_fld -0.1213)
+21/12 19:06  lcdm_desdovekie_b finished
+21/12 19:06  ivac_desdovekie started (from catene/ivac_pp.best.txt)
+21/12 19:09  w0wa_desdovekie_b finished
+21/12 19:09  ivac_desdovekie_b started (from catene/ivac_pp.best.txt; moved by omega_b +6e-06, omega_cdm -7.9e-05, logalpha +0.0097, loggamma +0.0758)
+21/12 19:10  w0wa_desdovekie finished
+21/12 19:10  ivacst_desdovekie started (from catene/ivacst_pp.best.txt)
+21/12 19:13  lcdm_union3 finished
+21/12 19:13  ivacst_desdovekie_b started (from catene/ivacst_pp.best.txt; moved by omega_b +8e-06, omega_cdm -8.2e-05, logalpha +0.0096, loggamma +0.0739)
+21/12 19:18  ivac_union3 finished
+21/12 19:18  lcdm_desy5 started (from catene/lcdm_pp.best.txt)
+21/12 19:23  lcdm_union3_b finished
+21/12 19:23  lcdm_desy5_b started (from catene/lcdm_pp.best.txt; moved by omega_b -2.1e-05, omega_cdm +0.000253, H0 -0.1146)
+21/12 19:29  lcdm_desdovekie finished
+21/12 19:29  w0wa_desy5 started (from catene/w0wa_pp.best.txt)
+21/12 19:33  ivacst_union3_b finished
+21/12 19:33  w0wa_desy5_b started (from catene/w0wa_pp.best.txt; moved by omega_b -2.4e-05, omega_cdm +0.000325, H0 -0.7667, w0_fld +0.0871, wa_fld -0.2569)
+21/12 19:34  ivacst_union3 finished
+21/12 19:34  ivac_desy5 started (from catene/ivac_pp.best.txt)
+21/12 19:46  w0wa_union3_b finished
+21/12 19:46  ivac_desy5_b started (from catene/ivac_pp.best.txt; moved by omega_b +1.8e-05, omega_cdm -0.000247, logalpha +0.0406, loggamma +0.3085)
+21/12 19:48  w0wa_union3 finished
+21/12 19:48  ivacst_desy5 started (from catene/ivacst_pp.best.txt)
+21/12 19:51  ivac_desdovekie finished
+21/12 19:51  ivacst_desy5_b started (from catene/ivacst_pp.best.txt; moved by omega_b +1.9e-05, omega_cdm -0.000239, logalpha +0.0373, loggamma +0.2809)
+21/12 19:54  ivacst_desdovekie_b finished
+21/12 19:54  lcdm_desy5_b finished
+21/12 20:11  ivacst_desdovekie finished
+21/12 20:18  ivac_desdovekie_b finished
+21/12 20:18  lcdm_desy5 finished
+21/12 20:23  ivac_desy5 finished
+21/12 20:26  w0wa_desy5_b finished
+21/12 20:28  w0wa_desy5 finished
+21/12 20:39  ivac_union3_b finished
+21/12 20:51  ivacst_desy5_b finished
+21/12 21:02  ivac_desy5_b finished
+21/12 21:31  ivacst_desy5 finished
+21/12 21:31  ALL DONE

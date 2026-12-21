@@ -1,0 +1,25 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[prior] *WARNING* External prior 'w0wa_bound' loaded. Mind that it might not be normalized!
+[classy] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[prior] *WARNING* There are unbounded parameters (['A_planck', 'calEE', 'calTE']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+w0wa_nl: 17 sampled parameters; model ready in 28 s; one evaluation 5.5 s
+start: -log posterior 6193.318, chi2 12390.198  [TT 23.30, EE_sroll2 390.34, TTTEEE 10543.14, ACTDR6LensLike 19.47, desi_bao_all 10.89, pantheonplus 1403.05]
+axes: 8 theory, 5.5 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 34 evaluations)
+    probed 15 of 17 axes, 6 with a step so far
+  sweep: -log post 6193.318 -> 6192.767 (gain 0.551, promised 0.706), 7 axes moved, largest step 0.92 sigma
+    BOBYQA: 25 evaluations, best so far 6192.617
+  BOBYQA on 8 axes: -log post 6192.767 -> 6192.612 (gain 0.155), 34 evaluations
+    probed 15 of 17 axes, 2 with a step so far
+  sweep: -log post 6192.612 -> 6192.575 (gain 0.037, promised 0.062), 2 axes moved, largest step 0.23 sigma
+w0wa_nl: -log posterior 6192.575, chi2 12388.845, 148 evaluations, 8 min; last sweep and BOBYQA step gained 0.037 (converged)

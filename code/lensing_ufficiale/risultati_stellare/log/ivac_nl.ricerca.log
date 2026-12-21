@@ -1,0 +1,24 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[ivac_theory.ivac_classy] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[prior] *WARNING* There are unbounded parameters (['calEE', 'calTE', 'A_planck']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+ivac_nl: 16 sampled parameters; model ready in 27 s; one evaluation 9.3 s
+start: -log posterior 6191.609, chi2 12390.391  [TT 24.31, EE_sroll2 391.03, TTTEEE 10543.48, ACTDR6LensLike 19.88, desi_bao_all 8.88, pantheonplus 1402.80]
+axes: 7 theory, 22.3 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 32 evaluations)
+    probed 15 of 16 axes, 8 with a step so far
+  sweep: -log post 6191.609 -> 6191.104 (gain 0.506, promised 0.798), 8 axes moved, largest step 0.62 sigma
+    BOBYQA: 25 evaluations, best so far 6191.026
+  BOBYQA on 7 axes: -log post 6191.104 -> 6191.013 (gain 0.091), 30 evaluations
+    probed 15 of 16 axes, 4 with a step so far
+  sweep: -log post 6191.013 -> 6190.924 (gain 0.089, promised 0.172), 5 axes moved, largest step 0.23 sigma
+ivac_nl: -log posterior 6190.924, chi2 12389.027, 150 evaluations, 20 min; last sweep and BOBYQA step gained 0.089 (converged)

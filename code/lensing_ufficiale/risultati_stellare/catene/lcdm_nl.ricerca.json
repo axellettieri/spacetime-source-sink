@@ -1,0 +1,291 @@
+{
+ "run": "lcdm_nl",
+ "yaml": "lcdm_nl.yaml",
+ "covmat": [
+  "catene/lcdm.covmat"
+ ],
+ "covmat_source": {
+  "logA": "lcdm.covmat",
+  "n_s": "lcdm.covmat",
+  "omega_b": "lcdm.covmat",
+  "omega_cdm": "lcdm.covmat",
+  "tau_reio": "lcdm.covmat",
+  "H0": "lcdm.covmat",
+  "A_planck": "lcdm.covmat",
+  "amp_143": "lcdm.covmat",
+  "amp_217": "lcdm.covmat",
+  "amp_143x217": "lcdm.covmat",
+  "n_143": "lcdm.covmat",
+  "n_217": "lcdm.covmat",
+  "n_143x217": "lcdm.covmat",
+  "calTE": "lcdm.covmat",
+  "calEE": "lcdm.covmat"
+ },
+ "names": [
+  "logA",
+  "n_s",
+  "omega_b",
+  "omega_cdm",
+  "tau_reio",
+  "H0",
+  "A_planck",
+  "amp_143",
+  "amp_217",
+  "amp_143x217",
+  "n_143",
+  "n_217",
+  "n_143x217",
+  "calTE",
+  "calEE"
+ ],
+ "seconds_per_evaluation": 5.349695205688477,
+ "start": {
+  "x": [
+   3.0588179,
+   0.96921844,
+   0.022388593,
+   0.11782453,
+   0.062902603,
+   68.171317,
+   1.0028726,
+   16.74282,
+   10.544739,
+   7.4750249,
+   1.0596701,
+   1.6440789,
+   1.9254761,
+   0.99699199,
+   0.99651507
+  ],
+  "minuslogpost": 6195.31238161623,
+  "chi2": {
+   "planck_2018_lowl.TT": 22.65682289657724,
+   "planck_2018_lowl.EE_sroll2": 391.2655759092431,
+   "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.26933964873,
+   "act_dr6_lenslike.ACTDR6LensLike": 19.98397505417256,
+   "bao.desi_dr2.desi_bao_all": 13.089812570813017,
+   "sn.pantheonplus": 1405.4475551483004
+  }
+ },
+ "probe": 2.0,
+ "threshold": 0.5,
+ "tolerance": 0.25,
+ "probes_columns": "f(+2) - f0, f(-2) - f0, f(+1) - f0, f(-1) - f0, step taken (sigma)",
+ "subspace": {
+  "axes_max": 10,
+  "radii": [
+   [
+    1.0,
+    0.05
+   ]
+  ]
+ },
+ "groups": [
+  {
+   "name": "theory",
+   "parameters": [
+    "logA",
+    "n_s",
+    "omega_b",
+    "omega_cdm",
+    "tau_reio",
+    "H0"
+   ],
+   "seconds_per_evaluation": 5.270120859146118
+  },
+  {
+   "name": "EE_sroll2+TT+TTTEEE",
+   "parameters": [
+    "A_planck"
+   ],
+   "seconds_per_evaluation": 0.02408742904663086
+  },
+  {
+   "name": "TTTEEE",
+   "parameters": [
+    "amp_143",
+    "amp_217",
+    "amp_143x217",
+    "n_143",
+    "n_217",
+    "n_143x217",
+    "calTE",
+    "calEE"
+   ],
+   "seconds_per_evaluation": 0.02170395851135254
+  }
+ ],
+ "sweeps": [
+  {
+   "f_before": 6195.31238161623,
+   "f_after": 6195.135616105563,
+   "gain": 0.17676551066688262,
+   "predicted": 0.24313422847576982,
+   "moved": 2,
+   "t_max": 0.5300000000000002,
+   "best_probe_gain": 0.04489993342576781,
+   "probes": [
+    [
+     1.569,
+     3.103,
+     0.437,
+     0.926,
+     0.0
+    ],
+    [
+     2.187,
+     1.75,
+     null,
+     null,
+     0.0
+    ],
+    [
+     2.838,
+     1.572,
+     0.915,
+     0.468,
+     0.0
+    ],
+    [
+     1.321,
+     3.42,
+     -0.045,
+     1.394,
+     0.53
+    ],
+    [
+     1.688,
+     2.5,
+     0.673,
+     0.705,
+     0.0
+    ],
+    [
+     1.691,
+     2.317,
+     0.692,
+     1.025,
+     0.0
+    ],
+    [
+     6.331,
+     5.567,
+     1.695,
+     1.269,
+     0.0
+    ],
+    [
+     7.738,
+     6.036,
+     1.593,
+     1.276,
+     0.0
+    ],
+    [
+     1.629,
+     2.391,
+     0.306,
+     0.699,
+     0.0
+    ],
+    [
+     2.34,
+     2.189,
+     null,
+     null,
+     0.0
+    ],
+    [
+     1.992,
+     2.31,
+     null,
+     null,
+     0.0
+    ],
+    [
+     3.078,
+     2.75,
+     null,
+     null,
+     0.0
+    ],
+    [
+     2.427,
+     2.557,
+     null,
+     null,
+     0.0
+    ],
+    [
+     2.308,
+     3.375,
+     0.416,
+     1.003,
+     0.21
+    ],
+    [
+     2.57,
+     2.794,
+     null,
+     null,
+     0.0
+    ]
+   ],
+   "sweep_gain": 0.1377680287723706,
+   "subspace": {
+    "axes": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "gain": 0.03899748189451202,
+    "evaluations": 25
+   },
+   "converged": true
+  }
+ ],
+ "best": {
+  "x": [
+   3.058021429194728,
+   0.9689668661967306,
+   0.022368328390820362,
+   0.11783249323059472,
+   0.06273693913189192,
+   68.15786787997986,
+   1.0026772073427421,
+   16.948555867573038,
+   10.767745644356642,
+   7.680715547640737,
+   1.057323877323967,
+   1.6171116484790267,
+   1.8666440520169234,
+   0.9970866357381742,
+   0.9968007232327227
+  ],
+  "minuslogpost": 6195.135616105563,
+  "chi2": {
+   "planck_2018_lowl.TT": 22.69032304242063,
+   "planck_2018_lowl.EE_sroll2": 391.19484590322975,
+   "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.015190708842,
+   "act_dr6_lenslike.ACTDR6LensLike": 20.13638463011647,
+   "bao.desi_dr2.desi_bao_all": 13.090372180873416,
+   "sn.pantheonplus": 1405.4306343787498
+  },
+  "derived": {
+   "A_s": 2.128540079850601e-09,
+   "Omega_m": 0.3031861167016416,
+   "sigma8": 0.8103755880279518,
+   "rdrag": 147.67619646708573,
+   "chi2__BAO": 13.090372180873416,
+   "chi2__CMB": 10958.900359654492,
+   "chi2__SN": 1405.4306343787498
+  }
+ },
+ "evaluations": 79,
+ "seconds": 296.82871651649475,
+ "converged": true,
+ "residual_gain": 0.17676551066688262
+}

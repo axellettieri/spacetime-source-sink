@@ -1,0 +1,44 @@
+[model] *WARNING* Ignored blocks/options: ['version']
+[ivac_theory.ivac_classy] `classy` module loaded successfully from /home/Axel/ivac/venv/lib/python3.14/site-packages/classy
+[planck_npipe_highl_camspec.ttteee] L-range for 143x143: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for 217x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for 143x217: 500 2500
+[planck_npipe_highl_camspec.ttteee] L-range for TE: 30 2000
+[planck_npipe_highl_camspec.ttteee] L-range for EE: 30 2000
+[planck_npipe_highl_camspec.ttteee] Number of data points: 9915
+/home/Axel/ivac/venv/lib/python3.14/site-packages/act_dr6_lenslike/act_dr6_lenslike.py:422: UserWarning: Hartlap correction to cinv: 0.949874686716792
+  warnings.warn(f"Hartlap correction to cinv: {hartlap_correction}")
+Loading ACT DR6 lensing likelihood v1.2...
+[bao.desi_dr2.desi_bao_all] Initialized.
+[shear_like.kidslegacy] N-body correction of the non-linear spectrum from /home/Axel/ivac/calcoli_finali/nbody/correzione_nbody.npz (k_max trusted: 2.0)
+[shear_like.desy6shear] N-body correction of the non-linear spectrum from /home/Axel/ivac/calcoli_finali/nbody/correzione_nbody.npz (k_max trusted: 2.0)
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+getting bin averaged leg factors for 22
+[prior] *WARNING* There are unbounded parameters (['kids_dz1_u', 'kids_dz2_u', 'kids_dz3_u', 'kids_dz4_u', 'kids_dz5_u', 'kids_dz6_u', 'kids_ia1_u', 'kids_ia2_u', 'kids_ia3_u', 'kids_ia4_u', 'kids_ia5_u', 'kids_ia6_u', 'kids_ia7_u', 'kids_ia8_u', 'des_m1_u', 'des_m2_u', 'des_m3_u', 'des_m4_u', 'des_u0_u', 'des_u1_u', 'des_u2_u', 'des_u3_u', 'des_u4_u', 'des_u5_u', 'des_u6_u', 'des_alpha1', 'A_planck', 'calTE', 'calEE']). Prior bounds are given at 0.9999995 confidence level. Beware of likelihood modes at the edge of the prior
+ivac_desdovekie: 44 sampled parameters; model ready in 27 s; one evaluation 33.2 s
+start: -log posterior 6549.504, chi2 13049.848  [TT 24.50, EE_sroll2 390.12, TTTEEE 10544.82, ACTDR6LensLike 20.89, desi_bao_all 9.07, KiDSLegacy 128.93, DESY6Shear 301.67, desdovekie 1629.84]
+axes: 8 theory, 34.9 s per evaluation; 14 KiDSLegacy, 0.5 s per evaluation; 13 DESY6Shear, 0.3 s per evaluation; 1 EE_sroll2+TT+TTTEEE, 0.0 s per evaluation; 8 TTTEEE, 0.0 s per evaluation
+search along the principal axes (up to 4 sweeps of at least 88 evaluations)
+    probed 15 of 44 axes, 1 with a step so far
+    probed 30 of 44 axes, 1 with a step so far
+  sweep: -log post 6549.504 -> 6549.504 (gain 0.000, promised 1.622), 2 axes moved, largest step 0.32 sigma
+    BOBYQA: 25 evaluations, best so far 6549.504
+  BOBYQA on 8 axes: -log post 6549.504 -> 6549.499 (gain 0.004), 34 evaluations
+ivac_desdovekie: -log posterior 6549.499, chi2 13049.873, 171 evaluations, 45 min; last sweep and BOBYQA step gained 0.004 (converged)
