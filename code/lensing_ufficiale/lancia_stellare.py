@@ -21,7 +21,8 @@ Usage (in the run folder, ~/calcoli_finali on the analysis machine):
   python lancia_stellare.py stato       progress
   python lancia_stellare.py riassunto   comparison tables (also written to risultati_stellare.md)
 Environment: STELLARE_MAX_RUNS=n limits the runs started at the same time (default 3 with lensing, 4 without);
-             STELLARE_STAGES=nl,pp runs only those stages."""
+             STELLARE_STAGES=nl,pp runs only those stages;
+             STELLARE_PARALLEL=6x4 sets the runs at a time and the threads per run in every stage."""
 import os, re, sys, glob, json, time, math, shutil, tarfile, subprocess
 import numpy as np
 import yaml
@@ -34,6 +35,9 @@ COSMO = ('logA', 'n_s', 'omega_b', 'omega_cdm', 'tau_reio', 'logalpha', 'loggamm
 STELLAR_START = dict(omega_b=0.022403, omega_cdm=0.119504, logalpha=-2.3824, loggamma=0.1087)
 NBODY = dict(IVAC_NBODY_CORR=os.path.abspath('nbody/correzione_nbody.npz'), IVAC_NBODY_KMAX='2')
 PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5))                        # runs at a time, threads per run
+if os.environ.get('STELLARE_PARALLEL'):            # e.g. 6x4: six runs at a time, four threads each, in every stage
+    _n, _t = (int(x) for x in os.environ['STELLARE_PARALLEL'].lower().split('x'))
+    PARALLEL = {k: (min(_n, 4) if k == 'nl' else _n, _t) for k in PARALLEL}     # stage nl has 4 runs
 # Optima of the quick fits of 19 December 2026 (BAO, supernovae, compressed Planck with the calibrated acoustic scale):
 # LCDM and w0wa from revisione_v18/quick_calibrato.py, the clocks from controllo_rapido_stellare.py (expansion from
 # the modified CLASS). Only the differences between a sample and Pantheon+ are used, as shifts of the starting point.
@@ -288,7 +292,7 @@ def check():
                         ('ivacst_nl', None), ('ivac_pp', ''), ('w0wa_pp', '')):
         s = spec(run); write_yaml(s)
         stored = s['origin'][0] if stored == '' else stored
-        env = dict(os.environ, OMP_NUM_THREADS='5', **s['env'])
+        env = dict(os.environ, OMP_NUM_THREADS=str(PARALLEL['pp'][1]), **s['env'])
         if not s['env']:
             for k in NBODY:
                 env.pop(k, None)
@@ -319,11 +323,13 @@ def check():
             print('  FAILED: the starting point of the stellar clock is too far (more than 150)'); ok = False
     if 'lcdm_nl' in times and ('ivac_pp' in times or 'w0wa_pp' in times):
         (sn, bn, cn), (sl, bl, cl) = times['lcdm_nl'], max(times.get('ivac_pp', (0, 0, 0)), times.get('w0wa_pp', (0, 0, 0)))
-        # a search: about 2 sweeps and 1.5 BOBYQA steps. nl: one batch; pp: 2 batches of 3; sn: 8 batches of 3
-        hours = 1.3 * ((2 * sn + 1.5 * bn) + (2 + 8) * (2 * sl + 1.5 * bl)) / 3600
-        print('\nexpected duration of the whole run: about %.0f hours (with lensing: one sweep %.0f min, one BOBYQA '
-              'step %.0f min; measured here with 5 threads, three searches at a time assumed 30%% slower)'
-              % (hours, sl / 60, bl / 60))
+        # a search: about 2 sweeps and 1.5 BOBYQA steps; the searches of a stage go in batches of PARALLEL[stage][0]
+        nb = {st: -(-len(runs) // PARALLEL[st][0]) for st, runs in STAGES}
+        hours = 1.3 * (nb.get('nl', 0) * (2 * sn + 1.5 * bn)
+                       + (nb.get('pp', 0) + nb.get('sn', 0)) * (2 * sl + 1.5 * bl)) / 3600
+        print('\nexpected duration of the stages to run: about %.0f hours (with lensing: one sweep %.0f min, one BOBYQA '
+              'step %.0f min; measured here with %d threads, searches running together assumed 30%% slower)'
+              % (hours, sl / 60, bl / 60, PARALLEL['pp'][1]))
     print('\nchecks %s' % ('passed' if ok else 'FAILED'))
     return 0 if ok else 1
 
