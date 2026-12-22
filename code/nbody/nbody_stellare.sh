@@ -54,9 +54,12 @@ lancia)
   mkdir -p $N
   D=$(docker_cmd)
   [ "$D" = docker ] || sudo -v || exit 1
-  C=$($D ps --format '{{.Names}}' | grep -i llama)
+  # the containers that run a llama server (found by their processes, whatever their names)
+  C=$(for id in $($D ps -q); do $D top $id 2>/dev/null | grep -q llama && $D inspect -f '{{.Name}}' $id | tr -d /; done)
   if [ -n "$C" ]; then echo "$C" >> $N/llama_fermati.txt; $D stop $C > /dev/null && echo "stopped: $C"; fi
   sleep 5; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader
+  used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | sort -n | tail -1)
+  [ "$used" -lt 2000 ] || { echo "a GPU still has $used MiB in use: nothing was started (nvidia-smi shows by whom)"; exit 1; }
   setsid nohup bash $B/nbody_stellare.sh _catena >> $N/catena.log 2>&1 < /dev/null &
   echo "started in background; progress: bash $B/nbody_stellare.sh stato"
   ;;
