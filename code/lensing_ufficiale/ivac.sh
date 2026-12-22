@@ -4,14 +4,26 @@
 # variables below hold only while this script runs, and every cache is kept inside the folder.
 #   bash ~/ivac/ivac.sh installa          Python 3.14, the packages of ai-one, CLASS v3.4.3 with the patch (~15 min, internet)
 #   bash ~/ivac/ivac.sh prova             checks: the published minima must be reproduced; prints the expected duration
-#   bash ~/ivac/ivac.sh lancia [stadi]    checks (once), then starts in background; stadi: nl,pp,sn (default: all)
+#   bash ~/ivac/ivac.sh lancia [stadi]    checks (once), then starts in background; stadi: nl,pp,sn (default: all);
+#                                         nb (own N-body correction) and rf (third starts) only when named
 #   bash ~/ivac/ivac.sh stato             progress
-#   bash ~/ivac/ivac.sh ferma             stops everything; 'lancia' again resumes (each search from its best point)
+#   bash ~/ivac/ivac.sh ferma             stops the searches; 'lancia' again resumes (each search from its best point)
 #   bash ~/ivac/ivac.sh riassunto         comparison tables (written at the end anyway, with risultati_stellare.tgz)
 #   bash ~/ivac/ivac.sh verifica          lists what this work may have left outside the folder
+# Monte Carlo chains of the stellar clock with weak lensing and Pantheon+ (catena_stellare.py), after stage pp:
+#   bash ~/ivac/ivac.sh catena-prova      checks (a few minutes): best fit reproduced, time and memory per chain
+#   bash ~/ivac/ivac.sh catena [hours]    checks (once), then starts or resumes the chains in background; they stop
+#                                         by themselves after the hours given (default 10) or when converged
+#   bash ~/ivac/ivac.sh catena-stato      progress and convergence (R-1 across the chains)
+#   bash ~/ivac/ivac.sh catena-ferma      stops the chains; 'catena' again resumes them
+#   bash ~/ivac/ivac.sh catena-analisi    intervals table (risultati_catena.md, written at every stop anyway)
+# Chains and threads per chain: CATENA_PARALLEL=8x3 (default).
+#   bash ~/ivac/ivac.sh rumore [runs]     numerical states of the likelihood at the best fits (prova_rumore.py; about
+#                                         15 minutes for the four runs of stage pp; not while the chains are running)
 # Runs at a time and threads per run: STELLARE_PARALLEL=nl=4x4,pp=5x5,sn=12x2 (default here). Removing everything: rm -rf ~/ivac
 # Expected in the folder: calcoli_finali/ and cosmo-packages/ (copied from ai-one), requisiti_ai_one.txt,
-# lancia_stellare.py (if newer than the repository's), this script.
+# this script; a copy of lancia_stellare.py, cerca_minimo.py, catena_stellare.py, intervalli_catena.py or
+# prova_rumore.py placed here is used instead of the repository's.
 B="$(cd "$(dirname "$0")" && pwd)"
 Q=$B/calcoli_finali
 REPO=https://github.com/axellettieri/spacetime-source-sink.git
@@ -29,13 +41,21 @@ copy_run_files() {
   mkdir -p log catene
   ( cd $B/repo && git pull -q --ff-only ) || echo "(repository not updated: using the copy already there)"
   cp $B/repo/code/lensing_ufficiale/cerca_minimo.py $B/repo/code/lensing_ufficiale/prova_stellare.py \
-     $B/repo/code/lensing_ufficiale/lancia_stellare.py $B/repo/code/cobaya/clock_stellare.dat . || exit 1
-  [ -f $B/lancia_stellare.py ] && cp $B/lancia_stellare.py .
+     $B/repo/code/lensing_ufficiale/lancia_stellare.py $B/repo/code/lensing_ufficiale/catena_stellare.py \
+     $B/repo/code/lensing_ufficiale/intervalli_catena.py $B/repo/code/lensing_ufficiale/prova_rumore.py \
+     $B/repo/code/cobaya/clock_stellare.dat . || exit 1
+  for f in lancia_stellare.py cerca_minimo.py catena_stellare.py intervalli_catena.py prova_rumore.py; do
+    [ -f $B/$f ] && cp $B/$f .                      # a copy next to this script wins
+  done
+  echo "$(date '+%d/%m %H:%M')  scripts from the repository at commit $(git -C $B/repo rev-parse --short HEAD 2> /dev/null || echo unknown)" >> log/versioni.log
   python -c "import cobaya.likelihoods.sn.union3, cobaya.likelihoods.sn.desdovekie, cobaya.likelihoods.sn.desy5" \
     || { echo "supernova likelihoods missing in this cobaya: nothing was started"; exit 1; }
 }
 
-running() { [ -f $Q/log/stellare.pid ] && kill -0 "$(cat $Q/log/stellare.pid)" 2>/dev/null; }
+# a process of ours whose command line names the script (a pid can be reused after a restart of the machine)
+is_ours() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null && grep -qa "$2" /proc/"$(cat "$1")"/cmdline 2>/dev/null; }
+running() { is_ours $Q/log/stellare.pid lancia_stellare; }
+chains_running() { is_ours $Q/log/catena.pid catena_stellare; }
 
 case "$1" in
 installa)
@@ -88,14 +108,43 @@ stato|riassunto)
   ;;
 ferma)
   if running; then
-    p=$(cat $Q/log/stellare.pid)
-    kill -TERM -- -"$(ps -o pgid= -p $p | tr -d ' ')" 2>/dev/null
-    sleep 10; pgrep -f "$B/venv/bin/python" > /dev/null && pkill -KILL -f "$B/venv/bin/python"
+    p=$(cat $Q/log/stellare.pid); g=$(ps -o pgid= -p $p | tr -d ' ')
+    kill -TERM -- -"$g" 2>/dev/null                 # the launcher and its searches (one process group), nothing else:
+    sleep 10; kill -KILL -- -"$g" 2>/dev/null       # the chains and other work in the same environment are not touched
     echo "$(date '+%d/%m %H:%M')  stopped by hand" >> $Q/log/stellare.log
     echo "stopped; to resume: bash $B/ivac.sh lancia"
   else
     echo "not running"
   fi
+  ;;
+catena-prova)
+  chains_running && { echo "the chains are running: checks not repeated (bash $B/ivac.sh catena-stato)"; exit 1; }
+  copy_run_files
+  python catena_stellare.py prova 2>&1 | tee log/catena_prova.log
+  [ ${PIPESTATUS[0]} = 0 ] || { rm -f log/catena_prova.ok; echo "checks FAILED"; exit 1; }
+  ;;
+catena)
+  chains_running && { echo "already running: bash $B/ivac.sh catena-stato"; exit 1; }
+  running && { echo "the best-fit searches are running (bash $B/ivac.sh stato): the chains would take their processors"; exit 1; }
+  copy_run_files
+  [ -n "$2" ] && export CATENA_HOURS=$2
+  if [ ! -f log/catena_prova.ok ]; then
+    python catena_stellare.py prova 2>&1 | tee log/catena_prova.log
+    [ ${PIPESTATUS[0]} = 0 ] || { echo "checks FAILED: nothing was started"; exit 1; }
+  fi
+  setsid nohup python catena_stellare.py run >> log/catena.out 2>&1 < /dev/null &
+  sleep 5
+  chains_running && echo "chains started in background (${CATENA_PARALLEL:-8x3}, ${CATENA_HOURS:-10} hours); progress: bash $B/ivac.sh catena-stato" \
+    || { echo "the chains did not start:"; tail -n 5 log/catena.out; exit 1; }
+  ;;
+rumore)
+  chains_running && { echo "the chains are running: this check would take their processors"; exit 1; }
+  copy_run_files
+  shift; OMP_NUM_THREADS=${OMP_NUM_THREADS:-8} python prova_rumore.py "$@"
+  ;;
+catena-stato|catena-ferma|catena-analisi)
+  cd $Q || exit 1
+  python catena_stellare.py ${1#catena-}
   ;;
 verifica)
   echo "Left outside $B by this work (nothing listed = clean):"
@@ -107,6 +156,6 @@ verifica)
   echo "The ssh key added for WIN-ONE is the last line of ~/.ssh/authorized_keys (remove it at the end if you wish)."
   ;;
 *)
-  sed -n '2,12p' "$0"
+  sed -n '2,26p' "$0"
   ;;
 esac

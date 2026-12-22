@@ -7,6 +7,7 @@ Models:  lcdm, w0wa, ivac (emergent clock, clock_fine.dat), ivacst (stellar cloc
 Stages:  nl   without weak lensing, Pantheon+                       lcdm, w0wa, ivac, ivacst
          pp   with weak lensing, Pantheon+                          lcdm, w0wa, ivac, ivacst, ivacsth
          sn   with weak lensing, Union3 / DES-Dovekie / DESY5       lcdm, w0wa, ivac, ivacst
+         nb   (only when asked) stellar clock with its own N-body correction; rf (only when asked) third starts, see RF
 Starting points. Stages nl and pp: the published minima (the lower of the minimizer's and the chain's); the stellar
 clock starts from the quick fit of 19 December 2026. Stage sn: every model is started twice, from its own Pantheon+
 result of stage pp and (runs ending in _b) from that point moved by the shift that the quick fit finds between
@@ -37,7 +38,14 @@ NBODY = dict(IVAC_NBODY_CORR=os.path.abspath('nbody/correzione_nbody.npz'), IVAC
 # the stellar clock with its own N-body correction (nbody_st/, from the paired simulations of the stellar clock):
 # stage nb, run only when asked (STELLARE_STAGES=nb), after nbody_stellare.sh has written the correction
 NBODY_ST = dict(IVAC_NBODY_CORR=os.path.abspath('nbody_st/correzione_nbody.npz'), IVAC_NBODY_KMAX='2')
-PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5), nb=(4, 6))                # runs at a time, threads per run
+PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5), nb=(4, 6), rf=(5, 5))     # runs at a time, threads per run
+# Stage rf (refinement, added after the review of 22 December 2026; run only when asked: STELLARE_STAGES=rf). The runs
+# with different supernova samples differ only in the supernova likelihood, so the posterior of a model for one
+# sample can be evaluated at the best points found for it with the other samples (../revisione_v19/
+# controllo_incrociato.py, background only). In five cases such a point is lower than the minimum of the row's own
+# searches (by 0.14 to 0.88 in 2 x -log posterior): those searches are started a third time (_c) from that point.
+RF = {'lcdm_pp_c': 'lcdm_desy5', 'ivacst_pp_c': 'ivacst_desdovekie_b', 'lcdm_desdovekie_c': 'lcdm_desy5',
+      'ivac_union3_c': 'ivac_desy5_b', 'ivacst_union3_c': 'ivacst_desy5_b'}
 if os.environ.get('STELLARE_PARALLEL'):  # 6x4: six runs at a time, four threads each; or per stage: nl=4x4,pp=5x5,sn=12x2
     for _item in os.environ['STELLARE_PARALLEL'].lower().split(','):
         _st, _, _v = _item.rpartition('=')
@@ -113,6 +121,8 @@ def spec(run):
     if base_model == 'ivac' and model != 'ivacsth':
         s['env'] = dict(NBODY_ST if model == 'ivacstn' else NBODY)
     if model == 'ivacstn':                         # from the best fit of the stellar clock with the borrowed correction
+        if not best_of('ivacst', data):
+            raise SystemExit('%s: the search ivacst_%s has not been run (stage %s first)' % (run, data, 'pp' if data == 'pp' else 'sn'))
         p = 'catene/%s.best.txt' % best_of('ivacst', data)
         s['start'].update(table(p)); s['origin'].append(p)
         return s
@@ -130,20 +140,24 @@ def spec(run):
             for k in q:
                 s['start'][k] += q[k] - q0[k]
             s['origin'].append('moved by ' + ', '.join('%s %+.4g' % (k, q[k] - q0[k]) for k in q))
+    if run in RF:                                  # third start: the best point of the same model with another sample
+        p = 'catene/%s.best.txt' % RF[run]
+        s['start'].update(table(p)); s['origin'] = [p]
     return s
 
 
 STAGES = [('nl', ['lcdm_nl', 'w0wa_nl', 'ivac_nl', 'ivacst_nl']),
           ('pp', ['lcdm_pp', 'w0wa_pp', 'ivac_pp', 'ivacst_pp', 'ivacsth_pp']),
           ('sn', ['%s_%s%s' % (m, s, b) for s in SAMPLES for m in ('lcdm', 'w0wa', 'ivac', 'ivacst') for b in ('', '_b')]),
-          ('nb', ['ivacstn_pp'] + ['ivacstn_%s' % s for s in SAMPLES])]
+          ('nb', ['ivacstn_pp'] + ['ivacstn_%s' % s for s in SAMPLES]),
+          ('rf', list(RF))]
 STAGES_ALL = STAGES
 STAGES = [st for st in STAGES if st[0] in os.environ.get('STELLARE_STAGES', 'nl,pp,sn').split(',')]
 
 
 def best_of(model, data):
     """the finished run with the lowest -log posterior among the starts of this model and data; None if none"""
-    runs = [r for r in ('%s_%s' % (model, data), '%s_%s_b' % (model, data)) if done(r)]
+    runs = [r for r in ('%s_%s' % (model, data), '%s_%s_b' % (model, data), '%s_%s_c' % (model, data)) if done(r)]
     return min(runs, key=lambda r: table('catene/%s.best.txt' % r)['minuslogpost']) if runs else None
 
 
@@ -255,7 +269,7 @@ def pack():
     runs = sorted(os.path.basename(f)[:-9] for f in glob.glob('catene/*.best.txt'))
     files = ['risultati_stellare.md', 'log/stellare.log'] + [f for r in runs for f in
              ['%s.yaml' % r, 'log/%s.ricerca.log' % r, 'catene/%s.best.txt' % r] + sorted(glob.glob('catene/%s.ricerca*.json' % r))] \
-        + sorted(glob.glob('nbody_st/*.txt') + glob.glob('nbody_st/*.npz'))
+        + sorted(f for f in glob.glob('nbody_st/*.txt') + glob.glob('nbody_st/*.npz') if 'llama' not in f)
     with tarfile.open('risultati_stellare.tgz', 'w:gz') as t:
         for f in files:
             if os.path.exists(f):
@@ -302,12 +316,16 @@ def check():
     ok &= r.returncode == 0
     # 2. full likelihood at the starting points: the stored minima must be reproduced; time per evaluation
     times, post = {}, {}
-    # ivac.minimum (no lensing) was found before the HMcode fixes of class_ivac.patch, which change the non-linear
-    # lensing of the CMB spectra for this model only: with the current code it comes out 0.34 higher, all of it in
-    # the high-l CMB term (TTTEEE chi2 10543.48 instead of 10542.77; checked on 21 December 2026). Looser tolerance.
-    tol = dict(ivac_nl=0.5)
-    for run, stored in (('lcdm_nl', 'catene/lcdm.minimum.txt'), ('ivac_nl', 'catene/ivac.minimum.txt'),
-                        ('ivacst_nl', None), ('ivac_pp', ''), ('w0wa_pp', '')):
+    # A stored minimum is reproduced only to about 0.4 in -log posterior, and only in the high-l Planck term: CLASS
+    # returns the CMB spectra in one of two numerical states, which the last digits of a parameter can switch (the
+    # stored files have 8 digits; prova_rumore.py). Seen on 21 December 2026: at the stored points of ivac (no
+    # lensing), lcdm (lensing) and w0wa (no lensing) that term is 0.72, 0.47 and 0.22 higher in chi2, at the other
+    # three it is the same to 0.001. (The first case was at first put down to the HMcode fixes of class_ivac.patch;
+    # the other two, which that code does not touch, were not among the points checked.) So the total must agree
+    # within TOL and every other term of the chi2 within TOL_TERM.
+    for run, stored in (('lcdm_nl', 'catene/lcdm.minimum.txt'), ('w0wa_nl', 'catene/w0wa.minimum.txt'),
+                        ('ivac_nl', 'catene/ivac.minimum.txt'), ('ivacst_nl', None),
+                        ('lcdm_pp', ''), ('ivac_pp', ''), ('w0wa_pp', '')):
         s = spec(run); write_yaml(s)
         stored = s['origin'][0] if stored == '' else stored
         env = dict(os.environ, OMP_NUM_THREADS=str(PARALLEL['pp'][1]), **s['env'])
@@ -327,11 +345,10 @@ def check():
                               0.7 * (12 * k + 40) * full, 0)                # at most 12 k + 40 evaluations
             if line.startswith('start: -log posterior'):
                 post[run] = float(line.split()[3].rstrip(','))
+                start_line = line
             if 'difference' in line:
-                if abs(float(line.split('difference')[1].strip(' )'))) > tol.get(run, 0.2):
-                    print('  FAILED: the stored minimum is not reproduced within %.1f' % tol.get(run, 0.2)); ok = False
-                else:
-                    print('  ok: the stored minimum is reproduced')
+                good, msg = reproduced(start_line, float(line.split('difference')[1].strip(' )')), stored)
+                print('  ' + msg); ok &= good
         if stored and not any('difference' in line for line in out):
             print('  FAILED: no comparison with the stored minimum for %s' % run); ok = False
     if 'ivacst_nl' in post and 'ivac_nl' in post:
@@ -352,6 +369,22 @@ def check():
     return 0 if ok else 1
 
 
+TOL, TOL_TERM = 0.5, 0.05                         # see check(): -log posterior; chi2 of a term other than high-l Planck
+
+
+def reproduced(start_line, diff, stored):
+    """compares the evaluation printed by cerca_minimo.py ('start: ... [name chi2, ...]') with a stored minimum"""
+    now = {a: float(b) for a, b in re.findall(r'(\S+) (-?[\d.]+)[,\]]', start_line.split('[', 1)[1])}
+    old = {k[6:].split('.')[-1]: v for k, v in table(stored).items() if k.startswith('chi2__') and '.' in k}
+    bad = ['%s %+.2f' % (k, now[k] - old[k]) for k in now if k in old and 'TTTEEE' not in k and abs(now[k] - old[k]) > TOL_TERM]
+    if abs(diff) > TOL or bad:
+        return False, 'FAILED: the stored minimum is not reproduced (-log posterior %+.3f, allowed %.1f%s)' % (
+            diff, TOL, '; chi2 terms that differ: ' + ', '.join(bad) if bad else '')
+    hi = sum(now[k] - old[k] for k in now if k in old and 'TTTEEE' in k)
+    return True, 'ok: the stored minimum is reproduced%s' % (
+        '' if abs(diff) < 0.02 else ' (-log posterior %+.3f, high-l Planck chi2 %+.2f: the other numerical state)' % (diff, hi))
+
+
 def sig(d, k):
     from scipy.stats import chi2 as C, norm
     return norm.isf(C.sf(-d, k) / 2) if d < 0 else 0.
@@ -364,7 +397,8 @@ def summary():
            [('with weak lensing, %s' % s, s) for s in SAMPLES]
     out = ['# Stellar clock and true minima: comparison at the best fits', '',
            'Delta relative to LCDM of chi2 plus the Gaussian nuisance priors (2 x -log posterior minus the constants '
-           'of the uniform priors), from `catene/<run>.best.txt`; where a model was started twice, the lower result. '
+           'of the uniform priors), from `catene/<run>.best.txt`; where a model was started more than once, the lowest '
+           'result (_b: second start of stage sn; _c: third start of stage rf, from the best point of another sample). '
            'Sigma for the number of extra parameters in brackets: w0wa 2; emergent clock 2 (the tuned threshold is '
            'counted); stellar clock 1.', '',
            '| Data | w0wa | Emergent clock | Stellar clock | Stellar clock, HMcode only | Stellar clock, own N-body correction |',
@@ -390,7 +424,7 @@ def summary():
             cells.append('%+.2f (%.1fσ)' % (dd, sig(dd, k)))
         out.append('| %s | %s |' % (name, ' | '.join(cells)))
         for m in ('lcdm', 'w0wa', 'ivac', 'ivacst', 'ivacsth', 'ivacstn'):
-            for r in ('%s_%s' % (m, d), '%s_%s_b' % (m, d)):
+            for r in ('%s_%s' % (m, d), '%s_%s_b' % (m, d), '%s_%s_c' % (m, d)):
                 if not done(r):
                     continue
                 t = table('catene/%s.best.txt' % r); j = json.load(open('catene/%s.ricerca.json' % r))

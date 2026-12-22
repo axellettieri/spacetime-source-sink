@@ -1,0 +1,12 @@
+width of the posterior / width of the proposal covariance along the 8 cosmological axes (from the probes):
+  0.48 0.41 0.69 0.95 0.96 0.78 0.97 0.51
+Toy 1, Gaussian target with those widths:
+  proposal scale 1.9: acceptance 0.24, autocorrelation time: worst 68, mean 48 steps
+  proposal scale 1.2: acceptance 0.37, autocorrelation time: worst 69, mean 42 steps
+  (a covariance that matches the target, scale 1.9: acceptance 0.37, worst 34, mean 31)
+Toy 2, curved valley in the first two axes (unit variance in both, width 0.41 across), the others as above:
+  proposal scale 1.9: acceptance 0.23, autocorrelation time: along the valley 167 and 212, others at most 82 steps
+  proposal scale 1.2: acceptance 0.37, autocorrelation time: along the valley 158 and 182, others at most 76 steps
+One night: about 1300 runs of CLASS per chain (8 chains, 3 threads, 10 hours, 27 s each). With an autocorrelation
+time of 50 to 300 steps that is 4 to 25 independent points per chain, 35 to 200 in all: R-1 of the order of
+1 / (points per chain) = 0.04 to 0.25 on the parameters of the valley.

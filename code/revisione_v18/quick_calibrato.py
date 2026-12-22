@@ -48,6 +48,7 @@ def calibrate(q, apply=True):
     chi2_published = q.observables(q.e_fluid(wm, lam), wm, REF['wb'], sn)[2]
     if apply:
         q.cm[1] = lA_ref                           # read by observables() at every call, also in the forked workers
+                                                   # (forked: see the note on the start method in the main block)
     chi2_now = q.observables(q.e_fluid(wm, lam), wm, REF['wb'], sn)[2]
     return dict(l_A_target=float(q.cm[1]), l_A_published=published, l_A_formula_at_planck_lcdm=lA_ref,
                 R_formula_at_planck_lcdm=R_ref, chi2_cmb_of_planck_lcdm_published_target=chi2_published,
@@ -65,5 +66,11 @@ if __name__ == '__main__':
           '%.2f with the published target, %.4f with the calibrated one'
           % (info['l_A_published'], info['l_A_formula_at_planck_lcdm'], info['R_formula_at_planck_lcdm'],
              info['chi2_cmb_of_planck_lcdm_published_target'], info['chi2_cmb_of_planck_lcdm']), flush=True)
+    # The script fits in a pool of processes, which must inherit the target set above: that needs the start method
+    # 'fork'. With 'forkserver' (the default on Linux from Python 3.14) each worker imports the script again and
+    # fits with the PUBLISHED target, silently (found in the review of 22 December 2026; the results in
+    # risultati_calibrazione/ were made with fork and are right).
+    import multiprocessing
+    multiprocessing.set_start_method('fork', force=True)
     main = open(script).read().split("if __name__=='__main__':", 1)[1]
     exec(textwrap.dedent(main), q.__dict__)        # the script's own main block, with the calibrated target

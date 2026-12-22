@@ -161,6 +161,8 @@ def fit_fluid(args):
 
 
 if __name__ == '__main__':
+    import multiprocessing                         # the workers must inherit the calibrated target and the arguments:
+    multiprocessing.set_start_method('fork', force=True)       # not so with 'forkserver', the default from Python 3.14
     with Pool(2) as pool:
         fluid = pool.map(fit_fluid, [(m, s) for m in ('LCDM', 'w0wa', 'cum') for s in SAMPLES])
         clocks = pool.map(fit_clock, CLOCKS, chunksize=1)

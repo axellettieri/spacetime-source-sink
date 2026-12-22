@@ -31,7 +31,10 @@ and the BOBYQA step after it, if one was due, also gains less than 0.25. With --
 is then started from the result (the standard minimizer, as a cross-check), followed by a new check.
 What cannot be resolved: differences in chi2 of the order of the numerical roughness (a few tenths).
 
-Output:  <prefix>.best.txt      one row in the layout of cobaya's .minimum.txt (-log posterior, parameters, chi2)
+Output:  <prefix>.best.txt      one row in the layout of cobaya's .minimum.txt (-log posterior, parameters, chi2),
+                                with all the digits: CLASS's output jumps between numerical states when the last
+                                digits of a parameter change (prova_rumore.py), and with 10 digits the stored
+                                -log posterior was not reproduced when the file was read back (up to 0.38 higher)
          <prefix>.ricerca.json  the record of the search: every probe of every sweep, the steps, the timings
 
 Usage (in the run folder):
@@ -328,7 +331,7 @@ def write_best(T, x, prefix):
     vals = [1.0, d['minuslogpost']] + [float(v) for v in T.clip(x)] + list(d['derived'].values()) \
         + [-sum(d['logpriors']), -d['logpriors'][0], sum(d['chi2'].values())] + list(d['chi2'].values())
     with open(prefix + '.best.txt', 'w') as fo:
-        fo.write('#' + ' '.join('%s' % c for c in cols) + '\n' + ' '.join('%.10g' % v for v in vals) + '\n')
+        fo.write('#' + ' '.join('%s' % c for c in cols) + '\n' + ' '.join('%.17g' % v for v in vals) + '\n')
     return d
 
 

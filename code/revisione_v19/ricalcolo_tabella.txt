@@ -1,0 +1,16 @@
+33 runs; internal consistency of the files (four identities, tolerance 0.002): all ok
+constants of the uniform priors, 2 x [sum of ln(width) of the model - of LCDM], from the yaml files: w0wa 4.6052, ivac 0.6729, ivacst 0.6729, ivacsth 0.6729   (launcher: w0wa 4.6052, clocks 0.6729)
+
+Delta against LCDM = difference of [chi2 + squared pulls of the Gaussian priors], lower of the two starts;
+in brackets the two-sided Gaussian equivalent for 2, 2, 1, 1 extra parameters, then AIC = Delta + 2 x parameters
+                                   w0wa                   emergent clock         stellar clock          stellar, HMcode only
+no weak lensing, Pantheon+         -9.73 (2.66σ) -5.7     -9.10 (2.56σ) -5.1     -8.63 (2.94σ) -6.6  
+weak lensing, Pantheon+            -10.44 (2.78σ) -6.4    -8.16 (2.39σ) -4.2     -11.88 (3.45σ) -9.9    -11.21 (3.35σ) -9.2 
+weak lensing, Union3               -16.38 (3.64σ) -12.4   -10.14 (2.73σ) -6.1    -14.87 (3.86σ) -12.9
+weak lensing, DES-Dovekie          -13.25 (3.21σ) -9.2    -10.07 (2.72σ) -6.1    -14.40 (3.79σ) -12.4
+weak lensing, DESY5                -20.07 (4.09σ) -16.1   -15.58 (3.53σ) -11.6   -20.53 (4.53σ) -18.5
+
+two starts of the same search (12 pairs): rms difference 0.37 in 2 x (-log posterior), largest 0.69;
+  -> one search is reproducible to about 0.26 (1 sigma), a Delta between two single searches to about 0.37
+searches that stopped after one sweep and one BOBYQA step (no sweep around the final point): 10 of 33
+searches called converged whose last round gained 0.25 or more in all (each part below 0.25): w0wa_desdovekie_b 0.329, w0wa_union3 0.286

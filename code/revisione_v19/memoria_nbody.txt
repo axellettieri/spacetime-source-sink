@@ -1,0 +1,15 @@
+Peak memory of the arrays, MB, at 128^3 particles and 160^3 cells (source-sink model, tables of the emergent clock)
+nbody_ivac.py
+   held after the initial conditions: 98 measured; budget (positions, momenta, masses, Green function) 88
+   accel            244
+   exchange         180
+   power            265
+   (accelerations kept between the steps: 34 in the budget; included in the stages above)
+nbody_ivac_v2.py
+   held after the initial conditions: 89 measured; budget (positions, momenta, masses, Green function) 79
+   force_and_kick   207
+   drift            94
+   exchange         121
+   power            207
+One real grid is 16 MB here; the transform of NumPy takes about 100 MB of temporary space (not so on the GPU).
+Production size (x64): multiply by 64; e.g. held after the initial conditions 5.6 GB (v1) and 5.1 GB (v2) with these tables.
