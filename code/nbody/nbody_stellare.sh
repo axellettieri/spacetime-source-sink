@@ -11,6 +11,8 @@
 #                                            and only if docker needs it.
 #   bash ~/ivac/nbody_stellare.sh stato      progress
 #   bash ~/ivac/nbody_stellare.sh llama      restarts the llama containers stopped by 'lancia'
+#   bash ~/ivac/nbody_stellare.sh ferma      stops the simulations (finished ones are kept)
+# Simulations at a time: NBODY_GPUS=2 (default; each simulation also uses about 10 GB of system memory).
 # Launching again resumes: finished simulations and searches are not repeated.
 B="$(cd "$(dirname "$0")" && pwd)"
 Q=$B/calcoli_finali; N=$Q/nbody_st
@@ -74,8 +76,10 @@ _catena)
   cd $Q
   [ -f $N/tables_ivac.npz ] || { python prepara_nbody_stellare.py; say "tables written"; }
   gpu_libs
-  for g in 0 1 2 3; do
-    ( for j in $(echo $JOBS | tr ' ' '\n' | sed -n "$((g + 1))p;$((g + 5))p"); do
+  W=${NBODY_GPUS:-2}           # simulations at a time: each needs more than the 16 GB of a V100, the rest goes to the
+                               # system memory (61 GB), so 4 at once fill it; 2 at once leave room
+  for g in $(seq 0 $((W - 1))); do
+    ( for j in $(echo $JOBS | tr ' ' '\n' | awk -v g=$g -v w=$W '(NR - 1) % w == g'); do
         IFS=: read m L s <<< "$j"; f=sim_${m}_L${L}_s${s}
         [ -f $N/$f.npz ] && continue
         cd $N && CUDA_VISIBLE_DEVICES=$g MANAGED=1 $G $Q/nbody_ivac.py tables_$m.npz $f \
@@ -111,6 +115,10 @@ stato)
   for f in $N/log_sim_*.txt; do [ -f "$f" ] && echo "$(basename $f .txt): $(tail -n 1 $f | cut -c1-110)"; done
   nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader 2>/dev/null
   [ -f $Q/log/stellare.log ] && grep -q ivacstn $Q/log/stellare.log && bash $B/ivac.sh stato | grep -E "ivacstn|stage nb|RUNNING"
+  ;;
+ferma)
+  pkill -f "nbody_stellare.sh [_]catena"; pkill -f "nbody_[i]vac.py"; sleep 3
+  pgrep -f "nbody_[i]vac.py" > /dev/null && pkill -KILL -f "nbody_[i]vac.py"; echo "simulations stopped"
   ;;
 llama)
   D=$(docker_cmd)
