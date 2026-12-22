@@ -34,7 +34,10 @@ COSMO = ('logA', 'n_s', 'omega_b', 'omega_cdm', 'tau_reio', 'logalpha', 'loggamm
 # acoustic scale (controllo_rapido_stellare.py): omega_m 0.14255, omega_b 0.02240, ln alpha -2.3824, ln gamma 0.1087
 STELLAR_START = dict(omega_b=0.022403, omega_cdm=0.119504, logalpha=-2.3824, loggamma=0.1087)
 NBODY = dict(IVAC_NBODY_CORR=os.path.abspath('nbody/correzione_nbody.npz'), IVAC_NBODY_KMAX='2')
-PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5))                        # runs at a time, threads per run
+# the stellar clock with its own N-body correction (nbody_st/, from the paired simulations of the stellar clock):
+# stage nb, run only when asked (STELLARE_STAGES=nb), after nbody_stellare.sh has written the correction
+NBODY_ST = dict(IVAC_NBODY_CORR=os.path.abspath('nbody_st/correzione_nbody.npz'), IVAC_NBODY_KMAX='2')
+PARALLEL = dict(nl=(4, 4), pp=(3, 5), sn=(3, 5), nb=(4, 6))                # runs at a time, threads per run
 if os.environ.get('STELLARE_PARALLEL'):  # 6x4: six runs at a time, four threads each; or per stage: nl=4x4,pp=5x5,sn=12x2
     for _item in os.environ['STELLARE_PARALLEL'].lower().split(','):
         _st, _, _v = _item.rpartition('=')
@@ -90,8 +93,8 @@ def spec(run):
     """base input, starting values, supernova sample, clock, covariance files and environment of a run"""
     model, data = run.split('_')[0], run.split('_')[1]
     shifted = run.endswith('_b')                   # second start of stage sn, moved by the shift of the quick fit
-    base_model = {'ivacst': 'ivac', 'ivacsth': 'ivac'}.get(model, model)
-    stellar = model in ('ivacst', 'ivacsth')
+    base_model = {'ivacst': 'ivac', 'ivacsth': 'ivac', 'ivacstn': 'ivac'}.get(model, model)
+    stellar = model in ('ivacst', 'ivacsth', 'ivacstn')
     s = dict(run=run, model=model, sn='pantheonplus' if data in ('nl', 'pp') else data,
              clock='clock_stellare.dat' if stellar else None, env={}, start={}, origin=[],
              cobaya=False)                          # True: cobaya's own minimizer is also started from the result
@@ -108,7 +111,11 @@ def spec(run):
     s['cov'] = {'lcdm': ['catene/lcdm_lente.covmat'], 'w0wa': ['catene/w0wa.covmat', 'catene/lcdm_lente.covmat'],
                 'ivac': ['catene/ivac_lente.covmat']}[base_model]
     if base_model == 'ivac' and model != 'ivacsth':
-        s['env'] = dict(NBODY)
+        s['env'] = dict(NBODY_ST if model == 'ivacstn' else NBODY)
+    if model == 'ivacstn':                         # from the best fit of the stellar clock with the borrowed correction
+        p = 'catene/%s.best.txt' % best_of('ivacst', data)
+        s['start'].update(table(p)); s['origin'].append(p)
+        return s
     if data == 'pp':
         t, p = lowest('catene/%s_%s.minimum.txt' % (base_model, src), 'catene/%s_mincat.minimum.txt' % base_model)
         s['start'].update(t); s['origin'].append(p)
@@ -128,9 +135,10 @@ def spec(run):
 
 STAGES = [('nl', ['lcdm_nl', 'w0wa_nl', 'ivac_nl', 'ivacst_nl']),
           ('pp', ['lcdm_pp', 'w0wa_pp', 'ivac_pp', 'ivacst_pp', 'ivacsth_pp']),
-          ('sn', ['%s_%s%s' % (m, s, b) for s in SAMPLES for m in ('lcdm', 'w0wa', 'ivac', 'ivacst') for b in ('', '_b')])]
-if os.environ.get('STELLARE_STAGES'):
-    STAGES = [st for st in STAGES if st[0] in os.environ['STELLARE_STAGES'].split(',')]
+          ('sn', ['%s_%s%s' % (m, s, b) for s in SAMPLES for m in ('lcdm', 'w0wa', 'ivac', 'ivacst') for b in ('', '_b')]),
+          ('nb', ['ivacstn_pp'] + ['ivacstn_%s' % s for s in SAMPLES])]
+STAGES_ALL = STAGES
+STAGES = [st for st in STAGES if st[0] in os.environ.get('STELLARE_STAGES', 'nl,pp,sn').split(',')]
 
 
 def best_of(model, data):
@@ -246,7 +254,8 @@ def pack():
     """everything needed to read and check the results, in one file"""
     runs = sorted(os.path.basename(f)[:-9] for f in glob.glob('catene/*.best.txt'))
     files = ['risultati_stellare.md', 'log/stellare.log'] + [f for r in runs for f in
-             ['%s.yaml' % r, 'log/%s.ricerca.log' % r, 'catene/%s.best.txt' % r] + sorted(glob.glob('catene/%s.ricerca*.json' % r))]
+             ['%s.yaml' % r, 'log/%s.ricerca.log' % r, 'catene/%s.best.txt' % r] + sorted(glob.glob('catene/%s.ricerca*.json' % r))] \
+        + sorted(glob.glob('nbody_st/*.txt') + glob.glob('nbody_st/*.npz'))
     with tarfile.open('risultati_stellare.tgz', 'w:gz') as t:
         for f in files:
             if os.path.exists(f):
@@ -255,7 +264,9 @@ def pack():
 
 
 def status():
-    for stage, runs in STAGES:
+    for stage, runs in STAGES_ALL:
+        if stage not in [st for st, _ in STAGES] and not any(os.path.exists('log/%s.ricerca.log' % r) for r in runs):
+            continue
         print('== stage', stage)
         for r in runs:
             f, lg = 'catene/%s.ricerca.json' % r, 'log/%s.ricerca.log' % r
@@ -348,7 +359,7 @@ def sig(d, k):
 
 def summary():
     U = {'lcdm': 2 * math.log(30), 'w0wa': 2 * math.log(30 * 2 * 5), 'ivac': 2 * math.log(7 * 6)}   # uniform priors
-    U['ivacst'] = U['ivacsth'] = U['ivac']
+    U['ivacst'] = U['ivacsth'] = U['ivacstn'] = U['ivac']
     rows = [('without weak lensing, Pantheon+', 'nl'), ('with weak lensing, Pantheon+', 'pp')] + \
            [('with weak lensing, %s' % s, s) for s in SAMPLES]
     out = ['# Stellar clock and true minima: comparison at the best fits', '',
@@ -356,7 +367,8 @@ def summary():
            'of the uniform priors), from `catene/<run>.best.txt`; where a model was started twice, the lower result. '
            'Sigma for the number of extra parameters in brackets: w0wa 2; emergent clock 2 (the tuned threshold is '
            'counted); stellar clock 1.', '',
-           '| Data | w0wa | Emergent clock | Stellar clock | Stellar clock, HMcode only |', '|---|---|---|---|---|']
+           '| Data | w0wa | Emergent clock | Stellar clock | Stellar clock, HMcode only | Stellar clock, own N-body correction |',
+           '|---|---|---|---|---|---|']
     detail = ['', '## Every search', '',
               '| Run | Used | chi2 | -log posterior | H0 | A_planck | w0 or alpha | wa or gamma | Converged |',
               '|---|---|---|---|---|---|---|---|---|']
@@ -369,7 +381,7 @@ def summary():
             continue
         L = table('catene/%s.best.txt' % ref)
         cells = []
-        for m, k in (('w0wa', 2), ('ivac', 2), ('ivacst', 1), ('ivacsth', 1)):
+        for m, k in (('w0wa', 2), ('ivac', 2), ('ivacst', 1), ('ivacsth', 1), ('ivacstn', 1)):
             r = best_of(m, d)
             if not r:
                 cells.append(''); continue
@@ -377,7 +389,7 @@ def summary():
             dd = (2 * t['minuslogpost'] - U[m]) - (2 * L['minuslogpost'] - U['lcdm'])
             cells.append('%+.2f (%.1fσ)' % (dd, sig(dd, k)))
         out.append('| %s | %s |' % (name, ' | '.join(cells)))
-        for m in ('lcdm', 'w0wa', 'ivac', 'ivacst', 'ivacsth'):
+        for m in ('lcdm', 'w0wa', 'ivac', 'ivacst', 'ivacsth', 'ivacstn'):
             for r in ('%s_%s' % (m, d), '%s_%s_b' % (m, d)):
                 if not done(r):
                     continue
