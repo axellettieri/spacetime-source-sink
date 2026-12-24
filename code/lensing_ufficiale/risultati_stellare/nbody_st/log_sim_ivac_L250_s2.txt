@@ -1,0 +1,26 @@
+GPU memory: 16.6 GB free of 16.9; this run needs about 11.5
+GPU v2 | particles 512^3, grid 640^3, box 250 Mpc, seed 2, steps 300, a_ini 0.0200 | capacity 187437210
+step 0/306  a=0.0203  particles 134217732  3 s  GPU memory held at most 10.4 GB
+step 20/306  a=0.0263  particles 134217778  36 s  GPU memory held at most 10.4 GB
+step 40/306  a=0.0341  particles 134217844  70 s  GPU memory held at most 10.4 GB
+step 60/306  a=0.0443  particles 134218262  104 s  GPU memory held at most 10.4 GB
+step 80/306  a=0.0575  particles 134219499  138 s  GPU memory held at most 10.4 GB
+step 100/306  a=0.0746  particles 134223410  172 s  GPU memory held at most 10.4 GB
+step 120/306  a=0.0969  particles 134235802  206 s  GPU memory held at most 10.4 GB
+step 140/306  a=0.1258  particles 134274809  241 s  GPU memory held at most 10.4 GB
+step 160/306  a=0.1632  particles 134396502  276 s  GPU memory held at most 10.4 GB
+step 180/306  a=0.2119  particles 134765514  313 s  GPU memory held at most 10.4 GB
+step 200/306  a=0.2750  particles 135776358  350 s  GPU memory held at most 10.4 GB
+  z=2.00  P/P_lin on the 4 largest scales: 0.452 0.747 1.450 0.664   (particles 137198403, of which created 2980675)
+step 220/306  a=0.3523  particles 137699244  396 s  GPU memory held at most 10.4 GB
+  z=1.50  P/P_lin on the 4 largest scales: 0.452 0.745 1.455 0.662   (particles 138868337, of which created 4650609)
+step 240/306  a=0.4514  particles 139779170  443 s  GPU memory held at most 10.4 GB
+  z=1.00  P/P_lin on the 4 largest scales: 0.451 0.742 1.459 0.658   (particles 140142039, of which created 5924311)
+  z=0.75  P/P_lin on the 4 largest scales: 0.451 0.740 1.460 0.654   (particles 140707153, of which created 6489425)
+step 260/306  a=0.5714  particles 140707153  498 s  GPU memory held at most 10.4 GB
+  z=0.50  P/P_lin on the 4 largest scales: 0.450 0.737 1.460 0.650   (particles 143834119, of which created 9616391)
+step 280/306  a=0.7313  particles 147776254  551 s  GPU memory held at most 10.4 GB
+  z=0.25  P/P_lin on the 4 largest scales: 0.449 0.732 1.458 0.643   (particles 153835287, of which created 19617559)
+step 300/306  a=0.9369  particles 172616132  613 s  GPU memory held at most 10.4 GB
+  z=0.00  P/P_lin on the 4 largest scales: 0.447 0.725 1.450 0.631   (particles 184751672, of which created 50533944)
+done in 637 s -> sim_ivac_L250_s2.npz  (GPU memory held at most 10.4 GB)

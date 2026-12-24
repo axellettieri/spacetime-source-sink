@@ -1,0 +1,26 @@
+GPU memory: 16.6 GB free of 16.9; this run needs about 10.2
+GPU v2 | particles 512^3, grid 640^3, box 1000 Mpc, seed 2, steps 300, a_ini 0.0200 | capacity 136903082
+step 0/306  a=0.0203  particles 134217733  3 s  GPU memory held at most 9.0 GB
+step 20/306  a=0.0263  particles 134217733  25 s  GPU memory held at most 9.0 GB
+step 40/306  a=0.0341  particles 134217733  47 s  GPU memory held at most 9.0 GB
+step 60/306  a=0.0443  particles 134217733  70 s  GPU memory held at most 9.0 GB
+step 80/306  a=0.0575  particles 134217733  92 s  GPU memory held at most 9.0 GB
+step 100/306  a=0.0746  particles 134217733  114 s  GPU memory held at most 9.0 GB
+step 120/306  a=0.0969  particles 134217733  137 s  GPU memory held at most 9.0 GB
+step 140/306  a=0.1258  particles 134217733  159 s  GPU memory held at most 9.0 GB
+step 160/306  a=0.1632  particles 134217733  182 s  GPU memory held at most 9.0 GB
+step 180/306  a=0.2119  particles 134217733  205 s  GPU memory held at most 9.0 GB
+step 200/306  a=0.2750  particles 134217733  228 s  GPU memory held at most 9.0 GB
+  z=2.00  P/P_lin on the 4 largest scales: 0.449 0.750 1.418 0.668   (particles 134217733, of which created 5)
+step 220/306  a=0.3523  particles 134217733  257 s  GPU memory held at most 9.0 GB
+  z=1.50  P/P_lin on the 4 largest scales: 0.449 0.749 1.419 0.669   (particles 134217733, of which created 5)
+step 240/306  a=0.4514  particles 134217733  287 s  GPU memory held at most 9.0 GB
+  z=1.00  P/P_lin on the 4 largest scales: 0.449 0.748 1.420 0.669   (particles 134217733, of which created 5)
+  z=0.75  P/P_lin on the 4 largest scales: 0.449 0.748 1.421 0.670   (particles 134217733, of which created 5)
+step 260/306  a=0.5714  particles 134217733  323 s  GPU memory held at most 9.0 GB
+  z=0.50  P/P_lin on the 4 largest scales: 0.449 0.747 1.421 0.670   (particles 134217733, of which created 5)
+step 280/306  a=0.7313  particles 134217733  353 s  GPU memory held at most 9.0 GB
+  z=0.25  P/P_lin on the 4 largest scales: 0.448 0.746 1.422 0.671   (particles 134217733, of which created 5)
+step 300/306  a=0.9369  particles 134217733  384 s  GPU memory held at most 9.0 GB
+  z=0.00  P/P_lin on the 4 largest scales: 0.448 0.746 1.423 0.671   (particles 134217733, of which created 5)
+done in 396 s -> sim_lcdm_L1000_s2.npz  (GPU memory held at most 9.0 GB)

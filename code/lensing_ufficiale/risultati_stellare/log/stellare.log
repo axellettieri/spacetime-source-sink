@@ -76,3 +76,27 @@
 21/12 21:02  ivac_desy5_b finished
 21/12 21:31  ivacst_desy5 finished
 21/12 21:31  ALL DONE
+22/12 12:26  started
+22/12 12:26  stage nb: 4 runs to do, 0 already done
+22/12 12:26  ivacstn_pp started (from catene/ivacst_pp.best.txt)
+22/12 12:26  ivacstn_union3 started (from catene/ivacst_union3_b.best.txt)
+22/12 12:26  ivacstn_desdovekie started (from catene/ivacst_desdovekie_b.best.txt)
+22/12 12:26  ivacstn_desy5 started (from catene/ivacst_desy5_b.best.txt)
+22/12 12:49  ivacstn_desdovekie finished
+22/12 12:50  ivacstn_desy5 finished
+22/12 13:01  ivacstn_pp finished
+22/12 13:04  ivacstn_union3 finished
+22/12 13:04  ALL DONE
+22/12 13:20  started
+22/12 13:20  stage rf: 5 runs to do, 0 already done
+22/12 13:20  lcdm_pp_c started (from catene/lcdm_desy5.best.txt)
+22/12 13:20  ivacst_pp_c started (from catene/ivacst_desdovekie_b.best.txt)
+22/12 13:20  lcdm_desdovekie_c started (from catene/lcdm_desy5.best.txt)
+22/12 13:20  ivac_union3_c started (from catene/ivac_desy5_b.best.txt)
+22/12 13:20  ivacst_union3_c started (from catene/ivacst_desy5_b.best.txt)
+22/12 13:37  lcdm_pp_c finished
+22/12 13:37  lcdm_desdovekie_c finished
+22/12 13:45  ivacst_pp_c finished
+22/12 13:45  ivacst_union3_c finished
+22/12 13:55  ivac_union3_c finished
+22/12 13:55  ALL DONE
