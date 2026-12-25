@@ -127,3 +127,24 @@ freedom.
   run for the stellar clock, so there are best fits but no credible intervals.
 - The minimizer and its test were written for this run, with the assistance of an AI model (Claude, Anthropic), and
   have not been verified independently.
+
+## 8. Additions after the run
+
+Proposed on 22 December 2026 in the review of v1.9 (`../revisione_v19/revisione_fable.md`, section 7), before the
+results of the refined minima, of the N-body correction for the stellar clock and of the chains were known; copied
+into this file on 25 December 2026, unchanged except for the first sentence of item (3), which now names where the
+new values are.
+
+(1) A review found that five stored minima are not the lowest values known (cross-sample check) and that every Δ has
+a numerical uncertainty of about ±0.5 (two numerical states of CLASS). The table of 21 December stays as run; a
+second table gives the lowest value known for every model, after third starts from the points found by the check
+(stage rf). (2) Monte Carlo chains are run for the reference row only, to give intervals; they are called converged
+when every cosmological parameter has R−1 < 0.02 across the chains, preliminary below 0.1, and are not used to change
+any best fit. (3) The N-body correction is measured for the stellar clock and the best fits are repeated with it
+(stage nb; column "own N-body correction" of `risultati_stellare/risultati_stellare.md`). The reference row stays
+the one fixed above; the new values are reported next to it. If they differ from the reference by less than 1, the
+borrowed correction is confirmed as adequate; if by more, both are quoted and the reason is looked for.
+
+Outcome, for the record: (1) the refined searches are in the table (the lowest result of each model is used); the
+cross-sample table is in `../revisione_v19/controllo_incrociato.md`. (2) After four runs of the chains the worst R−1
+is 0.074: preliminary. (3) The reference row moves from −12.22 to −12.34: the borrowed correction is adequate.

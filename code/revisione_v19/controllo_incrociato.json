@@ -1,226 +1,246 @@
 {
  "lcdm|pantheonplus": {
   "stored": 12879.493924,
-  "cross": 12879.06222225407,
+  "cross": 12879.062222253859,
   "at": "lcdm_desy5",
   "values": {
-   "lcdm_desdovekie": 12879.160248688668,
-   "lcdm_desdovekie_b": 12879.749095210369,
-   "lcdm_desy5": 12879.06222225407,
-   "lcdm_desy5_b": 12879.961549337475,
-   "lcdm_pp": 12879.493924026852,
-   "lcdm_union3": 12879.112827691903,
-   "lcdm_union3_b": 12879.163262695649
+   "lcdm_desdovekie": 12879.160248688486,
+   "lcdm_desdovekie_b": 12879.749095210127,
+   "lcdm_desdovekie_c": 12879.491542575328,
+   "lcdm_desy5": 12879.062222253859,
+   "lcdm_desy5_b": 12879.961549337251,
+   "lcdm_pp": 12879.493924026656,
+   "lcdm_pp_c": 12879.646645580335,
+   "lcdm_union3": 12879.112827691679,
+   "lcdm_union3_b": 12879.163262695452
   }
  },
  "lcdm|union3": {
   "stored": 11501.772676,
-  "cross": 11501.74049226829,
+  "cross": 11501.740492271525,
   "at": "lcdm_desy5",
   "values": {
-   "lcdm_desdovekie": 11501.828170614943,
-   "lcdm_desdovekie_b": 11502.42832839652,
-   "lcdm_desy5": 11501.74049226829,
-   "lcdm_desy5_b": 11502.652635812625,
-   "lcdm_pp": 11502.16368887063,
-   "lcdm_union3": 11501.772675993092,
-   "lcdm_union3_b": 11501.834400010694
+   "lcdm_desdovekie": 11501.828170617315,
+   "lcdm_desdovekie_b": 11502.428328398206,
+   "lcdm_desdovekie_c": 11502.169706431829,
+   "lcdm_desy5": 11501.740492271525,
+   "lcdm_desy5_b": 11502.652635815066,
+   "lcdm_pp": 11502.163688871076,
+   "lcdm_pp_c": 11502.324519758706,
+   "lcdm_union3": 11501.772675994314,
+   "lcdm_union3_b": 11501.834400014184
   }
  },
  "lcdm|desdovekie": {
   "stored": 13108.39405,
-  "cross": 13108.251754641153,
+  "cross": 13108.251754645502,
   "at": "lcdm_desy5",
   "values": {
-   "lcdm_desdovekie": 13108.394050274197,
-   "lcdm_desdovekie_b": 13108.934210364057,
-   "lcdm_desy5": 13108.251754641153,
-   "lcdm_desy5_b": 13109.085964128937,
-   "lcdm_pp": 13108.72021128931,
-   "lcdm_union3": 13108.378062576936,
-   "lcdm_union3_b": 13108.383860184553
+   "lcdm_desdovekie": 13108.394050278443,
+   "lcdm_desdovekie_b": 13108.93421036805,
+   "lcdm_desdovekie_c": 13108.681557223552,
+   "lcdm_desy5": 13108.251754645502,
+   "lcdm_desy5_b": 13109.08596413282,
+   "lcdm_pp": 13108.720211293246,
+   "lcdm_pp_c": 13108.837975644063,
+   "lcdm_union3": 13108.378062581243,
+   "lcdm_union3_b": 13108.383860188567
   }
  },
  "lcdm|desy5": {
   "stored": 13122.465742,
-  "cross": 13122.465742280096,
+  "cross": 13122.465742272307,
   "at": "lcdm_desy5",
   "values": {
-   "lcdm_desdovekie": 13122.70212081629,
-   "lcdm_desdovekie_b": 13123.138616004193,
-   "lcdm_desy5": 13122.465742280096,
-   "lcdm_desy5_b": 13123.154834249895,
-   "lcdm_pp": 13123.012554175124,
-   "lcdm_union3": 13122.750902925616,
-   "lcdm_union3_b": 13122.66422975999
+   "lcdm_desdovekie": 13122.702120810009,
+   "lcdm_desdovekie_b": 13123.138615997095,
+   "lcdm_desdovekie_c": 13122.896588652475,
+   "lcdm_desy5": 13122.465742272307,
+   "lcdm_desy5_b": 13123.154834242656,
+   "lcdm_pp": 13123.01255416794,
+   "lcdm_pp_c": 13123.055852369636,
+   "lcdm_union3": 13122.750902918702,
+   "lcdm_union3_b": 13122.66422975347
   }
  },
  "w0wa|pantheonplus": {
   "stored": 12873.663932,
-  "cross": 12873.663931509518,
+  "cross": 12873.663931509314,
   "at": "w0wa_pp",
   "values": {
-   "w0wa_desdovekie": 12873.674386492094,
-   "w0wa_desdovekie_b": 12874.073743374942,
-   "w0wa_desy5": 12875.709578123693,
-   "w0wa_desy5_b": 12876.213136073455,
-   "w0wa_pp": 12873.663931509518,
-   "w0wa_union3": 12879.352923689295,
-   "w0wa_union3_b": 12881.43920434443
+   "w0wa_desdovekie": 12873.674386491895,
+   "w0wa_desdovekie_b": 12874.073743374756,
+   "w0wa_desy5": 12875.709578123491,
+   "w0wa_desy5_b": 12876.213136073291,
+   "w0wa_pp": 12873.663931509314,
+   "w0wa_union3": 12879.352923689083,
+   "w0wa_union3_b": 12881.439204344228
   }
  },
  "w0wa|union3": {
   "stored": 11489.993842,
-  "cross": 11489.99384200439,
+  "cross": 11489.993842006443,
   "at": "w0wa_union3_b",
   "values": {
-   "w0wa_desdovekie": 11493.430823299752,
-   "w0wa_desdovekie_b": 11492.717796824149,
-   "w0wa_desy5": 11491.28314096185,
-   "w0wa_desy5_b": 11491.111854549057,
-   "w0wa_pp": 11494.218654775743,
-   "w0wa_union3": 11490.32786800047,
-   "w0wa_union3_b": 11489.99384200439
+   "w0wa_desdovekie": 11493.430823301487,
+   "w0wa_desdovekie_b": 11492.7177968253,
+   "w0wa_desy5": 11491.283140965339,
+   "w0wa_desy5_b": 11491.111854550318,
+   "w0wa_pp": 11494.218654777063,
+   "w0wa_union3": 11490.32786800303,
+   "w0wa_union3_b": 11489.993842006443
   }
  },
  "w0wa|desdovekie": {
   "stored": 13099.750582,
-  "cross": 13099.750582410128,
+  "cross": 13099.750582414104,
   "at": "w0wa_desdovekie_b",
   "values": {
-   "w0wa_desdovekie": 13099.860933915024,
-   "w0wa_desdovekie_b": 13099.750582410128,
-   "w0wa_desy5": 13100.82452263619,
-   "w0wa_desy5_b": 13101.121365835534,
-   "w0wa_pp": 13100.171442721246,
-   "w0wa_union3": 13103.779624820132,
-   "w0wa_union3_b": 13105.531912462113
+   "w0wa_desdovekie": 13099.860933918884,
+   "w0wa_desdovekie_b": 13099.750582414104,
+   "w0wa_desy5": 13100.824522640103,
+   "w0wa_desy5_b": 13101.12136583925,
+   "w0wa_pp": 13100.171442725523,
+   "w0wa_union3": 13103.779624824288,
+   "w0wa_union3_b": 13105.531912466124
   }
  },
  "w0wa|desy5": {
   "stored": 13107.001428,
-  "cross": 13107.001427506651,
+  "cross": 13107.001427498497,
   "at": "w0wa_desy5_b",
   "values": {
-   "w0wa_desdovekie": 13109.00406444011,
-   "w0wa_desdovekie_b": 13108.131640188718,
-   "w0wa_desy5": 13107.029173868723,
-   "w0wa_desy5_b": 13107.001427506651,
-   "w0wa_pp": 13110.066727512603,
-   "w0wa_union3": 13107.576475313412,
-   "w0wa_union3_b": 13108.269801815719
+   "w0wa_desdovekie": 13109.00406443429,
+   "w0wa_desdovekie_b": 13108.131640181897,
+   "w0wa_desy5": 13107.029173861973,
+   "w0wa_desy5_b": 13107.001427498497,
+   "w0wa_pp": 13110.06672750596,
+   "w0wa_union3": 13107.57647530602,
+   "w0wa_union3_b": 13108.269801808805
   }
  },
  "ivac|pantheonplus": {
   "stored": 12872.006828,
-  "cross": 12872.002355725639,
+  "cross": 12872.002355725508,
   "at": "ivac_desdovekie",
   "values": {
-   "ivac_desdovekie": 12872.002355725639,
-   "ivac_desdovekie_b": 12872.127443540201,
-   "ivac_desy5": 12872.249759660663,
-   "ivac_desy5_b": 12874.883762501144,
-   "ivac_pp": 12872.006752557334,
-   "ivac_union3": 12872.018782877958,
-   "ivac_union3_b": 12879.519702166723
+   "ivac_desdovekie": 12872.002355725508,
+   "ivac_desdovekie_b": 12872.127443539963,
+   "ivac_desy5": 12872.249759660448,
+   "ivac_desy5_b": 12874.88376250093,
+   "ivac_pp": 12872.006752557143,
+   "ivac_union3": 12872.018782877778,
+   "ivac_union3_b": 12879.519702166497,
+   "ivac_union3_c": 12874.799321059843
   }
  },
  "ivac|union3": {
-  "stored": 11492.301944,
-  "cross": 11491.690971626225,
-  "at": "ivac_desy5_b",
+  "stored": 11491.440455128715,
+  "cross": 11491.440455128715,
+  "at": "ivac_union3_c",
   "values": {
-   "ivac_desdovekie": 11492.315385740152,
-   "ivac_desdovekie_b": 11492.173688863404,
-   "ivac_desy5": 11492.117089596994,
-   "ivac_desy5_b": 11491.690971626225,
-   "ivac_pp": 11492.347803262894,
-   "ivac_union3": 11492.301914808242,
-   "ivac_union3_b": 11492.692721543126
+   "ivac_desdovekie": 11492.315385742688,
+   "ivac_desdovekie_b": 11492.173688866204,
+   "ivac_desy5": 11492.117089599415,
+   "ivac_desy5_b": 11491.690971628645,
+   "ivac_pp": 11492.347803264747,
+   "ivac_union3": 11492.301914811454,
+   "ivac_union3_b": 11492.692721545118,
+   "ivac_union3_c": 11491.440455128715
   }
  },
  "ivac|desdovekie": {
   "stored": 13098.998316,
-  "cross": 13098.99818022057,
+  "cross": 13098.998180224593,
   "at": "ivac_desdovekie",
   "values": {
-   "ivac_desdovekie": 13098.99818022057,
-   "ivac_desdovekie_b": 13099.048264016252,
-   "ivac_desy5": 13099.152416619056,
-   "ivac_desy5_b": 13101.390725604706,
-   "ivac_pp": 13099.009550692595,
-   "ivac_union3": 13099.007667320588,
-   "ivac_union3_b": 13105.954907716863
+   "ivac_desdovekie": 13098.998180224593,
+   "ivac_desdovekie_b": 13099.048264019828,
+   "ivac_desy5": 13099.152416623221,
+   "ivac_desy5_b": 13101.39072560905,
+   "ivac_pp": 13099.009550696595,
+   "ivac_union3": 13099.007667324568,
+   "ivac_union3_b": 13105.95490772096,
+   "ivac_union3_c": 13101.321782003415
   }
  },
  "ivac|desy5": {
   "stored": 13107.558648,
-  "cross": 13107.558662343305,
-  "at": "ivac_desy5_b",
+  "cross": 13107.348714616359,
+  "at": "ivac_union3_c",
   "values": {
-   "ivac_desdovekie": 13108.14135829248,
-   "ivac_desdovekie_b": 13107.929559357228,
-   "ivac_desy5": 13107.832139375114,
-   "ivac_desy5_b": 13107.558662343305,
-   "ivac_pp": 13108.182676986635,
-   "ivac_union3": 13108.11878332806,
-   "ivac_union3_b": 13109.748641776625
+   "ivac_desdovekie": 13108.141358285371,
+   "ivac_desdovekie_b": 13107.929559349372,
+   "ivac_desy5": 13107.832139367301,
+   "ivac_desy5_b": 13107.558662335494,
+   "ivac_pp": 13108.182676980026,
+   "ivac_union3": 13108.118783321206,
+   "ivac_union3_b": 13109.748641769298,
+   "ivac_union3_c": 13107.348714616359
   }
  },
  "ivacst|pantheonplus": {
-  "stored": 12868.285804,
-  "cross": 12868.01861935983,
-  "at": "ivacst_desdovekie_b",
+  "stored": 12867.947430578151,
+  "cross": 12867.947430577913,
+  "at": "ivacst_pp_c",
   "values": {
-   "ivacst_desdovekie": 12868.069504195471,
-   "ivacst_desdovekie_b": 12868.01861935983,
-   "ivacst_desy5": 12868.47158996792,
-   "ivacst_desy5_b": 12870.477552043929,
-   "ivacst_pp": 12868.285804126388,
-   "ivacst_union3": 12868.27365011433,
-   "ivacst_union3_b": 12876.183899454485
+   "ivacst_desdovekie": 12868.069504195211,
+   "ivacst_desdovekie_b": 12868.018619359571,
+   "ivacst_desy5": 12868.471589967729,
+   "ivacst_desy5_b": 12870.477552043702,
+   "ivacst_pp": 12868.285804126173,
+   "ivacst_pp_c": 12867.947430577913,
+   "ivacst_union3": 12868.273650114133,
+   "ivacst_union3_b": 12876.183899454303,
+   "ivacst_union3_c": 12870.450646351452
   }
  },
  "ivacst|union3": {
-  "stored": 11487.576914,
-  "cross": 11486.692668239217,
-  "at": "ivacst_desy5_b",
+  "stored": 11486.604602325615,
+  "cross": 11486.604602325615,
+  "at": "ivacst_union3_c",
   "values": {
-   "ivacst_desdovekie": 11488.17885438346,
-   "ivacst_desdovekie_b": 11487.897160795392,
-   "ivacst_desy5": 11487.57511047358,
-   "ivacst_desy5_b": 11486.692668239217,
-   "ivacst_pp": 11488.785424810676,
-   "ivacst_union3": 11488.01149320705,
-   "ivacst_union3_b": 11487.57690645167
+   "ivacst_desdovekie": 11488.178854385229,
+   "ivacst_desdovekie_b": 11487.897160798222,
+   "ivacst_desy5": 11487.575110476055,
+   "ivacst_desy5_b": 11486.6926682401,
+   "ivacst_pp": 11488.785424811329,
+   "ivacst_pp_c": 11487.827958143724,
+   "ivacst_union3": 11488.01149320956,
+   "ivacst_union3_b": 11487.576906452661,
+   "ivacst_union3_c": 11486.604602325615
   }
  },
  "ivacst|desdovekie": {
   "stored": 13094.66592,
-  "cross": 13094.665916276335,
-  "at": "ivacst_desdovekie_b",
+  "cross": 13094.595189893691,
+  "at": "ivacst_pp_c",
   "values": {
-   "ivacst_desdovekie": 13094.785601477523,
-   "ivacst_desdovekie_b": 13094.665916276335,
-   "ivacst_desy5": 13094.952160536115,
-   "ivacst_desy5_b": 13096.53572496661,
-   "ivacst_pp": 13095.124943738812,
-   "ivacst_union3": 13094.894392003653,
-   "ivacst_union3_b": 13102.05356442999
+   "ivacst_desdovekie": 13094.7856014818,
+   "ivacst_desdovekie_b": 13094.665916280748,
+   "ivacst_desy5": 13094.952160540139,
+   "ivacst_desy5_b": 13096.535724970272,
+   "ivacst_pp": 13095.124943742952,
+   "ivacst_pp_c": 13094.595189893691,
+   "ivacst_union3": 13094.89439200773,
+   "ivacst_union3_b": 13102.053564434305,
+   "ivacst_union3_c": 13096.508519142955
   }
  },
  "ivacst|desy5": {
   "stored": 13102.607432,
-  "cross": 13102.607431026841,
-  "at": "ivacst_desy5_b",
+  "cross": 13102.534358900102,
+  "at": "ivacst_union3_c",
   "values": {
-   "ivacst_desdovekie": 13103.974504958902,
-   "ivacst_desdovekie_b": 13103.633878814584,
-   "ivacst_desy5": 13103.194327368064,
-   "ivacst_desy5_b": 13102.607431026841,
-   "ivacst_pp": 13104.717065986973,
-   "ivacst_union3": 13103.715477187463,
-   "ivacst_union3_b": 13105.218090212436
+   "ivacst_desdovekie": 13103.974504950638,
+   "ivacst_desdovekie_b": 13103.633878807215,
+   "ivacst_desy5": 13103.19432736014,
+   "ivacst_desy5_b": 13102.607431019445,
+   "ivacst_pp": 13104.71706597966,
+   "ivacst_pp_c": 13103.565157637106,
+   "ivacst_union3": 13103.715477180922,
+   "ivacst_union3_b": 13105.21809020505,
+   "ivacst_union3_c": 13102.534358900102
   }
  }
 }

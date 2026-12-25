@@ -131,7 +131,7 @@ python revisione_v18/quick_clock.py data clock_scan.json
 About 2–3 minutes each on 4 cores. The tables are in `revisione_v18/controlli_revisione.md` (Italian); details in
 `revisione_v18/README.md`.
 
-## After v1.8 (19 December 2026)
+## Version 1.9 (19–25 December 2026)
 
 ### Calibration of the quick comparison (`revisione_v18/`)
 
@@ -152,7 +152,11 @@ variants that fit badly (source only, very early or very late clock peaks) gain 
 (full Planck likelihoods) does not use the compressed prior. Explanation and corrected tables:
 `revisione_v18/calibrazione_19dic.md` (Italian; made by `tabelle_calibrazione.py`).
 
-### Final run with the stellar clock (`lensing_ufficiale/`, prepared, not yet run)
+`quick_calibrato.py` and `lensing_ufficiale/controllo_rapido_stellare.py` force the `fork` start method of
+Python's multiprocessing: with `forkserver`, the default from Python 3.14 on Linux, the worker processes re-imported
+the uncalibrated target and the calibration was lost without any warning (`revisione_v19/prova_forkserver.py`).
+
+### Final run with the stellar clock (`lensing_ufficiale/`, run 21–23 December 2026)
 
 The final analysis repeated with the observed star-formation history as the event clock (no tuned parameter), and
 proper minimizations of ΛCDM, w0wa and the model for every supernova sample. The protocol, fixed before the run, is
@@ -214,6 +218,33 @@ bash lente_ai_one/lancia_stellare.sh            # checks, then the 33 searches i
 bash lente_ai_one/lancia_stellare.sh stato      # progress
 bash lente_ai_one/lancia_stellare.sh riassunto  # comparison tables (written at the end to risultati_stellare.md)
 ```
+
+The run was made on a borrowed 56-thread server with `ivac.sh`, which installs everything in one folder (`~/ivac`)
+and can be removed with it. Results: `lensing_ufficiale/risultati_stellare/risultati_stellare.md` (table of every
+search and the comparison table), best-fit files in `risultati_stellare/catene/`. The best points are stored with 17
+digits: CLASS returns the CMB spectra in two numerical states that a change of the last digits swaps, worth up to 0.8
+in the high-ℓ Planck χ² (`revisione_v19/rumore_class.txt`).
+
+| File | Content |
+|---|---|
+| `lensing_ufficiale/ivac.sh` | Self-contained runner for a borrowed machine: `installa`, `prova`, `lancia [stages]`, `stato`, `ferma`, `riassunto`, `rumore`, `catena…` |
+| `lensing_ufficiale/prova_rumore.py` | Every best point evaluated as stored and at eight points moved by 1e-9 (`ivac.sh rumore`) |
+| `lensing_ufficiale/catena_stellare.py`, `intervalli_catena.py` | Independent cobaya chains for the reference row (no MPI; resume, status, stop) and their R−1 and intervals |
+| `lensing_ufficiale/risultati_catena/` | Chain results (`risultati_catena.md`), equal-weight sample of 400 points, compressed chains |
+| `lensing_ufficiale/predizioni_stellare.py`, `scrivi_previsioni.py` | Predictions from the chain sample through the modified CLASS, and the document generator |
+| `lensing_ufficiale/previsioni_stellare.md`, `predizioni_stellare.csv` | Predictions frozen on 24 December 2026 (not to be changed) |
+| `nbody/nbody_ivac_v2.py`, `prova_nbody_v2.py` | N-body code without unified memory (about 10.4 GB per V100), same spectra as `nbody_ivac.py`, and its test |
+| `nbody/nbody_stellare.sh`, `prepara_nbody_stellare.py` | N-body correction for the stellar clock on up to 4 GPUs (stops and restarts other GPU services), tables from the best fits |
+| `lensing_ufficiale/risultati_stellare/nbody_st/` | Simulation logs, the new correction and its comparison with the old one (`confronto_correzioni.txt`) |
+
+Stages of `lancia_stellare.py` added after the protocol (listed in its section 8): `rf`, third starts from the best
+points of the cross-sample check (`revisione_v19/controllo_incrociato.py`); `nb`, the stellar clock with its own
+N-body correction.
+
+### Review of the v1.9 material (`revisione_v19/`)
+
+Checks made by a second AI model on the calibration, the protocol, the stellar run and the N-body code; see
+`revisione_v19/README.md` and the report `revisione_fable.md` (Italian).
 
 ## Graph experiments (`grafo/`)
 

@@ -21,10 +21,25 @@ The model turns this idea into two terms inside general relativity:
 
 ## Main results
 
-**After v1.8 (19 December 2026; not yet a release).**
+**Stellar clock in the final analysis (v1.9, 25 December 2026).** With the observed star-formation history (Madau & Dickinson 2014) as event clock the model has one parameter more than ΛCDM and no parameter tuned on the data. It was run with the final analysis under a protocol fixed before the run ([`code/lensing_ufficiale/protocollo_stellare.md`](code/lensing_ufficiale/protocollo_stellare.md)), with new minimizations of every model and every supernova sample. Δ relative to ΛCDM (χ² plus the Gaussian nuisance priors), nominal sigma in brackets:
 
-- **Quick comparison.** While preparing the next run, an error was found in the quick comparison (compressed Planck priors), which is used for the checks of v1.8 and for the preliminary sections of the article: the prior on the acoustic scale was applied 0.3% (10 standard deviations) away from the Planck value. With the scale calibrated, the models that fit well gain 1.3 to 2.4 in χ² over ΛCDM, w0wa and the source–sink model alike (with Pantheon+: w0wa −7.86 instead of −6.60, the model −8.82 instead of −7.31), and the comparisons among them change by 0.25 at most. No conclusion of v1.8 changes. The numbers of the quick comparison quoted below and in the article (section 4.0.4, sections 4.1–4.9) will be replaced in the next version. The final analysis (full Planck likelihoods) is not affected. Corrected tables: [`code/revisione_v18/calibrazione_19dic.md`](code/revisione_v18/calibrazione_19dic.md).
-- **Stellar clock.** The final analysis with the stellar clock, and proper minimizations for every supernova sample, are prepared but not yet run. The protocol was fixed before the run: [`code/lensing_ufficiale/protocollo_stellare.md`](code/lensing_ufficiale/protocollo_stellare.md).
+| Data | w0wa (2 extra par.) | Emergent clock (2, counting the threshold) | Stellar clock (1) |
+|---|---|---|---|
+| without weak lensing, Pantheon+ | −9.73 (2.7σ) | −9.10 (2.6σ) | −8.63 (2.9σ) |
+| **with weak lensing, Pantheon+ (reference)** | −10.44 (2.8σ) | −8.16 (2.4σ) | **−12.22 (3.5σ)** |
+| same, lowest value known for every model | −10.00 (2.7σ) | −7.73 (2.3σ) | −11.79 (3.4σ) |
+| with weak lensing, Union3 | −16.38 (3.6σ) | −11.01 (2.9σ) | −15.84 (4.0σ) |
+| with weak lensing, DES-Dovekie | −13.25 (3.2σ) | −10.07 (2.7σ) | −14.40 (3.8σ) |
+
+- **Reading fixed in the protocol.** The model is as good as w0wa, with one parameter fewer (difference 1.8, below the threshold of 2). The preference over ΛCDM is an indication at the level of the published w0wa results, not a detection, and not a confirmation of the hypothesis.
+- **Caveats.** The sigmas are nominal (the models are not nested; ΔAIC: −10.2 stellar, −6.4 w0wa, −4.2 emergent). Many variants were tried during the work. Half of the gain comes from DESI and supernova distances already used to choose the model's form. The result exceeded the expectation written before the run (−5 to −9). The supernova samples are not independent.
+- **Numerical noise.** CLASS returns the CMB spectra in two numerical states that a change of one part in 10⁹ swaps; every Δ is uncertain by about ±0.5.
+- **Own N-body correction, chains.** The N-body correction measured for the stellar clock moves the reference row by 0.1. Eight Monte Carlo chains give preliminary intervals (R−1 ≤ 0.07): H0 = 67.8 ± 0.6, Ωm = 0.39 ± 0.03, S8 = 0.738 ± 0.017, γ = 1.03 ± 0.23.
+- **Frozen predictions (24 December 2026)**, before full DESI and Euclid: the radial BAO distance D_H/r_d is larger than in ΛCDM by 0.7–0.9% at z = 1.3–2.3 and than in w0wa by 0.2–0.3%, with a decision criterion fixed in advance ([`code/lensing_ufficiale/previsioni_stellare.md`](code/lensing_ufficiale/previsioni_stellare.md), DOI [10.5281/zenodo.25617863](https://doi.org/10.5281/zenodo.25617863)).
+- **Corrections.** (1) Versions 1.5–1.8 said that the E_G statistic (lensing against velocities) could distinguish the model: it cannot, because lensing responds to the excess mass, which the uniformly created matter does not change; the model's E_G is within 1–2% of ΛCDM. (2) In the quick comparison the acoustic-scale prior was applied 10 standard deviations away from the Planck value; with it calibrated, all models with a decreasing dark energy gain 1.3–2.4 over ΛCDM and no conclusion changes ([`code/revisione_v18/calibrazione_19dic.md`](code/revisione_v18/calibrazione_19dic.md)).
+- **Review.** The material was reviewed by a second AI model (Claude Fable 5.2); report (Italian) in [`code/revisione_v19/`](code/revisione_v19/). Not an independent verification.
+
+Details: article, note on version 1.9 and section 4.0.5.
 
 **Correction (v1.8).** A second review of the whole work (18 December 2026) found further errors in the published material. This version corrects the text only; it contains no new calculation with the final analysis.
 
@@ -93,9 +108,10 @@ The model fits the data as well as w0wa, not better. The sections below keep the
 | `code/cobaya/`, `code/class_ivac.patch` | Final analysis: modified CLASS and cobaya set-up |
 | `code/finali/` | Final chains, best fits, logs and recomputed predictions |
 | `code/lensing/` | Approximate weak-lensing check (ΛCDM-equivalent S8, v1.2) |
-| `code/lensing_ufficiale/` | Official KiDS-Legacy and DES Y6 likelihoods as cobaya modules, HMcode patch, run scripts, χ² at the minima |
+| `code/lensing_ufficiale/` | Official KiDS-Legacy and DES Y6 likelihoods as cobaya modules, HMcode patch, run scripts, χ² at the minima; stellar-clock run (protocol, launcher, minimizer, results, chains, frozen predictions) |
 | `code/nbody/` | Paired ΛCDM / source–sink N-body simulations (CuPy, GPU) calibrating the non-linear spectrum, with results |
-| `code/revisione_v18/` | Checks of the second review (v1.8): quick comparison with four supernova samples and sink variants, clock-peak scan, tables |
+| `code/revisione_v18/` | Checks of the second review (v1.8): quick comparison with four supernova samples and sink variants, clock-peak scan, tables; calibration of the quick comparison |
+| `code/revisione_v19/` | Review of the v1.9 material: cross-sample check of the minima, numerical states of CLASS, memory of the N-body code |
 | `preregistration/` | Protocol of the fixed-clock test (v1.7, closed without execution) and its review |
 | `media/` | Animation and video of the toy graph model |
 
@@ -112,11 +128,15 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.8). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.9). It has not been peer reviewed, and the calculations have not yet been verified independently.
+
+## Acknowledgements
+
+Thanks to a friend who lent a server with four V100 GPUs, on which the minimum searches, simulations and chains of v1.9 were run.
 
 ## Use of AI
 
-The analysis code and the text were developed with the assistance of an AI model (Claude, Anthropic). The hypothesis, the research direction and all choices are the author's. The author takes responsibility for the content. Several errors were found and corrected during the work, and others may remain.
+The analysis code and the text were developed with the assistance of an AI model (Claude, Anthropic). The hypothesis, the research direction and all choices are the author's. The author takes responsibility for the content. The material of v1.9 was also reviewed by a second model (Claude Fable 5.2, Anthropic; report in `code/revisione_v19/`); this is not an independent verification. Several errors were found and corrected during the work, and others may remain.
 
 ## License
 

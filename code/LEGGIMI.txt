@@ -83,15 +83,17 @@ revisione_v18/quick_clock.py  lo stesso confronto spostando il picco dell'orolog
                                                python revisione_v18/quick_clock.py data clock_scan.json
   Circa 2-3 minuti ciascuno su 4 core. Tabelle dei risultati in revisione_v18/controlli_revisione.md.
 
-=== DOPO LA VERSIONE 1.8 (19 dicembre 2026) ===
+=== VERSIONE 1.9 (19-25 dicembre 2026) ===
 Calibrazione del confronto rapido. Il confronto rapido (fit3.py, quick.py, quick_clock.py) applicava il vincolo compresso di Planck
   sulla scala acustica a 10 deviazioni standard (0,3%) dal valore giusto. Spiegazione e tabelle corrette: revisione_v18/calibrazione_19dic.md.
   revisione_v18/quick_calibrato.py     riesegue quick.py o quick_clock.py con il bersaglio calibrato su LCDM:
                                        python revisione_v18/quick_calibrato.py revisione_v18/quick.py data quick_cal.json
   revisione_v18/tabelle_calibrazione.py  scrive le tabelle di calibrazione_19dic.md.
   L'analisi finale (spettri completi di Planck) non usa il vincolo compresso e non cambia.
+  quick_calibrato.py e controllo_rapido_stellare.py impongono il metodo di avvio 'fork': con 'forkserver', predefinito da Python 3.14,
+  la calibrazione si perdeva senza avviso (revisione_v19/prova_forkserver.py).
 
-Analisi finale con l'orologio stellare (preparata, non ancora eseguita). Protocollo fissato prima della corsa: lensing_ufficiale/protocollo_stellare.md.
+Analisi finale con l'orologio stellare (eseguita il 21-23 dicembre 2026). Protocollo fissato prima della corsa: lensing_ufficiale/protocollo_stellare.md.
   cobaya/orologio_stellare.py, cobaya/clock_stellare.dat   l'orologio stellare come tabella per il CLASS modificato.
   lensing_ufficiale/prova_stellare.py             controllo del fondo: la chiusura riproduce il minimo pubblicato, la tabella e' quella registrata.
   lensing_ufficiale/controllo_rapido_stellare.py  adattamento rapido di una tabella dell'orologio (BAO, supernovae, Planck compresso) con l'espansione del CLASS modificato.
@@ -101,3 +103,14 @@ Analisi finale con l'orologio stellare (preparata, non ancora eseguita). Protoco
   Sulla macchina di calcolo, nella cartella della corsa:   bash lente_ai_one/lancia_stellare.sh            (controlli, poi parte in background)
                                                            bash lente_ai_one/lancia_stellare.sh stato      (avanzamento)
                                                            bash lente_ai_one/lancia_stellare.sh riassunto  (tabelle di confronto)
+  Risultati: lensing_ufficiale/risultati_stellare/risultati_stellare.md.
+  lensing_ufficiale/ivac.sh                       tutto in una cartella (~/ivac) su una macchina in prestito: installa, prova, lancia, stato, ferma, riassunto, rumore, catena...
+  lensing_ufficiale/prova_rumore.py               ogni minimo valutato com'e' salvato e in otto punti spostati di 1e-9 (i due stati numerici di CLASS).
+  lensing_ufficiale/catena_stellare.py, intervalli_catena.py   catene indipendenti per la riga di riferimento, R-1 e intervalli (risultati_catena/).
+  lensing_ufficiale/predizioni_stellare.py, scrivi_previsioni.py   previsioni dal campione delle catene; previsioni_stellare.md, congelate il 24 dicembre 2026.
+  nbody/nbody_ivac_v2.py, prova_nbody_v2.py       simulazioni senza memoria unificata (circa 10,4 GB per V100), stessi spettri della versione 1.
+  nbody/nbody_stellare.sh, prepara_nbody_stellare.py   correzione N-body per l'orologio stellare su 4 GPU.
+  Stadi aggiunti dopo il protocollo (sezione 8 del protocollo): rf (terzi avvii dal controllo incrociato), nb (correzione N-body propria).
+
+=== REVISIONE DEL MATERIALE DELLA VERSIONE 1.9 (revisione_v19/) ===
+Controlli fatti da un secondo modello di IA: rapporto in revisione_v19/revisione_fable.md, script ed esiti in revisione_v19/README.md.
