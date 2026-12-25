@@ -132,7 +132,7 @@ This is a draft (v1.9). It has not been peer reviewed, and the calculations have
 
 ## Acknowledgements
 
-Thanks to a friend who lent a server with four V100 GPUs, on which the minimum searches, simulations and chains of v1.9 were run.
+Thanks to SuperTeox, who lent a server with four V100 GPUs, on which the minimum searches, simulations and chains of v1.9 were run.
 
 ## Use of AI
 

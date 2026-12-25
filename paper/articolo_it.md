@@ -626,7 +626,7 @@ Lavoro futuro, in ordine di priorità:
 
 ## Ringraziamenti e uso dell'intelligenza artificiale
 
-Grazie a un amico che ha messo a disposizione il suo server con quattro schede grafiche V100: vi sono state fatte le ricerche dei minimi, le simulazioni e le catene della versione 1.9.
+Grazie a SuperTeox, che ha messo a disposizione il suo server con quattro schede grafiche V100: vi sono state fatte le ricerche dei minimi, le simulazioni e le catene della versione 1.9.
 
 Il codice di analisi e il testo sono stati sviluppati con l'assistenza di un modello di intelligenza artificiale (Claude, Anthropic). L'ipotesi, la direzione della ricerca e tutte le scelte sono dell'autore, che è responsabile del contenuto. Il materiale della versione 1.9 è stato rivisto da un secondo modello (Claude Fable 5.2, Anthropic); il rapporto è in `code/revisione_v19/`. Nessuna di queste revisioni è una verifica indipendente.
 

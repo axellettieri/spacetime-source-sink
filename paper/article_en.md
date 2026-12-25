@@ -626,7 +626,7 @@ Future work, in order of priority:
 
 ## Acknowledgements and use of artificial intelligence
 
-Thanks to a friend who made his server with four V100 graphics cards available: the minimum searches, the simulations and the chains of version 1.9 were run on it.
+Thanks to SuperTeox, who made his server with four V100 graphics cards available: the minimum searches, the simulations and the chains of version 1.9 were run on it.
 
 The analysis code and the text were developed with the assistance of an artificial intelligence model (Claude, Anthropic). The hypothesis, the research direction and all choices are the author's, who takes responsibility for the content. The material of version 1.9 was reviewed by a second model (Claude Fable 5.2, Anthropic); the report is in `code/revisione_v19/`. None of these reviews is an independent verification.
 
