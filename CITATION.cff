@@ -11,7 +11,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/axellettieri/spacetime-source-sink"
 date-released: 2026-12-25
-version: "1.9"
+version: "1.9.1"
 doi: 10.5281/zenodo.24250555
 keywords:
   - cosmology

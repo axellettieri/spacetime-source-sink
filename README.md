@@ -33,7 +33,7 @@ The model turns this idea into two terms inside general relativity:
 
 - **Reading fixed in the protocol.** The model is as good as w0wa, with one parameter fewer (difference 1.8, below the threshold of 2). The preference over ΛCDM is an indication at the level of the published w0wa results, not a detection, and not a confirmation of the hypothesis.
 - **Caveats.** The sigmas are nominal (the models are not nested; ΔAIC: −10.2 stellar, −6.4 w0wa, −4.2 emergent). Many variants were tried during the work. Half of the gain comes from DESI and supernova distances already used to choose the model's form. The result exceeded the expectation written before the run (−5 to −9). The supernova samples are not independent.
-- **Numerical noise.** CLASS returns the CMB spectra in two numerical states that a change of one part in 10⁹ swaps; every Δ is uncertain by about ±0.5.
+- **Numerical noise.** CLASS returns the CMB spectra in two numerical states that a change of one part in 10⁹ swaps; every Δ is uncertain by about ±0.5 (test output in [`code/lensing_ufficiale/risultati_stellare/rumore/`](code/lensing_ufficiale/risultati_stellare/rumore/), added in v1.9.1).
 - **Own N-body correction, chains.** The N-body correction measured for the stellar clock moves the reference row by 0.1. Eight Monte Carlo chains give preliminary intervals (R−1 ≤ 0.07): H0 = 67.8 ± 0.6, Ωm = 0.39 ± 0.03, S8 = 0.738 ± 0.017, γ = 1.03 ± 0.23.
 - **Frozen predictions (24 December 2026)**, before full DESI and Euclid: the radial BAO distance D_H/r_d is larger than in ΛCDM by 0.7–0.9% at z = 1.3–2.3 and than in w0wa by 0.2–0.3%, with a decision criterion fixed in advance ([`code/lensing_ufficiale/previsioni_stellare.md`](code/lensing_ufficiale/previsioni_stellare.md), DOI [10.5281/zenodo.25617863](https://doi.org/10.5281/zenodo.25617863)).
 - **Corrections.** (1) Versions 1.5–1.8 said that the E_G statistic (lensing against velocities) could distinguish the model: it cannot, because lensing responds to the excess mass, which the uniformly created matter does not change; the model's E_G is within 1–2% of ΛCDM. (2) In the quick comparison the acoustic-scale prior was applied 10 standard deviations away from the Planck value; with it calibrated, all models with a decreasing dark energy gain 1.3–2.4 over ΛCDM and no conclusion changes ([`code/revisione_v18/calibrazione_19dic.md`](code/revisione_v18/calibrazione_19dic.md)).
@@ -128,7 +128,7 @@ python fit3.py            # main fit: supernovae + DESI + compressed Planck, abo
 
 ## Status
 
-This is a draft (v1.9). It has not been peer reviewed, and the calculations have not yet been verified independently.
+This is a draft (v1.9.1). It has not been peer reviewed, and the calculations have not yet been verified independently.
 
 ## Acknowledgements
 

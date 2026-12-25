@@ -228,7 +228,7 @@ in the high-ℓ Planck χ² (`revisione_v19/rumore_class.txt`).
 | File | Content |
 |---|---|
 | `lensing_ufficiale/ivac.sh` | Self-contained runner for a borrowed machine: `installa`, `prova`, `lancia [stages]`, `stato`, `ferma`, `riassunto`, `rumore`, `catena…` |
-| `lensing_ufficiale/prova_rumore.py` | Every best point evaluated as stored and at eight points moved by 1e-9 (`ivac.sh rumore`) |
+| `lensing_ufficiale/prova_rumore.py` | Every best point evaluated as stored and at eight points moved by 1e-9 (`ivac.sh rumore`); output of the run of 22 December in `risultati_stellare/rumore/` |
 | `lensing_ufficiale/catena_stellare.py`, `intervalli_catena.py` | Independent cobaya chains for the reference row (no MPI; resume, status, stop) and their R−1 and intervals |
 | `lensing_ufficiale/risultati_catena/` | Chain results (`risultati_catena.md`), equal-weight sample of 400 points, compressed chains |
 | `lensing_ufficiale/predizioni_stellare.py`, `scrivi_previsioni.py` | Predictions from the chain sample through the modified CLASS, and the document generator |

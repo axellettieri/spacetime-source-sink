@@ -1,0 +1,71 @@
+{
+ "run": "lcdm_pp",
+ "stored": 6439.746962461845,
+ "exact": 6439.746962461896,
+ "rounded": 6440.126540954663,
+ "perturbed_min": 6439.74687275274,
+ "perturbed_mean": 6440.046240887779,
+ "perturbed_max": 6440.126375856403,
+ "points": [
+  {
+   "point": "record of the search (all digits)",
+   "minuslogpost": 6439.746962461896,
+   "chi2_high_l": 10545.570701965142,
+   "chi2": 12829.92113330299
+  },
+  {
+   "point": ".best.txt as written",
+   "minuslogpost": 6440.126540954663,
+   "chi2_high_l": 10546.330612146146,
+   "chi2": 12830.6802898691
+  },
+  {
+   "point": "cosmology changed by 1e-9 (1)",
+   "minuslogpost": 6440.126279774427,
+   "chi2_high_l": 10546.330096725582,
+   "chi2": 12830.67976792805
+  },
+  {
+   "point": "cosmology changed by 1e-9 (2)",
+   "minuslogpost": 6439.995761455132,
+   "chi2_high_l": 10546.064346761264,
+   "chi2": 12830.41873128946
+  },
+  {
+   "point": "cosmology changed by 1e-9 (3)",
+   "minuslogpost": 6440.126279819699,
+   "chi2_high_l": 10546.330096030997,
+   "chi2": 12830.679768018597
+  },
+  {
+   "point": "cosmology changed by 1e-9 (4)",
+   "minuslogpost": 6440.126279258485,
+   "chi2_high_l": 10546.330097487284,
+   "chi2": 12830.679766896168
+  },
+  {
+   "point": "cosmology changed by 1e-9 (5)",
+   "minuslogpost": 6440.126316251594,
+   "chi2_high_l": 10546.330161987233,
+   "chi2": 12830.679840882385
+  },
+  {
+   "point": "cosmology changed by 1e-9 (6)",
+   "minuslogpost": 6439.9957619337565,
+   "chi2_high_l": 10546.064346703984,
+   "chi2": 12830.418732246706
+  },
+  {
+   "point": "cosmology changed by 1e-9 (7)",
+   "minuslogpost": 6440.126375856403,
+   "chi2_high_l": 10546.330279593512,
+   "chi2": 12830.679960092
+  },
+  {
+   "point": "cosmology changed by 1e-9 (8)",
+   "minuslogpost": 6439.74687275274,
+   "chi2_high_l": 10545.570491599612,
+   "chi2": 12829.920953884677
+  }
+ ]
+}

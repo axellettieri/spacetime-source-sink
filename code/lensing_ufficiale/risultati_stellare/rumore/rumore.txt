@@ -1,0 +1,56 @@
+lcdm_pp: stored -log posterior 6439.747
+   record of the search (all digits)    -log posterior 6439.747 (+0.000)   high-l Planck chi2 10545.571
+   .best.txt as written                 -log posterior 6440.127 (+0.380)   high-l Planck chi2 10546.331
+   cosmology changed by 1e-9 (1)        -log posterior 6440.126 (+0.379)   high-l Planck chi2 10546.330
+   cosmology changed by 1e-9 (2)        -log posterior 6439.996 (+0.249)   high-l Planck chi2 10546.064
+   cosmology changed by 1e-9 (3)        -log posterior 6440.126 (+0.379)   high-l Planck chi2 10546.330
+   cosmology changed by 1e-9 (4)        -log posterior 6440.126 (+0.379)   high-l Planck chi2 10546.330
+   cosmology changed by 1e-9 (5)        -log posterior 6440.126 (+0.379)   high-l Planck chi2 10546.330
+   cosmology changed by 1e-9 (6)        -log posterior 6439.996 (+0.249)   high-l Planck chi2 10546.064
+   cosmology changed by 1e-9 (7)        -log posterior 6440.126 (+0.379)   high-l Planck chi2 10546.330
+   cosmology changed by 1e-9 (8)        -log posterior 6439.747 (-0.000)   high-l Planck chi2 10545.570
+   spread of the changed points: 0.380 in -log posterior (lowest 6439.747, mean 6440.046)
+
+w0wa_pp: stored -log posterior 6436.832
+   record of the search (all digits)    -log posterior 6436.832 (+0.000)   high-l Planck chi2 10544.238
+   .best.txt as written                 -log posterior 6436.832 (-0.000)   high-l Planck chi2 10544.238
+   cosmology changed by 1e-9 (1)        -log posterior 6436.832 (-0.000)   high-l Planck chi2 10544.238
+   cosmology changed by 1e-9 (2)        -log posterior 6436.931 (+0.099)   high-l Planck chi2 10544.437
+   cosmology changed by 1e-9 (3)        -log posterior 6436.832 (+0.000)   high-l Planck chi2 10544.238
+   cosmology changed by 1e-9 (4)        -log posterior 6436.930 (+0.099)   high-l Planck chi2 10544.437
+   cosmology changed by 1e-9 (5)        -log posterior 6436.931 (+0.099)   high-l Planck chi2 10544.437
+   cosmology changed by 1e-9 (6)        -log posterior 6436.930 (+0.099)   high-l Planck chi2 10544.437
+   cosmology changed by 1e-9 (7)        -log posterior 6436.832 (-0.000)   high-l Planck chi2 10544.238
+   cosmology changed by 1e-9 (8)        -log posterior 6436.930 (+0.099)   high-l Planck chi2 10544.437
+   spread of the changed points: 0.099 in -log posterior (lowest 6436.832, mean 6436.894)
+
+ivac_pp: stored -log posterior 6436.003
+   record of the search (all digits)    -log posterior 6436.003 (+0.000)   high-l Planck chi2 10544.823
+   .best.txt as written                 -log posterior 6436.002 (-0.001)   high-l Planck chi2 10544.822
+   cosmology changed by 1e-9 (1)        -log posterior 6436.003 (-0.000)   high-l Planck chi2 10544.822
+   cosmology changed by 1e-9 (2)        -log posterior 6436.389 (+0.385)   high-l Planck chi2 10545.594
+   cosmology changed by 1e-9 (3)        -log posterior 6436.390 (+0.387)   high-l Planck chi2 10545.595
+   cosmology changed by 1e-9 (4)        -log posterior 6436.003 (-0.000)   high-l Planck chi2 10544.821
+   cosmology changed by 1e-9 (5)        -log posterior 6436.003 (-0.001)   high-l Planck chi2 10544.823
+   cosmology changed by 1e-9 (6)        -log posterior 6436.389 (+0.386)   high-l Planck chi2 10545.594
+   cosmology changed by 1e-9 (7)        -log posterior 6436.003 (-0.000)   high-l Planck chi2 10544.822
+   cosmology changed by 1e-9 (8)        -log posterior 6436.004 (+0.000)   high-l Planck chi2 10544.822
+   spread of the changed points: 0.387 in -log posterior (lowest 6436.003, mean 6436.148)
+
+ivacst_pp: stored -log posterior 6434.143
+   record of the search (all digits)    -log posterior 6434.143 (-0.000)   high-l Planck chi2 10542.594
+   .best.txt as written                 -log posterior 6434.514 (+0.371)   high-l Planck chi2 10543.336
+   cosmology changed by 1e-9 (1)        -log posterior 6434.143 (+0.000)   high-l Planck chi2 10542.594
+   cosmology changed by 1e-9 (2)        -log posterior 6434.143 (+0.000)   high-l Planck chi2 10542.594
+   cosmology changed by 1e-9 (3)        -log posterior 6434.507 (+0.365)   high-l Planck chi2 10543.336
+   cosmology changed by 1e-9 (4)        -log posterior 6434.514 (+0.371)   high-l Planck chi2 10543.336
+   cosmology changed by 1e-9 (5)        -log posterior 6434.144 (+0.001)   high-l Planck chi2 10542.594
+   cosmology changed by 1e-9 (6)        -log posterior 6434.143 (+0.001)   high-l Planck chi2 10542.594
+   cosmology changed by 1e-9 (7)        -log posterior 6434.143 (+0.000)   high-l Planck chi2 10542.594
+   cosmology changed by 1e-9 (8)        -log posterior 6434.514 (+0.371)   high-l Planck chi2 10543.336
+   spread of the changed points: 0.371 in -log posterior (lowest 6434.143, mean 6434.282)
+
+Delta against lcdm_pp (2 x -log posterior minus the constants of the uniform priors), with the minimum as stored, with the lowest and with the mean of the changed points:
+   w0wa_pp      stored -10.44   lowest -10.44   mean -10.91
+   ivac_pp      stored -8.16   lowest -8.16   mean -8.47
+   ivacst_pp    stored -11.88   lowest -11.88   mean -12.20
