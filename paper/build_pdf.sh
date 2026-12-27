@@ -2,7 +2,25 @@
 # Builds paper/article_en.pdf from paper/article_en.md (pandoc + headless Chrome).
 set -e
 cd "$(dirname "$0")"
-pandoc article_en.md -f gfm -t html5 -s --css pdf_style.css -V pagetitle="Space created by events" -o /tmp/article_en.html
+# Formulas (```math blocks) are typeset with LaTeX and embedded as SVG.
+python3 - <<'PY'
+import re, subprocess, os
+s = open('article_en.md').read()
+os.makedirs('/tmp/eq', exist_ok=True)
+n = [0]
+def eq(m):
+    n[0] += 1; k = n[0]
+    tex = ('\\documentclass[11pt,border=1pt]{standalone}\\usepackage{amsmath}\\begin{document}'
+           '$\\displaystyle ' + m.group(1).strip() + '$\\end{document}')
+    open('/tmp/eq/eq%d.tex' % k, 'w').write(tex)
+    subprocess.run(['pdflatex', '-interaction=nonstopmode', '-output-directory=/tmp/eq', '/tmp/eq/eq%d.tex' % k],
+                   check=True, stdout=subprocess.DEVNULL)
+    subprocess.run(['pdftocairo', '-svg', '/tmp/eq/eq%d.pdf' % k, '/tmp/eq/eq%d.svg' % k], check=True)
+    return '<p class="eq"><img src="/tmp/eq/eq%d.svg" alt="formula"></p>' % k
+s = re.sub(r'```math\n(.*?)\n```', eq, s, flags=re.S)
+open('/tmp/article_en.md', 'w').write(s)
+PY
+pandoc /tmp/article_en.md -f gfm -t html5 -s --css pdf_style.css -V pagetitle="Space created by events" -o /tmp/article_en.html
 python3 - <<'PY'
 import re
 s=open('/tmp/article_en.html').read()

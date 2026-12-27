@@ -69,13 +69,13 @@ Gli obiettivi iniziali erano tre: spiegare l'accelerazione dell'espansione, spie
 
 Il modello è un vuoto che scambia energia con la materia, in un universo piatto descritto dalla relatività generale. Lo spazio creato ha densità di energia ρx e si comporta come energia del vuoto; la materia ha densità ρm. Lo scambio Q conserva l'energia totale:
 
-```latex
+```math
 \dot\rho_x = Q, \qquad \dot\rho_m + 3H\rho_m = -Q, \qquad H^2 = \frac{8\pi G}{3}\,(\rho_m+\rho_r+\rho_x)
 ```
 
 Lo scambio è la differenza fra una sorgente, proporzionale al ritmo degli eventi, e un pozzo, proporzionale alla massa che assorbe:
 
-```latex
+```math
 Q = \alpha\,\psi(z)\,(1+z)^3 \;-\; \gamma\,M(z), \qquad M(z)=\int \psi\,dt
 ```
 
@@ -418,7 +418,7 @@ Nelle analisi preliminari con l'orologio stellare il modello ha un solo parametr
 
 Il modello ha un parametro in meno di w0wa, quindi non può occupare tutto il piano (w0, wa): i suoi punti stanno su una linea. Per ogni intensità del pozzo si è cercata la coppia (w0, wa) che riproduce la storia di espansione del modello (entro lo 0,5% fino a redshift 2,5). Con l'orologio stellare e il pozzo sulla massa accumulata la linea è:
 
-```latex
+```math
 w_a \simeq -0{,}41 \;-\; 1{,}61\,(1+w_0)
 ```
 

@@ -69,13 +69,13 @@ There were three initial goals: explain the accelerated expansion, explain the H
 
 The model is an interacting vacuum that exchanges energy with matter, in a flat universe described by general relativity. The created space has energy density ρx and behaves as vacuum energy; matter has density ρm. The exchange Q conserves total energy:
 
-```latex
+```math
 \dot\rho_x = Q, \qquad \dot\rho_m + 3H\rho_m = -Q, \qquad H^2 = \frac{8\pi G}{3}\,(\rho_m+\rho_r+\rho_x)
 ```
 
 The exchange is the difference between a source, proportional to the event rate, and a sink, proportional to the absorbing mass:
 
-```latex
+```math
 Q = \alpha\,\psi(z)\,(1+z)^3 \;-\; \gamma\,M(z), \qquad M(z)=\int \psi\,dt
 ```
 
@@ -418,7 +418,7 @@ In the preliminary analyses with the stellar clock the model has a single free p
 
 Since the model has one parameter fewer than w0wa, its points lie on a line. For each sink strength the (w0, wa) pair reproducing the model's expansion history was found (to within 0.5% up to redshift 2.5). With the stellar clock and the sink on accumulated mass, the line is:
 
-```latex
+```math
 w_a \simeq -0.41 \;-\; 1.61\,(1+w_0)
 ```
 

@@ -10,3 +10,5 @@ th { background: #eee; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; word-break: break-all; }
 pre { font-size: 8pt; white-space: pre-wrap; }
 a { color: #14508c; text-decoration: none; }
+p.eq{text-align:center;margin:8pt 0}
+p.eq img{zoom:1.33}
