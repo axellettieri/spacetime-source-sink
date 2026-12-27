@@ -103,6 +103,7 @@ The model fits the data as well as w0wa, not better. The sections below keep the
 | Folder | Content |
 |---|---|
 | `paper/article_en.md` | The article (English) |
+| [`paper/article_en.pdf`](paper/article_en.pdf) | The article (English) as PDF, built by `paper/build_pdf.sh` |
 | `paper/articolo_it.md` | The article (Italian, original version) |
 | `code/` | All scripts: data fits, full Planck with CAMB, MCMC, GPU N-body simulations, graph experiments (`code/grafo/`) |
 | `code/cobaya/`, `code/class_ivac.patch` | Final analysis: modified CLASS and cobaya set-up |
